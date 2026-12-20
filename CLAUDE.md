@@ -1,0 +1,1 @@
+Read and follow [AGENTS.md](AGENTS.md). For a review, record your independent prediction from the issue before examining the implementation. Report evidence and blockers against the exact revision. Leave files untouched unless assigned as the writer.
