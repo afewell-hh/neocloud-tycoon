@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northstar Compute • The acceptance window</title>
+<style>
+:root{--ink:#112d33;--sub:#506469;--bg:#f4f5ee;--paper:#fff;--line:#d5dcd5;--green:#086254;--accent:#cdf5a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}main{max-width:700px;margin:auto;padding:26px 18px 45px}header,.pair,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin:0 0 22px;font-size:14px}header strong{display:flex;align-items:center;gap:10px}i{display:inline-block;height:21px;width:22px;transform:skew(-20deg);background:linear-gradient(to right,var(--green) 0 25%,transparent 25% 37%,var(--green) 37% 63%,transparent 63% 75%,var(--green) 75% 100%)}
+small,.meta{font-size:13px;color:var(--sub)}.meta{font-weight:680;letter-spacing:1.1px;text-transform:uppercase;font-size:11px}
+.panel{background:var(--ink);color:white;padding:22px 24px;border-radius:15px}.panel small{color:#bdd0cd}.panel .meta{color:var(--accent)}h1{margin:9px 0 12px;font-size:clamp(26px,5vw,36px);letter-spacing:-1px;line-height:1.1}h2{letter-spacing:-.5px;font-size:21px;line-height:1.25;margin:15px 0 10px}p{margin:9px 0 14px}
+.numbers{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:15px;border-top:1px solid #ffffff42;margin-top:18px}
+.big{font-size:clamp(23px,5vw,29px);font-weight:640;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+section{padding:22px 24px;border-radius:15px;margin:14px 0;background:white;border:1px solid var(--line)}
+button,select{font:inherit;color:inherit;cursor:pointer;min-height:44px}button{padding:11px 15px;border-radius:9px;font-weight:620;background:var(--green);border:1px solid var(--green);color:white;text-align:left}
+button:hover{filter:brightness(1.12)}button:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #cd7b1a;outline-offset:3px}
+.secondary,select{color:var(--ink);border:1px solid #acbcb9;background:white;border-radius:9px}select{padding:9px;max-width:100%;width:100%;margin:6px 0 14px}label{font-size:14px;font-weight:600}summary{color:var(--green);font-size:14px;cursor:pointer;font-weight:620;padding:10px 0}
+details{margin:10px 0;border-top:1px solid var(--line);font-size:15px}.actions{align-items:stretch;justify-content:flex-start;flex-wrap:wrap;margin-top:14px}.actions button{flex:auto;text-align:center}
+.note{background:#eef5e8;border-radius:8px;padding:13px 15px;margin:14px 0}.warn{background:#fff1dc}.pair{padding:8px 0;border-bottom:1px solid var(--line)}.pair b{white-space:nowrap}
+.foot{font-size:13px;color:var(--sub);margin-top:18px}.pill{border:1px solid var(--line);border-radius:20px;font-size:11px;padding:5px 11px;white-space:nowrap}ol{padding-left:21px}li{margin:6px 0}.values{font-size:clamp(22px,5vw,30px);font-weight:680;letter-spacing:.1px;color:var(--green)}#content:focus{outline:none}.link{color:var(--green);font-size:14px;padding:4px 0;background:transparent;border:0;text-decoration:underline}textarea{display:block;border:1px solid #a4b5b5;border-radius:9px;min-height:100px;width:100%;resize:vertical;font:inherit;padding:9px;margin-top:6px}
+@media(max-width:450px){main{padding:18px 12px}section,.panel{padding:17px}header{margin:0 5px 15px}.actions{gap:8px}.actions button{font-size:15px}.numbers small{font-size:12px}}
+</style>
+<main>
+<header><strong><i></i> Northstar Compute</strong><span class="pill">NeoCloud Tycoon</span></header>
+<div class="panel">
+<div class="meta">Case 001 &nbsp; / &nbsp; GPU cluster handover</div>
+<h1>The acceptance window</h1>
+<small>32 servers × 8 GPUs &nbsp; · &nbsp; $2 per GPU-hour</small>
+<div class="numbers"><div><small>Daily contract rate</small><div class="big">$12,288</div></div><div><small id="status">Eligible billings</small><div id="cash" class="big">$0</div></div></div>
+</div>
+<div id="content" tabindex="-1"></div>
+<div class="foot">Fictional company and terms. This simulation uses fixed evidence and scripted feedback. It runs entirely on this device. Reloading clears the exercise.</div>
+</main>
+<script src="model.js"></script>
+<script>
+const content=document.querySelector('#content');
+const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+let fixedEnd=true,expedited=false,report,record,answer='',attempts=0;
+const view=(role,body)=>{
+  content.innerHTML='<section><div class="meta">'+role+'</div>'+body+'</section>';
+  content.focus({preventScroll:true});
+  window.scrollTo(0,0);
+};
+const btn=(label,fn,style='')=>'<button type="button" class="'+style+'" onclick="'+fn+'">'+label+'</button>';
+function intro(){
+  answer='';attempts=0;report=null;record=null;
+  document.querySelector('#cash').textContent='$0';
+  document.querySelector('#status').textContent='Eligible billings';
+  view('Day 1 &nbsp; / &nbsp; Choose your role',
+    '<h2>Sales wants to start billing today.</h2><p>Probes between two virtual hosts succeeded after one uplink went down. The customer wants proof that all 256 GPUs sustain the agreed throughput on physical hardware with that link down.</p>'+
+    '<p>Do you have enough evidence to hand over the cluster? A test slot opens tomorrow.</p>'+
+    '<div class="actions">'+btn('Lead the engineering review','engineer()')+btn('Decide as CEO','ceo()','secondary')+'</div>'+
+    '<details><summary>How the two roles work</summary>In engineering, write a brief finding before seeing the answer. As CEO, use a prepared handoff. Both routes lead to a booking decision, evidence review and contract comparison.</details>');
+}
+function engineer(){
+  view('Engineering &nbsp; / &nbsp; Virtual rehearsal',
+    '<h2>What can you tell sales?</h2><p>The virtual lab had routes via two spines. After one uplink went down, the route retained one next hop.</p>'+
+    '<div class="pair">Before failure<b>20 / 20 probes</b></div><div class="pair">First 30 seconds<b>No samples</b></div><div class="pair">After 30 seconds<b>20 / 20 probes</b></div><div class="pair">GPU workload<b>Unmeasured</b></div>'+
+    '<p><label for="memo">What passed, what remains unknown, and what should happen before billing?</label><textarea id="memo" placeholder="Write a short handoff for sales."></textarea></p>'+
+    '<div class="actions">'+btn('Compare my handoff','reviewMemo()')+'</div>');
+  document.querySelector('#memo').value=answer;
+}
+function reviewMemo(){
+  const memo=document.querySelector('#memo');answer=memo.value.trim();
+  if(!answer){memo.required=true;memo.value='';memo.reportValidity();return;}
+  view('Engineering &nbsp; / &nbsp; Self-review',
+    '<h2>Compare your evidence</h2><p id="answer" style="white-space:pre-wrap;overflow-wrap:anywhere"></p>'+
+    '<div class="note">The sampled pair was reachable after the event. The gap leaves interruption length unknown. A physical test must demonstrate sustained collective throughput across all 256 GPUs with the link down. Hold billing for customer acceptance.</div>'+
+    '<p>Did your memo cover those four points? Check it yourself before continuing.</p><div class="actions">'+btn('Revise','engineer()','secondary')+btn('Brief the CEO','ceo()')+'</div>');
+  document.querySelector('#answer').textContent=answer;
+}
+function ceo(){
+  document.querySelector('#cash').textContent='$0';
+  document.querySelector('#status').textContent='Eligible billings';
+  view('CEO &nbsp; / &nbsp; Day 1',
+    '<h2>Is the early test worth $24,000?</h2><div class="note"><b>Engineering handoff</b><br>Virtual reachability checked. Physical throughput remains unverified. Billing requires a passing test and customer signature.</div>'+
+    '<label for="contract">Choose a contract to play</label><select id="contract" onchange="fixedEnd=this.value===\'fixed\'"><option value="fixed">Fixed end · through day 30</option><option value="rolling">Rolling · 30 days from acceptance</option></select>'+
+    '<p>Reserve day 2 for a nonrefundable $24,000 premium or take the included day 5 slot. Either slot includes one next-day retest. Tests and signatures happen before service starts each day. The customer signs on the first passing day.</p>'+
+    '<details><summary>Check the decision math</summary>256 GPUs × 24 hours × $2 = $12,288 per full billable day. Compare the fee with the value of additional billable days over the whole contract. How does the end date change that number?</details>'+
+    '<div class="actions">'+btn('Book day 2 · $24,000','book(true)')+btn('Book day 5 · $0','book(false)','secondary')+'</div>');
+  document.querySelector('#contract').value=fixedEnd?'fixed':'rolling';
+}
+function book(early){
+  expedited=early;attempts=0;testDay(false);
+}
+function testDay(retest){
+  report={day:(expedited?2:5)+Number(retest),hardware:true,protocolMatched:true,gpus:256,uplinkOut:true,intervals:retest?[102,100,105]:[112,89,108]};
+  record=settle({fixedEnd,expedited,report});
+  view('Test lead &nbsp; / &nbsp; Day '+(record.slot+Number(retest)),
+    '<h2>'+(retest?'Review the retest':'Review the physical test')+'</h2><p>All 256 GPUs followed the agreed workload protocol with one uplink down. Each one-minute interval after recovery must reach at least 100% of target.</p>'+
+    '<div class="values">'+report.intervals.join('% &nbsp;·&nbsp; ')+'%</div><p>Average throughput was '+(report.intervals.reduce((a,b)=>a+b)/3).toFixed(1)+'% of target.</p>'+
+    '<div id="reason" aria-live="polite"></div><div class="actions">'+btn('Request signature','decide(true)')+btn('Withhold acceptance','decide(false)','secondary')+'</div>');
+}
+function decide(sign){
+  attempts++;
+  if(sign!==record.pass){
+    document.querySelector('#reason').innerHTML='<p class="note warn">'+(sign?'One interval fell below target. Check the contract rule before requesting a signature.':'All intervals meet the threshold, including the sample exactly at target. A signature is still required.')+'</p>';
+    return;
+  }
+  if(!sign){
+    view('Operations &nbsp; / &nbsp; Day '+record.slot,
+      '<h2>Billing stays on hold</h2><p>The 89% interval failed. Averages hide shortfalls. The result alone cannot identify which component caused the slowdown.</p><p>The team has completed its investigation and scheduled the included retest.</p>'+
+      btn('Review the next day’s report','testDay(true)'));
+  }else{
+    view('Customer review &nbsp; / &nbsp; Day '+(record.slot+1),
+      '<h2>Physical test passed</h2><p>The customer has received the complete report. The signature is still outstanding and the account remains unbilled.</p>'+
+      btn('Receive customer sign-off','finish()'));
+  }
+}
+function finish(){
+  const close=(fast,fixed)=>settle({fixedEnd:fixed,expedited:fast,report:{...report,day:fast?3:6},signatureDay:fast?3:6});
+  const result=settle({fixedEnd,expedited,report,signatureDay:report.day});
+  const delta=fixed=>close(true,fixed).net-close(false,fixed).net;
+  document.querySelector('#cash').textContent=money(result.revenue);
+  document.querySelector('#status').textContent='Contract billings';
+  view('CEO &nbsp; / &nbsp; Customer signed on day '+result.start,
+    '<h2>'+result.days+' days of service</h2><p>'+(fixedEnd?'Fixed contract through day 30.':'Rolling term through day '+(result.start+29)+'.')+' Both test slots required one retest in this replay.</p>'+
+    '<div class="pair">Contract billings<b>'+money(result.revenue)+'</b></div><div class="pair">Slot premium<b>'+money(result.fee)+'</b></div><div class="pair">Billings less premium<b>'+money(result.net)+'</b></div>'+
+    '<div class="note"><b>'+((expedited ? delta(fixedEnd)>0 : delta(fixedEnd)<0)?'Your choice yielded higher billings after the fee.':'The other slot yielded higher billings after the fee.')+'</b><br>'+(fixedEnd?'The earlier slot adds three billable days, worth $36,864. After the fee it adds '+money(delta(true))+'.':'Both slots give 30 billable days. Waiting saves '+money(-delta(false))+' and shifts billing three days later.')+'</div>'+
+    '<p>What would you book if the end-date clause changed?</p>'+
+    '<details><summary>Compare both clauses and assumptions</summary><p>Early sign-off on day 3 vs standard sign-off on day 6. The difference below is early minus standard, after the premium.</p><div class="pair">Fixed end<b>'+money(delta(true))+'</b></div><div class="pair">Rolling term<b>'+money(delta(false))+'</b></div><p>Both paths assume the same reports and immediate signatures after passing. Figures exclude other costs, repeat sales, collection delays and the time value of money. Billings less the fee is a comparison measure, not profit.</p></details>'+
+    '<small>Report decisions attempted: '+attempts+' across two reports.</small><div class="actions">'+btn('Play the other contract','fixedEnd=!fixedEnd;ceo()')+btn('Start again','intro()','secondary')+'</div>');
+}
+intro();
+</script>
+</html>
