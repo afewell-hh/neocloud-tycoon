@@ -2,7 +2,7 @@
 
 Build a digital twin of the AI infrastructure economy. A fictional operator should face the operational and commercial consequences of the same engineering choices. A learner with no prior interest in Hedgehog should have a reason to come back.
 
-The first product is a fast way to work through a hard field question. The pilot uses a Cisco virtual fabric because it exposes an important evidence boundary. Its lesson should survive a vendor change. Where Hedgehog is the subject, expose only documented decisions for a named version and verify the managed defaults. Favor NVIDIA examples while the field questions warrant it. Treat vendor claims as claims and never imply endorsement.
+The [founder campaign](../kickoff/README.md) is the current product direction. This earlier pilot explored a fast way to work through a hard field question. The pilot uses a Cisco virtual fabric because it exposes an important evidence boundary. Its lesson should survive a vendor change. Where Hedgehog is the subject, expose only documented decisions for a named version and verify the managed defaults. Favor NVIDIA examples while the field questions warrant it. Treat vendor claims as claims and never imply endorsement.
 
 ## What we can check now
 

@@ -4,7 +4,9 @@
 
 ### Start here
 
-The first campaign will open with a founder, an empty hall and an offer worth winning. Follow [the project issues](https://github.com/afewell-hh/neocloud-tycoon/issues) for the current decision. This public development repository has no license yet. Keep personal data, real contracts, playtest records and client material out of issues and commits.
+**[Play First rent on GitHub Pages](https://afewell-hh.github.io/neocloud-tycoon/)** · [See the five frames and decision](kickoff/README.md) · [Reproduce the numbers](kickoff/campaign.md)
+
+The opening is a branching storyboard with scripted advice. Start with $25 million, an empty hall and an offer worth winning. Progress resets on reload. Follow [the project issues](https://github.com/afewell-hh/neocloud-tycoon/issues) for the current decision. This public development repository has no license yet. Keep personal data, real contracts, playtest records and client material out of issues and commits.
 
 ### Earlier experiment · Northstar Compute
 
