@@ -55,10 +55,15 @@ function showRunway(f,full,draft){
       <p>“We’ll advance ${dollars(base.deposit)} after equipment funding for ${dollars(base.concession)} off our first month. Miss M${base.target} and return the advance in full. We keep the discount.”</p>
       <div class="actions" role="group" aria-label="Lumen payment terms">
         <button id="standardBill">Standard billing</button>
-        <button id="prepay">Take 40% upfront</button>
+        <button id="prepay">Preview 40% upfront</button>
       </div>
       <div id="deal" aria-live="polite"></div>
     </div>
+    <details id="readiness">
+      <summary>Check the Hall 02 uplinks</summary>
+      <div id="checkBody"></div>
+    </details>
+    <p id="refundTest" role="status"></p>
     <div class="shocks" role="group" aria-label="Add one month for each delay">
       <button id="install" aria-pressed="false">Installation slips</button>
       <button id="retest" aria-pressed="false">Acceptance fails</button>
@@ -70,6 +75,7 @@ function showRunway(f,full,draft){
     <details id="trace"><summary>Trace monthly costs and cash</summary><div id="schedule"></div></details>
     <p class="note">Fictional equipment and operating forecast. No new contract, ownership change or cash posting.</p>`)
   const shocks={install:false,retest:false,late:false,...draft.shocks}
+  setupReadiness(full,draft,refresh)
   for(const key of Object.keys(shocks)) el(key).setAttribute('aria-pressed',String(shocks[key]))
   for(const id of ['standardBill','prepay']) el(id).onclick=()=>{
     draft.prepay=id==='prepay'
@@ -93,6 +99,14 @@ function showRunway(f,full,draft){
       line('Balance due at M'+r.collection+' close',dollars(r.balance)):
       line('Full price due at M'+r.collection+' close',dollars(r.rent))
     el('deal').innerHTML=deal+(r.refund?'<p>Delivery slipped. Refund at M'+r.target+' opening before paying costs. The first month stays discounted.</p>':'')
+    const reviewed=draft.review===readinessKey(full,draft)
+    const needsCheck=draft.prepay && !reviewed
+    el('readiness').querySelector('summary').textContent=reviewed?'Uplink plan checked · Commissioning pending':
+      needsCheck?'Review uplinks to keep the advance forecast':'Check the Hall 02 uplinks'
+    const stress=projectRunway(full,p.cash,f.floor,{...shocks,retest:true},true)
+    el('refundTest').textContent=draft.prepay?
+      'Commissioning pending. With one failed acceptance test and the other selected delays, refund at M'+base.target+
+      ' opening. '+dollars(Math.abs(stress.margin))+(stress.breach?' short of the floor.':' above the floor.'):''
     const risk=r.breach
     draftBoard(lumen.terms(full).nodes,'Floor protected',stake,p,r)
     el('lowPoint').innerHTML=`<h3>${risk?'First floor breach · M'+risk.month:'Floor protected through M'+r.collection}</h3>
@@ -105,9 +119,15 @@ function showRunway(f,full,draft){
     el('schedule').innerHTML='<p>Apply any advance or refund before opening costs. Confirm service acceptance at close before service starts. Rows after a breach assume unfunded spending to show the total gap.</p>'+
       r.rows.map(row=>line('M'+row.month+' · '+row.label+' ('+(row.change>0?'+':'−')+dollars(Math.abs(row.change))+')',signedMoney(row.cash))).join('')
     el('next').replaceChildren()
-    if(!risk) action('Keep this forecast',()=>{
+    if(needsCheck) action('Review the uplink plan',()=>{
+      el('readiness').open=true
+      el('readiness').querySelector('summary').focus()
+      el('readiness').scrollIntoView({block:'start'})
+    },true)
+    if(!risk && !needsCheck) action('Keep this forecast',()=>{
       stop('Runway review · M'+r.collection,
       '<p>Service starts in M'+r.start+'. Invoice one settles after operating costs. Confirm the delivery window and buyer terms before committing.</p>'+
+      (draft.prepay?'<p>Uplink plan R2 checked. '+el('refundTest').textContent+'</p>':'')+
       deal+line('Lowest cash',dollars(r.minimum))+line('Projected closing cash',dollars(r.closing))+
       line('Still owed by Lumen',dollars(r.outstanding))+'<p>No signed Lumen contract or funds posted.</p>','Closed')
       draftBoard(lumen.terms(full).nodes,'Forecast reviewed',stake,p,r)

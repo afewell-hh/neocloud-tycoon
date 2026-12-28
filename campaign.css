@@ -71,3 +71,13 @@ nav button span{margin:6px 0 0;line-height:1.45}
 .customerTerms button[aria-pressed=true]{background:#194739;color:var(--mint);border-color:var(--mint)}
 .customerTerms button[aria-pressed=true]::before{content:'✓ '}
 #deal p{color:var(--gold)}
+#opening .hero p strong{color:white}
+#readiness{background:#0c1d2b;border:1px solid var(--edge);border-radius:12px;margin:16px 0;padding:0 12px}
+#readiness summary{font-weight:650}
+#checkBody{padding-bottom:12px}
+#checkBody label{margin:14px 0}
+#checkBody table{width:100%;border-collapse:collapse;text-align:center;margin:12px 0;font-variant-numeric:tabular-nums;font-size:14px}
+#checkBody caption{color:var(--dim);margin-bottom:8px}
+#checkBody :is(th,td){padding:5px 2px;border-bottom:1px solid var(--edge)}
+#checkBody select{width:100%;padding:6px 2px}
+#checkBody #sheetHint,#refundTest{color:var(--gold);margin:10px 0}

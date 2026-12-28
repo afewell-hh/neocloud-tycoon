@@ -59,6 +59,7 @@ function planLumen(f,full,draft){
     <p class="note">Fictional allowances. No order or equity changes. Excludes future rent, invoices and ongoing costs. A balanced design still needs OEM, site, schedule and acceptance review.</p>`)
   function recalculate(){
     const links=Number(el('links').value), cages=Number(el('cages').value), offer=Number(el('stake').value)
+    if(draft && (draft.cages!==cages || draft.links!==links)) draft.review=null
     const p=lumen.size(f,full,cages,links,offer)
     paintOffers(f,full,{cages,links,offer,shocks:draft?.shocks,prepay:draft?.prepay},next=>{
       el('stake').value=next
@@ -83,7 +84,7 @@ function planLumen(f,full,draft){
       line('Projected cash after purchase',dollars(p.cash))+line('Floor plus startup buffer',dollars(f.floor+buffer))+
       '<p>Verify power, cooling, optics, delivery and operating runway before promising service. No new order, ownership change or contract.</p>')
       draftBoard(nodes,status,stakes[offer],p)
-      action('Test operating runway →',()=>showRunway(f,full,{links,cages,offer,shocks:draft?.shocks,prepay:draft?.prepay}))
+      action('Test operating runway →',()=>showRunway(f,full,{links,cages,offer,review:draft?.review,shocks:draft?.shocks,prepay:draft?.prepay}))
       action('Start a new run',()=>location.reload())
     },true)
     action('Hold the build',()=>stop('Hall 02 remains on hold.',
