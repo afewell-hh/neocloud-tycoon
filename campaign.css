@@ -65,3 +65,9 @@ nav button span{margin:6px 0 0;line-height:1.45}
  #receiptAmount{float:none;display:block;margin-left:18px}
  #kiteReceipt{font-size:14px;margin:10px 0}
 }
+.customerTerms{border-left:3px solid var(--ice);padding:4px 0 4px 16px;margin:20px 0}
+.customerTerms small{color:var(--ice)}
+.customerTerms p{margin-top:6px}
+.customerTerms button[aria-pressed=true]{background:#194739;color:var(--mint);border-color:var(--mint)}
+.customerTerms button[aria-pressed=true]::before{content:'✓ '}
+#deal p{color:var(--gold)}

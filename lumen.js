@@ -60,7 +60,7 @@ function planLumen(f,full,draft){
   function recalculate(){
     const links=Number(el('links').value), cages=Number(el('cages').value), offer=Number(el('stake').value)
     const p=lumen.size(f,full,cages,links,offer)
-    paintOffers(f,full,{cages,links,offer,shocks:draft?.shocks},next=>{
+    paintOffers(f,full,{cages,links,offer,shocks:draft?.shocks,prepay:draft?.prepay},next=>{
       el('stake').value=next
       recalculate()
     })
@@ -79,10 +79,11 @@ function planLumen(f,full,draft){
       '<p>Request a delivery and financing review for M'+(full?9:12)+'. Keep Kite’s fleet dedicated.</p>'+
       line('Switches','12 × '+cages+' cages')+line('Links per leaf to each spine',links)+
       line('Equipment after credit',dollars(p.due))+line('Proposed equity',dollars(offers[offer])+' for '+stakes[offer]+'%')+
+      (draft?.prepay?line('After funding','40% refundable advance · 5% off invoice one'):'')+
       line('Projected cash after purchase',dollars(p.cash))+line('Floor plus startup buffer',dollars(f.floor+buffer))+
       '<p>Verify power, cooling, optics, delivery and operating runway before promising service. No new order, ownership change or contract.</p>')
       draftBoard(nodes,status,stakes[offer],p)
-      action('Test operating runway →',()=>showRunway(f,full,{links,cages,offer,shocks:draft?.shocks}))
+      action('Test operating runway →',()=>showRunway(f,full,{links,cages,offer,shocks:draft?.shocks,prepay:draft?.prepay}))
       action('Start a new run',()=>location.reload())
     },true)
     action('Hold the build',()=>stop('Hall 02 remains on hold.',

@@ -39,7 +39,8 @@ function draftBoard(nodes,status,stake=null,plan=null,runway=null){
     <small>Hall 02 · Unsigned proposal</small>
     <h3>${breach?'Floor breach · M'+breach.month:status}</h3>
     ${runway?line(breach?'Funding gap':'Above floor',dollars(Math.abs(runway.margin)))+
-      line('Low · M'+runway.collection,(low<0?'−':'')+dollars(Math.abs(low))):''}
+      line('Low · M'+runway.lowMonth,(low<0?'−':'')+dollars(Math.abs(low))):''}
+    ${runway?.advance?line(runway.refund?'Refund due':'Advance applied',dollars(runway.advance)):''}
     ${line('Proposed fleet',nodes+' nodes · '+nodes*8+' GPUs')}
     ${plan?line(cashLabel,dollars(Math.abs(plan.cash)))+line('Founder if funded',(100-stake)+'%')+
       '<div class="ownership" aria-hidden="true"><i style="width:'+(100-stake)+'%"></i></div>':''}`
