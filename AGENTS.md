@@ -1,4 +1,8 @@
-# Working agreement
+# NeoCloud Tycoon · local lead
+
+**Start with [the local lead procedure](docs/practice/README.md) and [handoff #5](https://github.com/afewell-hh/neocloud-tycoon/issues/5).** Verify actual grants, current branches and open PRs before work. GitHub is connected. The founder campaign in PR #3 supersedes the historical pilot for product direction. Confirm activation and a single lead before dispatch. Hosted roles advise only. A local writer requires a separate grant. Preserve holds and private data.
+
+## Working agreement
 
 Read README.md, kickoff/README.md and docs/charter.md. The founder campaign supersedes the earlier pilot as the opening. Read the [product plan](docs/discovery/README.md), [decision #4](https://github.com/afewell-hh/neocloud-tycoon/issues/4) and [founding review #1](https://github.com/afewell-hh/neocloud-tycoon/issues/1). Reconcile current issues, open PRs, grants and local Git state. Preserve other work. A proposed ticket has no dispatch authority. This project borrows the one-ticket and independent review practices of [Bounded Agent Workflow](https://github.com/afewell-hh/bounded-agent-workflow/tree/4771d0ec42de9cd829e8b8d248ab2e6a7ba758c1). No controller or automatic approval is configured.
 
