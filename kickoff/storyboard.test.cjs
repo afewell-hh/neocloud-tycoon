@@ -73,3 +73,41 @@ test('Founder and engineer see one outcome for each plan and schedule',async t=>
   }
   assert.deepEqual(errors,[])
 })
+
+test('Each decision explains itself offline and links to separate research without carrying game state',async t=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||undefined})
+  t.after(()=>browser.close())
+  const page=await browser.newPage({viewport:{width:320,height:740}})
+  await page.goto(process.env.PREVIEW_URL||pathToFileURL(path.join(__dirname,'site/index.html')).href)
+  await page.context().setOffline(true)
+  page.setDefaultTimeout(2500)
+  const act=async (...steps)=>{
+    for(const step of steps) await page.locator('[data-action="'+step+'"]').click()
+  }
+  const check=async (dest,amounts)=>{
+    const research=page.locator('details.research')
+    await research.locator('summary').click()
+    const label=await research.innerText()
+    for(const amount of amounts) assert.ok(label.includes(amount),amount)
+    assert.ok(label.includes('NeoCloud Economics'))
+    const link=research.locator('a.current')
+    assert.equal(await link.getAttribute('href'),'https://afewell-hh.github.io/neocloud-economics/'+dest)
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    await research.locator('summary').click()
+  }
+  await act('offer','plan')
+  await check('#method',['$1,152,000','$440,000','$21,952,000'])
+  await act('pick-ib')
+  await check('#method',['$684,750','$800,000','$21,844,750'])
+  await act('pick-oc')
+  await check('#method',['$460,800','$440,000','$21,260,800'])
+  await act('book')
+  await check('#procurement',['$250,000'])
+  await act('standard','order','work','report','signed','invoice','paid')
+  await check('#method',['$6.30','$8.50','158,848','$1,350,208'])
+  await act('next')
+  await check('services.html',['premium','wholesale'])
+  assert.equal(await page.locator('.hud strong').first().innerText(),'$3,557,236.56')
+  assert.ok(await page.locator('a').evaluateAll(links=>links.every(a=>
+    a.target==='_blank' && a.relList.contains('noreferrer') && a.relList.contains('noopener') && !a.search)))
+})

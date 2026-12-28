@@ -32,7 +32,12 @@ for(const [k,capex,tco,npv] of [['sx',21952000,36350765,-8072683],['ib',21844750
   const ref = run(k)
   assert.deepEqual([ref.q.gpus,ref.q.peak,ref.q.capex,ref.q.cash,Math.round(ref.tco),Math.round(ref.npv)],
     [256,540,capex,25000000-capex,tco,npv])
-  const plan = figures.plans[k]={price:capex,name:E.fabrics[k].name}
+  const {servers,switches,media} = ref.q
+  const count = E.fabrics[k].count
+  const other = p.nodes*p.freight+p.front+p.fit+p.storage
+  assert.equal(servers+switches+media+other,capex)
+  assert.equal(count*p[k],switches)
+  const plan = figures.plans[k]={price:capex,name:E.fabrics[k].name,servers,count,switches,media,other}
   for (const delay of [2,3]) {
     const test = run(k,{...offer,[k+'Delay']:delay})
     const first = test.rows[delay]
@@ -59,6 +64,9 @@ assert.equal((100*fee/(a-b)).toFixed(3),'23.203')
 assert.equal((100*(fee-b)/(a-b)).toFixed(3),'29.082')
 assert.ok(.232*(a-b)<fee && .25*(a-b)>fee && b+.25*(a-b)<fee)
 assert.deepEqual(['buy','build'].map(k=>E.platform(p,k).fee),[300000,1087840])
+assert.deepEqual([p.staff,p.sxRun,p.ibRun,p.ocRun,p.nodes*p.freight,p.front,p.fit,p.storage],
+  [75000,12000,12000,12000,80000,360000,240000,480000])
+assert.equal(cents(r.rate),630)
 const target = path.join(__dirname,'site/figures.js')
 const output = '// Fictional offer. Cash arrays are USD cents. Price, fee and NPV are dollars.\nconst figures = '+JSON.stringify(figures,null,2)+'\n'
 if(process.argv.includes('--write')) fs.writeFileSync(target,output)

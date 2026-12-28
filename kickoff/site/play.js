@@ -9,6 +9,14 @@ const title=(k,t)=>'<div class="eyebrow">'+k+'</div><h2 tabindex="-1">'+t+'</h2>
 const para=t=>'<p>'+t+'</p>'
 const cashText=c=>usd(c/100,2)
 const amount=135020800
+// Static destinations only. The external site can have its own saved inputs.
+function research(question,action,destination,body) {
+  return '<details class="research"><summary><span>'+question+
+    '</span><small>NeoCloud <b>Economics</b></small></summary><div class="note">'+body+
+    '<div class="edition">Model reference · '+figures.edition+'</div>'+
+    '<a class="current" target="_blank" rel="noopener noreferrer" href="https://afewell-hh.github.io/neocloud-economics/'+destination+'">'+action+' ↗</a>'+
+    '<div class="fine">Current research opens in a new tab. Its assumptions may differ. Your game stays here.</div></div></details>'
+}
 let key,early,late,choice
 function restart(){
   key='sx';early=false;late=false;choice=''
@@ -28,7 +36,15 @@ function show(page) {
   function paid(){
     step=5;date='Month '+c;cash=close;mode='live';status='Kite · paid';earning=256;due='Next month ≈ $401,320'
   }
-  const terms=()=>info('What’s included?', '32 eight-GPU B300-class servers, freight, compute fabric and media, frontend, fit-out and storage. Each plan assumes 540 kW peak IT inside 1,000 kW reserved. Timing and support costs are held equal. Whitebox is cheapest in this comparison. No design has been qualified here.')
+  const costs=()=>research('What drives this price?', 'Review the sources', '#method',
+    row('32 B300-class servers',usd(plan.servers))+
+    row(plan.count+' switches × '+usd(plan.switches/plan.count),usd(plan.switches))+
+    row('Optics & cabling allowance',usd(plan.media))+
+    row('Other equipment & delivery',usd(plan.other))+
+    row(plan.name+' total',usd(plan.price))+
+    para('Other costs include $80k freight, $360k frontend, $240k fit-out and $480k storage. Peak IT load is 540 kW of 1,000 kW reserved.')+
+    para('<b>What to verify</b> · '+(key==='ib'?'The switch price is a listing. Six switches are a port estimate. Confirm the design and specialist coverage.':'Both Ethernet options use the same media allowance. Check the actual optics, quantities and support terms.')+
+    ' This exercise assumes equal delivery time, $75k monthly payroll and $12k monthly support across plans. No supplier quote or qualification is implied.'))
   const explain=()=>info('Ask your advisor · scripted', 'A month earlier adds about $1,077,448 in project value before the fee. Pay only if the chance of starting in month 3 improves by more than 23.203 percentage points, assuming month 4 otherwise. We have no measured odds. '+(key==='sx'?'Spectrum-X needs about a 29.1% chance of month 3 for the paid project itself to break even. ':'')+'Check readiness before you book.')
   const receipt=()=>info('Trace the cash · '+plan.name, row('Founder equity',usd(25000000))+row('Equipment',usd(-plan.price))+row(slot+' slot',usd(-fee))+
     Array.from({length:delay},(_,i)=>row('Month '+(i+1)+' · site & operations',cashText(bank(i+1)-bank(i)))).join('')+
@@ -56,7 +72,7 @@ function show(page) {
       step=1;hallPlan()
       body=title('32 × 8 GPUs · No spend','Choose a build to preview.')+
         Object.entries(figures.plans).map(([id,p])=>'<button class="alt plan '+(key===id?'chosen':'')+'" aria-pressed="'+(key===id)+'" data-action="pick-'+id+'"><span>'+p.name+'<br><small>'+usd(25000000-p.price)+' left</small></span>'+usd(p.price)+'</button>').join('')+
-        terms()+btn('book','Compare test slots →')+btn('offer','Back to the offer',true)
+        costs()+btn('book','Compare test slots →')+btn('offer','Back to the offer',true)
       break
     case 'book':
       step=2;hallPlan()
@@ -64,7 +80,10 @@ function show(page) {
         para('The included slot targets month 4. Pay $250,000 now for a shot at month 3. If you miss, keep the month 4 slot. No refund.')+
         row('36-month value · standard',usd(plan[3].npv))+row('Priority · on time',usd(plan[2].npv-figures.fee))+row('Priority · slip',usd(plan[3].npv-figures.fee))+
         info('What does value mean?', 'Net present value discounts project cash flows at 12% per year. Negative means the project misses that hurdle even if rent comes in. The same slot terms apply to every build.')+explain()+
-        btn('priority','Review priority · $250,000')+btn('standard','Review standard · included',true)+btn('plan','Compare builds',true)
+        btn('priority','Review priority · $250,000')+btn('standard','Review standard · included',true)+btn('plan','Compare builds',true)+
+        research('What if delivery slips?', 'Compare server delivery scenarios', '#procurement',
+          para('The $250,000 test slot is fictional. It buys a chance at earlier acceptance. If parts or qualified staff arrive too late, a test reservation alone cannot save the month.')+
+          para('Kite’s contract ends in month 36. A delay costs selling time. Explore a separate supplier comparison to see how a fixed end date changes the decision.'))
       break
     case 'confirm':
       step=2;hallPlan()
@@ -117,13 +136,21 @@ function show(page) {
     case 'paid':
       paid();step=4
       body=title('INV-01 · Settled','Your first rent is in.')+row('Kite paid',usd(amount/100))+row('This month’s cash gain',cashText(close-prior))+row('Projected 36-month value',usd(outcome.npv-fee))+
-        para((outcome.npv-fee)<0?'You gained cash this month, but the project still misses its 12% return target.':'The project clears its 12% hurdle if the remaining assumptions hold.')+receipt()+btn('next','Read Kite’s next request →')
+        para((outcome.npv-fee)<0?'You gained cash this month, but the project still misses its 12% return target.':'The project clears its 12% hurdle if the remaining assumptions hold.')+receipt()+btn('next','Read Kite’s next request →')+
+        research('How does Kite’s rate compare?', 'Explore cash, profit and return', '#method',
+          row('256 GPUs × 730 hours × 85%', '158,848 billed GPU-h')+
+          row('Reference · $6.30 net', '$1,000,742.40')+
+          row('Kite · $8.50 net',usd(amount/100))+
+          para('The reference uses $7 less 10%. Kite’s fictional offer pays $8.50 net for the same hours. This receipt pays for one month. Project value also includes the equipment purchase and future costs and receipts.'))
       break
     case 'next':
       paid()
       body=title('Kite Robotics · Next decision','Should you sell a managed service?')+para('Kite asks about a managed cluster. They haven’t promised a premium. Your existing fleet is fully committed through month 36.')+
         row('License setup estimate','$300,000')+row('Build setup estimate','$1,087,840')+
-        para('Both add ongoing costs. Choose what to investigate before spending.')+btn('seek','Ask for a signed commitment')+btn('stay','Keep the wholesale plan',true)
+        para('Both add ongoing costs. Choose what to investigate before spending.')+btn('seek','Ask for a signed commitment')+btn('stay','Keep the wholesale plan',true)+
+        research('Would a managed service pay?', 'Compare wholesale, license and build', 'services.html',
+          para('Keep wholesale as the baseline. What premium would cover the launch delay, software and staffing if fewer hours sold? Kite has made no commitment.')+
+          para('Explore the tradeoff separately. Your fleet stays allocated to Kite through month 36.'))
       break
     case 'seek':case 'stay':
       paid()

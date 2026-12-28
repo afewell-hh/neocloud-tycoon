@@ -9,3 +9,5 @@ Read README.md, kickoff/README.md and docs/charter.md. The founder campaign supe
 5. **Human owner.** Decide acceptance, scope expansion, deployment and sharing. Submit a short handoff with revision, goal, changed behavior, evidence, unresolved risks and one next decision. Stop at the agreed boundary. Avoid unattended merges, paid services and permanent agent permissions.
 
 Independent analysis can run in parallel. Only one writer owns a given file. For a new customer-inspired question, begin with .github/ISSUE_TEMPLATE/field-case.md. A useful answer to the live question takes priority over making it playable.
+
+For a report that may also affect NeoCloud Economics, follow [the feedback guide](kickoff/feedback.md). Keep one reply owner and separate the game outcome from the upstream evidence decision.

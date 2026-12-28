@@ -24,7 +24,12 @@ const figures = {
         "npv": -63346
       },
       "price": 21952000,
-      "name": "Spectrum-X"
+      "name": "Spectrum-X",
+      "servers": 19200000,
+      "count": 12,
+      "switches": 1152000,
+      "media": 440000,
+      "other": 1160000
     },
     "ib": {
       "2": {
@@ -47,7 +52,12 @@ const figures = {
         "npv": 43904
       },
       "price": 21844750,
-      "name": "InfiniBand"
+      "name": "InfiniBand",
+      "servers": 19200000,
+      "count": 6,
+      "switches": 684750,
+      "media": 800000,
+      "other": 1160000
     },
     "oc": {
       "2": {
@@ -70,7 +80,12 @@ const figures = {
         "npv": 627854
       },
       "price": 21260800,
-      "name": "OCP whitebox"
+      "name": "OCP whitebox",
+      "servers": 19200000,
+      "count": 12,
+      "switches": 460800,
+      "media": 440000,
+      "other": 1160000
     }
   }
 }
