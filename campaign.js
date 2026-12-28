@@ -4,7 +4,8 @@ const expansion=['Pitch','Plan','Runway']
 const openingGoal=el('companyGoal').textContent
 const dollars=cents=>'$'+(cents/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
 const line=(label,value)=>`<div class="row"><span>${label}</span><strong>${value}</strong></div>`
-let lead,design,crew,receipt
+let lead,design,crew,receipt,settlement,declined=false
+el('companyBoard').open=!matchMedia('(max-width:760px)').matches
 function trail(stage) {
   const hall=typeof stage==='string'
   const steps=hall?expansion:chapters
@@ -19,6 +20,14 @@ function trail(stage) {
   el('trail').innerHTML=closed?'':steps.map((name,i)=>
     `<li ${i===index?'aria-current="step"':i<index?'class="past"':''}><b>${i<index?'✓':'0'+(i+1)}</b>${name}</li>`).join('')
 }
+function refreshBoard(field=false){
+  const m=rehearsal && lab.service(rehearsal)
+  el('boardAlert').textContent=''
+  companyBoard({run:rehearsal,start:m,settlement,declined,field})
+  el('record').innerHTML=line('Starting role',lead)+line('Design',design||'Pending')+
+    line('Deployment',crew||'Pending')+line('Service',m?'M'+m:rehearsal?.signature?'Expired':'Unconfirmed')+
+    line('Rent collected',receipt?dollars(receipt.collected):'$0')
+}
 function scene(index,role,title,content) {
   trail(index)
   el('opening').hidden=true
@@ -29,10 +38,7 @@ function scene(index,role,title,content) {
   el('task').innerHTML=content
   el('next').replaceChildren()
   el('message').textContent=''
-  const m=rehearsal && lab.service(rehearsal)
-  el('record').innerHTML=line('Starting role',lead)+line('Design',design||'Pending')+
-    line('Deployment',crew||'Pending')+line('Service',m?'M'+m:rehearsal?.signature?'Expired':'Unconfirmed')+
-    line('Rent collected',receipt?dollars(receipt.collected):'$0')
+  refreshBoard()
   el('heading').focus({preventScroll:true})
   window.scrollTo(0,0)
 }
@@ -41,6 +47,7 @@ function stop(title,copy,index) {
   action('Start a new run',()=>location.reload(),true)
 }
 function decline() {
+  declined=true
   stop('You kept the hall open.', '<p>You declined Kite before committing. Northstar retains $25 million and has no contracted rent. Look for another customer or revisit the offer in a new run.</p>',0)
 }
 function bid(job) {
@@ -99,7 +106,10 @@ function deploy(personal) {
 function field() {
   el('desk').hidden=true
   el('commission').hidden=false
-  paintLab({progress:()=>trail(2),brief:brief})
+  paintLab({progress:()=>{
+    trail(2)
+    refreshBoard(true)
+  },brief:brief})
 }
 function delegatedReview() {
   const s=rehearsal
@@ -159,6 +169,7 @@ function funding(start) {
 function finish(f,books) {
   if(f.month!==lab.service(rehearsal)||f.shortfall||!books.collected||receipt) return
   receipt=books
+  settlement=f
   el('receiptAmount').textContent=dollars(books.collected)+' · M'+f.paidIn
   el('receiptFacts').innerHTML=line('Cash after settlement',dollars(f.closing))+
     line('Protected floor',dollars(f.floor))+line('Still owed by Kite',dollars(books.outstanding))+
@@ -217,7 +228,10 @@ function inquiry(f,books,summary=false) {
     scene(passed || reasons.length?'Closed':'Plan','Lumen · Screening result',title,`<p>${result}</p>
       <div class="task">${line('Signed customers','1 · Kite')}${line('Unassigned GPUs','0')}${line('Cash unchanged',dollars(f.closing))}${line('Supplier credit',dollars(f.credit))}</div>
       <p>No new contract, equipment or rent. Hall 02 still needs funding, installation and its own acceptance tests.</p>`)
-    if(!passed && !reasons.length) action('Plan Hall 02 →',()=>planLumen(f,full),true)
+    if(!passed && !reasons.length){
+      draftBoard(lumen.terms(full).nodes,'Invited to plan')
+      action('Plan Hall 02 →',()=>planLumen(f,full),true)
+    }
     action('Start a new run',()=>location.reload())
   }
 }

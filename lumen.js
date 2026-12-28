@@ -64,6 +64,7 @@ function planLumen(f,full,draft){
     el('funding').innerHTML=line('Equipment estimate',dollars(p.equipment))+line('Credit',dollars(f.credit))+
       line('Still to fund',dollars(p.due))+line('Bank cash',dollars(f.closing))+line('Protected floor',dollars(f.floor))
     const status=p.issues.length?'Revise the fabric':p.margin<0?'Funding gap':'Ready for diligence'
+    draftBoard(nodes,status,stakes[offer],p)
     el('assessment').innerHTML='<h3>'+status+'</h3>'+p.issues.map(issue=>'<p>'+issue+'</p>').join('')+
       line(p.margin<0?'Short of floor and startup buffer':'Above floor and startup buffer',dollars(Math.abs(p.margin)))+
       line('Ownership retained',(100-stakes[offer])+'%')
@@ -75,7 +76,8 @@ function planLumen(f,full,draft){
       line('Equipment after credit',dollars(p.due))+line('Proposed equity',dollars(offers[offer])+' for '+stakes[offer]+'%')+
       line('Projected cash after purchase',dollars(p.cash))+line('Floor plus startup buffer',dollars(f.floor+buffer))+
       '<p>Verify power, cooling, optics, delivery and operating runway before promising service. No new order, ownership change or contract.</p>')
-      action('Test operating runway →',()=>showRunway(f,full,p,{links,cages,offer,shocks:draft?.shocks}))
+      draftBoard(nodes,status,stakes[offer],p)
+      action('Test operating runway →',()=>showRunway(f,full,p,{links,cages,offer,stake:stakes[offer],shocks:draft?.shocks}))
       action('Start a new run',()=>location.reload())
     },true)
     action('Hold the build',()=>stop('Hall 02 remains on hold.',

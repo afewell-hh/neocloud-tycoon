@@ -42,6 +42,7 @@ function showRunway(f,full,p,draft){
   function refresh(){
     const r=projectRunway(full,p.cash,f.floor,shocks)
     const risk=r.breach
+    draftBoard(lumen.terms(full).nodes,'Floor protected',draft.stake,p,r)
     el('lowPoint').innerHTML=`<h3>${risk?'First floor breach · M'+risk.month:'Floor protected through M'+r.collection}</h3>
       <div class="amount">${dollars(Math.abs(r.margin))} ${risk?'needed':'to spare'}</div>
       <p>${risk?'Hold before committing. The gap covers all costs through the first planned collection. Later rent cannot repair an earlier breach.':'Minimum cash stays at or above your floor before the first receipt.'}</p>
@@ -51,10 +52,13 @@ function showRunway(f,full,p,draft){
     el('schedule').innerHTML='<p>Pay costs at opening. Accept and sign at close before service. Rows after a breach assume unfunded spending to show the total gap.</p>'+
       r.rows.map(row=>line('M'+row.month+' · '+row.label+' (−'+dollars(row.cost)+')',signedMoney(row.cash))).join('')
     el('next').replaceChildren()
-    if(!risk) action('Keep this forecast',()=>stop('Runway review · M'+r.collection,
+    if(!risk) action('Keep this forecast',()=>{
+      stop('Runway review · M'+r.collection,
       '<p>Service starts in M'+r.start+'. The first payment clears after operating costs. Confirm the delivery window and buyer terms before committing.</p>'+
       line('Lowest cash',dollars(r.minimum))+line('Projected closing cash',dollars(r.closing))+
-      line('Still owed by Lumen',dollars(r.outstanding))+'<p>No signed Lumen contract or funds posted.</p>','Closed'),true)
+      line('Still owed by Lumen',dollars(r.outstanding))+'<p>No signed Lumen contract or funds posted.</p>','Closed')
+      draftBoard(lumen.terms(full).nodes,'Forecast reviewed',draft.stake,p,r)
+    },true)
     action('Revise equipment or equity',()=>planLumen(f,full,{...draft,shocks}))
     action('Hold the expansion',()=>stop('Hall 02 remains on hold.',
       '<p>No equipment or equity changes.</p>'+line('Cash unchanged',dollars(f.closing))+

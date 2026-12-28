@@ -3,9 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>First rent · Northstar Compute | NeoCloud Tycoon</title>
-<link rel="stylesheet" href="roles.css?v=1de7c2fc33">
-<link rel="stylesheet" href="commission.css?v=1de7c2fc33">
-<link rel="stylesheet" href="campaign.css?v=1de7c2fc33">
+<link rel="stylesheet" href="roles.css?v=a8027ea84e">
+<link rel="stylesheet" href="commission.css?v=a8027ea84e">
+<link rel="stylesheet" href="campaign.css?v=a8027ea84e">
+<link rel="stylesheet" href="dashboard.css?v=a8027ea84e">
 <header><strong>◈ NeoCloud <em>Tycoon</em></strong><small id="chapter">Chapter 01 / First rent</small>
 <a href="roles.html" target="_blank" rel="noopener">Open individual exercises ↗</a><a href="https://github.com/afewell-hh/neocloud-tycoon/issues/1" target="_blank" rel="noopener noreferrer">Public feedback ↗</a></header>
 <main>
@@ -20,7 +21,7 @@
       <h1>One empty hall.<br><em>Build a cloud empire.</em></h1>
       <p>Kite Robotics needs 32 servers with eight B300 GPUs each. Bring 256 GPUs online, win the contract and decide whether to reserve Hall 02 before the first rent arrives.</p>
     </div>
-    <img src="campus.svg?v=1de7c2fc33" alt="Northstar’s first data hall and expansion plans">
+    <img src="campus.svg?v=a8027ea84e" alt="Northstar’s first data hall and expansion plans">
   </div>
   <dl><div><dt>Starting cash</dt><dd>$25,000,000</dd></div><div><dt>Kite offer</dt><dd>$1,350,208 / mo</dd></div><div><dt>Fleet</dt><dd>0 / 256 GPUs</dd></div><div><dt>First rent</dt><dd>$0 collected</dd></div></dl>
   <h2>Who will lead the bid?</h2>
@@ -30,7 +31,18 @@
   </nav>
   <p class="note">Both routes lead to first rent. Continuing to Hall 02 is optional. You can stop at any time. This offline rehearsal uses fictional terms and resets on reload.</p>
 </div>
+<div id="fieldBoard"></div>
 <div id="desk" hidden>
+  <details id="companyBoard">
+    <summary>Northstar · Company<span id="boardSummary"></span><span id="boardAlert" role="status"></span></summary>
+    <div id="fleet"></div>
+    <div id="position"></div>
+    <div id="proposal" hidden></div>
+    <div><small>Run summary</small><div id="record"></div>
+      <hr><small>Company goal</small>
+      <p id="companyGoal">Turn dependable service into the next investment. Keep enough cash to operate while you wait for payment.</p>
+    </div>
+  </details>
   <section>
     <div class="tag" id="role"></div>
     <h2 id="heading" tabindex="-1"></h2>
@@ -38,29 +50,26 @@
     <output id="message" aria-live="polite"></output>
     <div class="actions" id="next"></div>
   </section>
-  <aside><div class="tag">Northstar · Run summary</div><h3>Kite Robotics</h3>
-    <div id="record"></div>
-    <hr><small>Company goal</small>
-    <p id="companyGoal">Turn dependable service into the next investment. Keep enough cash to operate while you wait for payment.</p>
-  </aside>
+
 </div>
 <div id="commission" hidden></div>
-<footer>Guided simulation · No live orders or cash postings. Reload to restart. <a href="guide.html" target="_blank" rel="noopener">How the chapter works</a> · A Geniverse application<br>Preview 1de7c2fc33 · <a href="https://github.com/afewell-hh/neocloud-tycoon/issues/1" target="_blank" rel="noopener noreferrer">Public feedback ↗</a> · Share only fictional examples. No private details.</footer>
+<footer>Guided simulation · No live orders or cash postings. Reload to restart. <a href="guide.html" target="_blank" rel="noopener">How the chapter works</a> · A Geniverse application<br>Preview a8027ea84e · <a href="https://github.com/afewell-hh/neocloud-tycoon/issues/1" target="_blank" rel="noopener noreferrer">Public feedback ↗</a> · Share only fictional examples. No private details.</footer>
 </main>
 <dialog id="closeReview" aria-labelledby="closeTitle">
   <div class="row"><small class="tag">Working capital</small><form method="dialog"><button>Exit forecast</button></form></div>
   <div id="closeBody"></div>
 </dialog>
-<script src="kite.js?v=1de7c2fc33"></script>
-<script src="change.js?v=1de7c2fc33"></script>
-<script src="design.js?v=1de7c2fc33"></script>
-<script src="racks.js?v=1de7c2fc33"></script>
-<script src="commission.js?v=1de7c2fc33"></script>
-<script src="commission-ui.js?v=1de7c2fc33"></script>
-<script src="figures.js?v=1de7c2fc33"></script>
-<script src="capital.js?v=1de7c2fc33"></script>
-<script src="capital-ui.js?v=1de7c2fc33"></script>
-<script src="runway.js?v=1de7c2fc33"></script>
-<script src="lumen.js?v=1de7c2fc33"></script>
-<script src="campaign.js?v=1de7c2fc33"></script>
+<script src="kite.js?v=a8027ea84e"></script>
+<script src="change.js?v=a8027ea84e"></script>
+<script src="design.js?v=a8027ea84e"></script>
+<script src="racks.js?v=a8027ea84e"></script>
+<script src="commission.js?v=a8027ea84e"></script>
+<script src="commission-ui.js?v=a8027ea84e"></script>
+<script src="figures.js?v=a8027ea84e"></script>
+<script src="capital.js?v=a8027ea84e"></script>
+<script src="capital-ui.js?v=a8027ea84e"></script>
+<script src="runway.js?v=a8027ea84e"></script>
+<script src="lumen.js?v=a8027ea84e"></script>
+<script src="dashboard.js?v=a8027ea84e"></script>
+<script src="campaign.js?v=a8027ea84e"></script>
 </html>
