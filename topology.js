@@ -14,7 +14,7 @@ function planeState(sheet,plane,fault){
   return leaves
 }
 
-function openTopology(context){
+function openTopology(context,challenge=false){
   const modal=el('networkLab')
   const sample=!context
   const full=context?.full??false
@@ -29,8 +29,9 @@ function openTopology(context){
     <div class="netHead"><small class="tag">Hall 02 · ${sample?'Sample pilot':'Your draft'} · ${nodes} nodes</small>
       <form method="dialog"><button autofocus>Close lab</button></form></div>
     <div class="netBody">
-      <h2 id="netTitle">Which leaf loses the most capacity?</h2>
-      <p>Try taking spine S1 offline in plane B. Compare the supplier’s R1 with the corrected R2. Each line groups parallel 800G links.</p>
+      <div class="labModes"><button id="predictStart">Take the 3-round challenge →</button><button id="predictionExit" hidden>Exit to free exploration</button></div>
+      <h2 tabindex="-1" id="netTitle">Which leaf loses the most capacity?</h2>
+      <p id="netBrief">Try taking spine S1 offline in plane B. Compare the supplier’s R1 with the corrected R2. Each line groups parallel 800G links.</p>
       <div class="netBar">
         <div role="group" aria-label="Network plane"><button id="planeA">Plane A</button><button id="planeB">Plane B</button></div>
         <div role="group" aria-label="Supplier revision"><button id="netR1">R1 · Original</button><button id="netR2">R2 · Revised</button></div>
@@ -41,7 +42,8 @@ function openTopology(context){
           <div id="netFault" role="status"></div>
           <button id="restoreNet">Restore network</button>
         </div>
-        <div class="netInspect">
+        <div id="predictionBody" class="netInspect" hidden></div>
+        <div class="netInspect" id="freeInspector">
           <small>Switch inspector</small><div id="netDetail"></div>
         </div>
       </div>
@@ -67,7 +69,7 @@ function openTopology(context){
     corrected=rev===2
   })
   choose('restoreNet',()=>{fault=null})
-  function draw(focus){
+  function draw(focus,practice=false){
     const sheet=supplierSheet(full,cages,corrected)
     const leaves=planeState(sheet,plane,fault)
     const active=id=>selected===id
@@ -91,6 +93,10 @@ function openTopology(context){
       <svg viewBox="0 0 400 120" aria-hidden="true">${routes}</svg>
       <div class="netLeaves">${leaves.map(l=>device(l.leaf,l.leaf,l.paths.map(p=>count(p.active)).join(' + '),capacity(l.active))).join('')}</div>
       <p>Leaf counts show active links to S1 + S2. A ? means the supplier omitted a count.</p>`
+    if(practice){
+      for(const b of el('netGraph').querySelectorAll('button')) b.disabled=true
+      return
+    }
     for(const button of el('netGraph').querySelectorAll('button')) choose(button.id,()=>{selected=button.id.slice(3)})
     for(const id of ['planeA','planeB','netR1','netR2']) el(id).setAttribute('aria-pressed',String(id==='plane'+plane || id===(corrected?'netR2':'netR1')))
     const faultName=fault?.device?.replace('S',' · S')??(fault?fault.leaf+' → '+fault.spine.slice(1)+' · link '+fault.link:'')
@@ -126,16 +132,48 @@ function openTopology(context){
     const stress=projectRunway(full,plan.cash,floor,{...shocks,retest:true},draft.prepay)
     el('netImpact').innerHTML+=`<p>With one failed test and your other delays, service starts in M${stress.start}. ${stress.refund?'Refund '+dollars(stress.refund)+' at M'+stress.target+' opening.':'Standard billing · No advance to refund.'} ${dollars(Math.abs(stress.margin))} ${stress.breach?'short of':'above'} the cash floor.</p>`
   }else el('netImpact').innerHTML+='<p>In the campaign, a missed M12 pilot start returns the $128,000 advance if you took it. The $16,000 discount stays.</p>'
+  const title=el('netTitle').textContent
+  const brief=el('netBrief').textContent
+  function mode(playing){
+    modal.classList.toggle('predicting',playing)
+    for(const id of ['predictStart','freeInspector','netFault','restoreNet','netImpact']) el(id).hidden=playing
+    modal.querySelector('.netBar').hidden=playing
+    el('predictionBody').hidden=el('predictionExit').hidden=!playing
+  }
+  el('predictStart').onclick=()=>{
+    const prior={corrected,plane,selected,fault}
+    mode(true)
+    startPrediction(full,cages,(scenario,reveal)=>{
+      plane=scenario.plane
+      corrected=scenario.corrected
+      selected=''
+      fault=reveal?{device:plane+'S'+scenario.spine}:null
+      draw(null,true)
+      el('netDetail').replaceChildren()
+      el('netFault').replaceChildren()
+    },()=>{
+      mode(false)
+      ;({corrected,plane,selected,fault}=prior)
+      el('netTitle').textContent=title
+      el('netBrief').textContent=brief
+      el('predictionBody').replaceChildren()
+      draw('predictStart')
+      modal.scrollTop=0
+    })
+  }
+  mode(false)
   draw()
   modal.showModal()
+  if(challenge) el('predictStart').click()
   modal.scrollTop=0
 }
 el('tryTopology').onclick=()=>openTopology()
 function networkShortcut(){
-  if(location.hash==='#network' && !el('networkLab').open && !el('opening').hidden) openTopology()
+  if(['#network','#challenge'].includes(location.hash) && !el('networkLab').open && !el('opening').hidden)
+    openTopology(null,location.hash==='#challenge')
 }
 window.addEventListener('hashchange',networkShortcut)
 el('networkLab').onclose=()=>{
-  if(location.hash==='#network') history.replaceState(null,'',location.pathname+location.search)
+  if(['#network','#challenge'].includes(location.hash)) history.replaceState(null,'',location.pathname+location.search)
 }
 networkShortcut()

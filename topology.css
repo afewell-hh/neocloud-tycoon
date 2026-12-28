@@ -42,3 +42,14 @@
  #netGraph button span{font-size:clamp(10px,3.1vw,13px)}
 }
 #netGraph{scroll-margin-top:86px}
+.labModes{display:flex;justify-content:flex-end;margin-bottom:8px}
+#networkLab .labModes button{color:var(--ice);border-color:#406176}
+#networkLab.predicting #netGraph button:disabled{opacity:1;cursor:default}
+.predicting .netGrid{margin-top:18px;align-items:start}
+#predictForm label{margin:12px 0}
+#predictionBody select{width:100%}
+#predictionBody .primary{margin-top:12px}
+#predictionBody .verdict{border-bottom:1px solid var(--edge);margin:12px 0}
+.verdict .right{color:var(--mint)}
+.verdict .review{color:var(--gold)}
+#netTitle:focus{outline:none}
