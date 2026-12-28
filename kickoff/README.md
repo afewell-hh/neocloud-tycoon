@@ -2,6 +2,8 @@
 
 [Open on a phone](https://afewell-hh.github.io/neocloud-tycoon/) · [Campaign and cash checks](campaign.md) · [Review #1](https://github.com/afewell-hh/neocloud-tycoon/issues/1) · [Proposed playable #2](https://github.com/afewell-hh/neocloud-tycoon/issues/2)
 
+**New planning exercise · [The last test slot](procurement/README.md)** — Compare cash against delivery risk, [audit the fabric budget](procurement/evidence.md) and [review the proposed playtest](procurement/study.md). The live preview still uses the original assumptions.
+
 You start with enough money to put a fleet on the floor and very little room to be wrong. Buy the equipment, watch it sit dark, and decide whether to trust a contractor or fix a delivery problem yourself. When the first million arrives, your buyer wants a managed service. Come back to find out whether they will commit enough money to justify hiring a team, or whether renting the same machines wholesale is the better business.
 
 **Stage 0.** The browser tells a branching story from fixed examples. It has no persistent company, free-form AI, live lab, telemetry or market feed. Reload to reset. The earlier [daily exercise](../scenarios/001/) has its own $2 rate and contract. Never mix its evidence or rates into this monthly campaign.
