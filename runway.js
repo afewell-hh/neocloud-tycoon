@@ -59,6 +59,7 @@ function showRunway(f,full,draft){
       </div>
       <div id="deal" aria-live="polite"></div>
     </div>
+    <button id="mapDraft">Inspect switches and simulate outages →</button>
     <details id="readiness">
       <summary>Check the Hall 02 uplinks</summary>
       <div id="checkBody"></div>
@@ -100,6 +101,7 @@ function showRunway(f,full,draft){
       line('Full price due at M'+r.collection+' close',dollars(r.rent))
     el('deal').innerHTML=deal+(r.refund?'<p>Delivery slipped. Refund at M'+r.target+' opening before paying costs. The first month stays discounted.</p>':'')
     const reviewed=draft.review===readinessKey(full,draft)
+    el('mapDraft').onclick=()=>openTopology({full,draft,plan:p,floor:f.floor,shocks,reviewed})
     const needsCheck=draft.prepay && !reviewed
     el('readiness').querySelector('summary').textContent=reviewed?'Uplink plan checked · Commissioning pending':
       needsCheck?'Review uplinks to keep the advance forecast':'Check the Hall 02 uplinks'
