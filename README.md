@@ -2,13 +2,17 @@
 
 **A digital twin of the AI infrastructure economy** is the long-term goal. Our first experiment asks whether a real infrastructure question can become a useful engineering lesson and a consequential executive decision in the same fictional company.
 
-### Try Northstar Compute
+### Start here
+
+The first campaign will open with a founder, an empty hall and an offer worth winning. Follow [the project issues](https://github.com/afewell-hh/neocloud-tycoon/issues) for the current decision. This public development repository has no license yet. Keep personal data, real contracts, playtest records and client material out of issues and commits.
+
+### Earlier experiment · Northstar Compute
 
 Open [the acceptance window](scenarios/001/index.html) in a browser from a local checkout. Keep model.js alongside it. No install, account, server, telemetry or API key is required. GitHub's file view shows source code.
 
 Sales wants to invoice a 256-GPU cluster. What can the virtual network rehearsal prove? Should the CEO pay to move a physical test forward? Choose a role and commit to a decision before reading the comparison. For a deeper engineering exercise, [write a four-line handoff](scenarios/001/engineering.md).
 
-**Status** · Internal teaching prototype. All reports, prices, contracts and the company are fictional. No lab was run. Feedback is scripted. Human learning, usability and real-world economics remain unverified.
+**Status** · Historical teaching prototype. All reports, prices, contracts and the company are fictional. No lab was run. Feedback is scripted. Human learning, usability and real-world economics remain unverified.
 
 ### Work in this repository
 
@@ -16,4 +20,4 @@ Sales wants to invoice a 256-GPU cluster. What can the virtual network rehearsal
 - [Agent instructions](AGENTS.md) define who plans, builds, challenges and accepts a change.
 - [Pilot protocol](docs/pilot.md) defines the first evaluation. [Field intake](.github/ISSUE_TEMPLATE/field-case.md) turns the next live question into a bounded issue.
 
-Run `node --test scenarios/001/*.test.js` with Node.js 22 or later. There are no packages to install. Keep the project private while testing the learning process.
+Run `node --test scenarios/001/*.test.js` with Node.js 22 or later. There are no packages to install. Keep participant records private.
