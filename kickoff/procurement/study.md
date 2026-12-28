@@ -8,10 +8,10 @@ Keep the founder story. Investigate the gap between a clean purchase screen and 
 
 | Evidence | Implication to test | What it cannot establish |
 |---|---|---|
-| [Ryan, Rigby & Przybylski, 2006](https://doi.org/10.1007/s11031-006-9051-8) connect autonomy and competence in play with enjoyment and further play. | Give players a credible walk-away, a repair they can understand and feedback on the difference they made. | That business professionals will return or want more interface complexity. |
+| [Ryan, Rigby & Przybylski, 2006](https://selfdeterminationtheory.org/SDT/documents/2006_RyanRigbyPrzybylski_MandE.pdf) connect autonomy and competence in play with enjoyment and further play. | Give players a credible walk-away, a repair they can understand and feedback on the difference they made. | That business professionals will return or want more interface complexity. |
 | [Cardona-Rivera et al., 2014](https://www.cs.uky.edu/~sgware/reading/papers/cardonarivera2014foreseeing.pdf) found higher reported agency with distinguishable consequences in interactive stories. | Show the timing consequence before purchase. Let the player replay with one dependency changed. | An optimal number of bids or a conversion rate for a management game. |
-| [Wouters et al., 2013](https://research-portal.uu.nl/en/publications/a-meta-analysis-of-the-cognitive-and-motivational-effects-of-seri/) found learning and retention advantages in aggregate, with no statistically significant motivation advantage over conventional instruction. | Measure unaided transfer and voluntary replay separately. | That finishing a lesson signals enjoyment. |
-| [Hämäläinen, Tavast & Kunnari, 2023](https://doi.org/10.1145/3544548.3580688) studied synthetic responses about games as art. The authors recommend real validation. | Use simulated panels to generate testable objections and pilot interview language. | That simulated respondents represent buyers, reveal prevalence or establish demand. |
+| [Wouters et al., 2013](https://eric.ed.gov/?id=EJ1008015) found learning and retention advantages in aggregate, with no statistically significant motivation advantage over conventional instruction. | Measure unaided transfer and voluntary replay separately. | That finishing a lesson signals enjoyment. |
+| [Hämäläinen, Tavast & Kunnari, 2023](https://acris.aalto.fi/ws/portalfiles/portal/106452436/SCI_H_m_l_inen_etal_CHI_2023.pdf) studied synthetic responses about games as art. The authors recommend real validation. | Use simulated panels to generate testable objections and pilot interview language. | That simulated respondents represent buyers, reveal prevalence or establish demand. |
 
 ## Simulated panels · hypotheses only
 
