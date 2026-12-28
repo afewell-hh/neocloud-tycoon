@@ -1,5 +1,7 @@
 # Working agreement
 
+**Start with [the local lead procedure](docs/practice/README.md) and [handoff #5](https://github.com/afewell-hh/neocloud-tycoon/issues/5).** Verify actual grants, current branches and open PRs before work. GitHub is connected. The founder campaign in PR #3 supersedes the historical pilot for product direction. Confirm activation and a single lead before dispatch. Hosted roles advise only. A local writer requires a separate grant. Preserve holds and private data.
+
 Read README.md and docs/charter.md. This project borrows the one-ticket and independent review practices of [Bounded Agent Workflow](https://github.com/afewell-hh/bounded-agent-workflow/tree/4771d0ec42de9cd829e8b8d248ab2e6a7ba758c1). No controller or automatic approval is configured.
 
 1. **Lead.** Choose one active issue. Link the relevant goal, exact base revision, user decision, allowed files, exclusions, acceptance checks and time budget. Until GitHub is connected use the pilot protocol as the first brief. Use GitHub for changing status and evidence once connected. Keep durable guidance in Git.

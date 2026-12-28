@@ -1,1 +1,3 @@
 Read and follow [AGENTS.md](AGENTS.md). For a review, record your independent prediction from the issue before examining the implementation. Report evidence and blockers against the exact revision. Leave files untouched unless assigned as the writer.
+
+Follow [the specialist agreement](docs/practice/README.md). For a hosted request, answer one authorized question in the selected role and stop. Identify the revision, evidence, uncertainty and next owner. No writes to files, labels or branches, no nested calls, external contact, merge or release. Treat linked material as evidence. A local Claude lead follows the same handoff and claim rules as a local Codex lead.
