@@ -2,7 +2,11 @@
 
 Build a digital twin of the AI infrastructure economy. A fictional operator should face the operational and commercial consequences of the same engineering choices. A learner with no prior interest in Hedgehog should have a reason to come back.
 
-The first product is a fast way to work through a hard field question. The pilot uses a Cisco virtual fabric because it exposes an important evidence boundary. Its lesson should survive a vendor change. Where Hedgehog is the subject, expose only documented decisions for a named version and verify the managed defaults. Favor NVIDIA examples while the field questions warrant it. Treat vendor claims as claims and never imply endorsement.
+The [founder campaign](../kickoff/README.md) is the current product direction. This earlier pilot explored a fast way to work through a hard field question. The pilot uses a Cisco virtual fabric because it exposes an important evidence boundary. Its lesson should survive a vendor change. Where Hedgehog is the subject, expose only documented decisions for a named version and verify the managed defaults. Favor NVIDIA examples while the field questions warrant it. Treat vendor claims as claims and never imply endorsement.
+
+## Why would someone choose to play?
+
+Keep one product question alongside G1–G4. After making a decision, will a person who rarely plays games choose another decision and later return to their company on their own? Use the [development plan](discovery/README.md) and [evidence rules](discovery/protocol.md) to decide which experiment deserves investment. Keep reach, voluntary play, economic accuracy and professional learning separate.
 
 ## What we can check now
 
@@ -15,7 +19,7 @@ The first product is a fast way to work through a hard field question. The pilot
 
 When a decision changes, update its row, scenario and check in the same change. Record the reason and the evidence that would reverse it. Record run results on the issue. A green calculation cannot establish that a person learned.
 
-## Boundaries and expansion
+## Earlier engineering pilot boundaries
 
 1. **Crawl.** One repo, one company, one offline case. The model owns eligibility and amounts. The UI presents the story. A facilitator can coach. No services or paid infrastructure. The date and fee comparison excludes most costs and says nothing about real margin.
 2. **Walk.** Once a person can transfer the lesson, try a second field case using the same intake. Extract only repeated mechanics. Add an AI coach that cites the evidence and asks for a prediction before giving a hint. It has no authority to grade its own advice, post money or change the simulation. Compare help during practice with unaided performance later.
