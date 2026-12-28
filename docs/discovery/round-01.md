@@ -20,7 +20,7 @@ Three fresh-context Codex GPT-6 reviewers received short text descriptions of th
 
 ## A fair next test
 
-**Decision to make.** Does acting on a promise and seeing the result interest infrequent players enough to justify a persistent company prototype? The competing explanation is that the numbers themselves answer their question. A third possibility is that the business decision is less interesting than taking technical responsibility.
+**Decision to make.** Does acting on a promise and seeing the result interest infrequent players enough to justify a persistent company prototype? The competing explanation is that the numbers themselves answer their question. A third possibility is that the business decision is less interesting than taking technical responsibility. The same repair follows every contract choice. A repair decision alone cannot demonstrate attachment to the prior deal.
 
 1. **After owner approval**, invite a small formative wave of six adults who report playing games on at most one day in the prior month. Start with two infrastructure decision makers, two engineers and two business newcomers. Ask what they actually do with similar decisions. Record gaming frequency and role separately. Treat this cut as a sampling choice, revisit if it misses the audience. Obtain consent. Keep recruiting, notes and identifying information private. No session recording or automatic tracking.
 2. **Start everyone at the same receipt.** Use a one-screen recap of company, contract and cash. This isolates the sequel. It does not measure how many people survive the opening. Use an entirely separate cold group later to test the full path. Do not mix a guided demo, synthetic role or returning founder into the cold sample.
@@ -29,11 +29,22 @@ Three fresh-context Codex GPT-6 reviewers received short text descriptions of th
 5. **Run the focus discussion last.** Collect an individual explanation of where they would leave and one thing worth keeping before discussing as peers. Ask for opposing cases. Where one group wants a technical puzzle and another wants delegation, preserve both observations. Do not reveal synthetic predictions until the human record is closed. Separate post-task interest in a maintenance puzzle from self-initiated play.
 6. **Keep inference modest.** A self-selected path diagnoses preference and friction. It cannot estimate the causal effect of adding a story. For a later comparison randomly allocate fresh participants within role to a matched interactive or analytical version. Equalize numbers, legibility, exposure opportunity and decision effort. Predefine the meaningful improvement, budget and sample size using pilot baselines. Neither format should require completion.
 
+### Score before discussing
+
+| Observation | Count | Keep separate |
+|---|---|---|
+| Receipt shown | Every eligible participant, including an immediate exit | Unavailable or declined participation before exposure |
+| First decision | Choose flexible coverage, guaranteed coverage or deliberately stay wholesale | Looking at a price without choosing, help or exit |
+| Voluntary second decision | After seeing the first outcome, choose a loaner, seek an exception or deliberately hold and identify the remaining obligation | Merely opening the hall, following a facilitator prompt, or clicking a solution |
+| Reason after stopping | Record whether their own explanation connects the prior promise, cash or team to the new decision, describes only the repair, or remains unclear | Do not infer attachment from completing the puzzle or agreeing with a suggested reason |
+
+Keep one private row per session with role, play frequency, card order, first selection, first decision, outcome seen, second decision, first help, stop point, unaided explanation and unresolved confusion. Report both the full receipt denominator and the subset who saw an outcome. Record the choice of a dashboard even when a player later switches. Never publish identifying notes or tiny-group quotes.
+
 **Precommitted design decisions for this pilot.** These are inexpensive iteration rules, not statistical cutoffs.
 
 - If a material financial or technical misunderstanding drives a choice, correct it and retest the affected case before interpreting preference.
-- If at least two people across different roles independently make a second decision after an outcome and explain the company consequence, pursue one small save-and-resume test. No adoption claim follows.
-- If only one role continues, test a role-specific opening with new players. If only the numbers draw sustained attention, test a repair-first alternative against analysis. If nobody continues after understanding the offer, retire this hook. If the evidence is mixed or missing, report it as unresolved and repeat only the discriminating part.
+- Only propose one small save-and-resume test if at least one target infrastructure decision maker and one person from another role each voluntarily make the second decision and independently connect it to their earlier commitment, cash or team. The owner still decides whether to build. This is a reason to test persistence, never evidence of return.
+- If only the repair draws interest, test it first without the negotiation. For example, an engineer and newcomer solving the repair while both target buyers exit fails the broad continuation rule. If only one role continues, test a role-specific opening with new players. If only the numbers draw sustained attention, test a repair-first alternative against analysis. If nobody continues after understanding the offer, retire this hook. If the evidence is mixed or missing, report it as unresolved and repeat only the discriminating part.
 - If a player wants a different story, record the reason and first try to change a single decision. Do not translate every request into a feature.
 
 **Return is a later study.** A paper exercise cannot measure spontaneous return. A saved company, a genuinely new decision, private consent and a way to observe a return are prerequisites. Hold any scheduled transfer exercise until after the voluntary window or use a separate cohort. A facilitated follow-up is never counted as spontaneous return.
