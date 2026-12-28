@@ -11,6 +11,24 @@ test('Founder and engineer see one outcome for each plan and schedule',async t=>
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   await page.goto(process.env.PREVIEW_URL||pathToFileURL(path.join(__dirname,'site/index.html')).href)
+  // The title offers a clean first look. A replay goes straight to the hall.
+  for(const [width,height] of [[1280,800],[320,640],[390,844]]) {
+    await page.setViewportSize({width,height})
+    await page.reload()
+    assert.ok(await page.locator('#welcome').isVisible())
+    assert.ok(await page.locator('#campaign').isHidden())
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    const begin=page.locator('#begin')
+    const bounds=await begin.boundingBox()
+    assert.ok(bounds && bounds.y+bounds.height<=height,'First action is visible at '+width)
+    if(width===390 && process.env.SHOTS) await page.screenshot({path:path.join(process.env.SHOTS,'welcome.png')})
+    await begin.focus()
+    await page.keyboard.press('Enter')
+    assert.ok(await page.locator('#welcome').isHidden())
+    assert.ok(await page.locator('#campaign h2').evaluate(el=>el===document.activeElement))
+    assert.equal(await page.locator('#screen').getAttribute('data-page'),'start')
+    assert.equal(await page.locator('.hud strong').first().innerText(),'$25,000,000')
+  }
   const act=async (...actions)=>{
     for(const a of actions) {
       await page.locator(a==='reset'?'#reset':'[data-action="'+a+'"]').evaluate(el=>el.click(),null,{timeout:2000})
@@ -95,6 +113,7 @@ test('Each decision explains itself offline and links to separate research witho
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     await research.locator('summary').click()
   }
+  await page.locator('#begin').click()
   await act('offer','plan')
   await check('#method',['$1,152,000','$440,000','$21,952,000'])
   await act('pick-ib')

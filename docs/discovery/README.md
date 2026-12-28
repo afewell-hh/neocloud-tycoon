@@ -12,6 +12,16 @@ The [founder preview](../../kickoff/README.md) can illustrate one purchase and t
 
 **The missing test is the consequence of a second choice.** In the current preview, both replies end the story, and reloading erases the company. In [proposed build #2](https://github.com/afewell-hh/neocloud-tycoon/issues/2), we intentionally deferred the buyer's response. That scope can test accounting and acceptance. It cannot tell us whether players care about owning Northstar tomorrow. Keep the option to revise that scope before assignment.
 
+## From the first hall to a leading neocloud
+
+The first rent is the opening milestone. The long game is to turn trust and profitable work into the next investment. Let a specialist with a reliable fleet compete with a fast-growing operator. An impressive fleet with no cash to meet its obligations should feel different from a healthy business.
+
+**Opening experiment.** Compare [the company introduction](../../kickoff/frames/welcome.png) with the existing direct entry, keeping the scenario identical. Use fresh infrequent players, separately from the receipt-only test. After the first unprompted action ask “What are you trying to build over time?” and “What would count as success today?” Record whether they distinguish company growth from the first receipt, what they think they can play now, and whether the introduction creates hesitation. If people expect expansion or rankings in this preview, correct the promise. If the extra screen delays starting without improving understanding, try the goal on the hall itself.
+
+**When to test competition.** Start with a personal comparison between two runs once replay is trustworthy. Try an opt-in challenge with identical starting capital, market edition, event sequence, time horizon, difficulty and assistance rules. Compare viable companies on a declared outcome such as ending value after obligations, with delivery and solvency visible. Test whether deliberately missing a delivery or leaving obligations unpaid can inflate rank. Separate assisted runs and preserve a solo path.
+
+Only consider public leaderboards when enough distinct, consenting players regularly finish comparable challenges to sustain a meaningful field. Before a pilot, define a minimum field and privacy floor based on observed participation, then verify both across successive rounds. Below either floor show personal results only. Never fill empty slots with invented rivals. Require verified results, tie and reset rules, opt-out and abuse handling before public scores. If ranking discourages newcomers or damages credible decisions, keep the challenge private.
+
 ## A sequence of decisions over many releases
 
 Expect months of iteration and potentially years of development. Work in short experiments inside that horizon. These are investment decisions with exits. A later row does not become a feature commitment because time passed.

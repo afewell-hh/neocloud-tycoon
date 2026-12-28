@@ -183,4 +183,10 @@ function route(e) {
   window.scrollTo(0,0)
 }
 document.querySelector('article').addEventListener('click',route)
-restart()
+document.querySelector('#begin').addEventListener('click',()=>{
+  document.querySelector('#welcome').hidden=true
+  document.querySelector('#campaign').hidden=false
+  restart()
+  screenEl.querySelector('h2').focus({preventScroll:true})
+  window.scrollTo(0,0)
+})

@@ -10,6 +10,12 @@ You start with enough money to put a fleet on the floor and very little room to 
 
 **Stage 0.** The browser tells a branching story from fixed examples. It has no persistent company, free-form AI, live lab, telemetry or market feed. Reload to reset. The earlier [daily exercise](../scenarios/001/) has its own $2 rate and contract. Never mix its evidence or rates into this monthly campaign.
 
+## Before the first order
+
+[Phone opening](frames/welcome.png) · [Desktop opening](frames/welcome-desktop.png) · [Live control](https://afewell-hh.github.io/neocloud-tycoon/)
+
+Open site/index.html from this branch for the proposed introduction. One illustrated screen shows the ambition to grow a leading neocloud. Start First Rent opens the original empty hall with no purchase or clock advance. Restart returns straight to the hall. Reload returns to the introduction and clears progress. The campus illustration shows an ambition. This preview covers the first chapter only.
+
 ## Five frames · one company
 
 | Empty hall | Purchase | Blocker | First rent | Next choice |
