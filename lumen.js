@@ -36,7 +36,7 @@ const lumen=(()=>{
 function planLumen(f,full,draft){
   const {nodes,buffer,offers}=lumen.terms(full)
   const stakes=[0,20,30]
-  scene(5,'Hall 02 · Conditional equipment plan',nodes+' nodes for Lumen Weather',`
+  scene('Plan','Hall 02 · Conditional equipment plan',nodes+' nodes for Lumen Weather',`
     <p>Design a separate two-plane fabric. Keep your cash floor plus ${dollars(buffer)} for startup. Test how much of Northstar you would give up to fund the equipment.</p>
     <div class="proposals">
       <div class="task"><small>01 · Backend per plane</small>
@@ -69,16 +69,17 @@ function planLumen(f,full,draft){
       line('Ownership retained',(100-stakes[offer])+'%')
     el('next').replaceChildren()
     if(!p.issues.length && p.margin>=0) action('Recommend for diligence',()=>{
-      stop('Planning brief · '+nodes+' nodes',
+      scene('Runway','Hall 02 · Equipment plan ready','Planning brief · '+nodes+' nodes',
       '<p>Request a delivery and financing review for M'+(full?9:12)+'. Keep Kite’s fleet dedicated.</p>'+
       line('Switches','12 × '+cages+' cages')+line('Links per leaf to each spine',links)+
       line('Equipment after credit',dollars(p.due))+line('Proposed equity',dollars(offers[offer])+' for '+stakes[offer]+'%')+
       line('Projected cash after purchase',dollars(p.cash))+line('Floor plus startup buffer',dollars(f.floor+buffer))+
-      '<p>Verify power, cooling, optics, delivery and operating runway before promising service. No new order, ownership change or contract.</p>',5)
+      '<p>Verify power, cooling, optics, delivery and operating runway before promising service. No new order, ownership change or contract.</p>')
       action('Test operating runway →',()=>showRunway(f,full,p,{links,cages,offer,shocks:draft?.shocks}))
+      action('Start a new run',()=>location.reload())
     },true)
     action('Hold the build',()=>stop('Hall 02 remains on hold.',
-      '<p>You kept the proposal open for review. No new order or equity issued.</p>'+line('Cash unchanged',dollars(f.closing))+line('Supplier credit',dollars(f.credit)),5))
+      '<p>You kept the proposal open for review. No new order or equity issued.</p>'+line('Cash unchanged',dollars(f.closing))+line('Supplier credit',dollars(f.credit)),'Closed'))
   }
   if(draft){
     el('links').value=draft.links

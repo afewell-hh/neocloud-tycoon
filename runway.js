@@ -24,7 +24,7 @@ function projectRunway(full,cash,floor,{install=false,retest=false,late=false}={
 function showRunway(f,full,p,draft){
   const base=projectRunway(full,p.cash,f.floor)
   const signedMoney=n=>n<0?'−'+dollars(-n):dollars(n)
-  scene(5,'Hall 02 · Optional stress test','Can you reach Lumen’s first payment?',`
+  scene('Runway','Hall 02 · Optional stress test','Can you reach Lumen’s first payment?',`
     <p>Assume Lumen proceeds and accepts a later start. Carry your projected purchase cash to M${base.target-1} opening. Kite funds its own operations. Ignore all other cash flows.</p>
     <div class="task">${line('After equipment',dollars(p.cash))}${line('Protected floor',dollars(f.floor))}
     <p class="note">The startup buffer is available to spend. Each installation or retest month costs ${dollars(base.setup)}. Each service month costs ${dollars(base.service)} before collection.</p></div>
@@ -54,11 +54,11 @@ function showRunway(f,full,p,draft){
     if(!risk) action('Keep this forecast',()=>stop('Runway review · M'+r.collection,
       '<p>Service starts in M'+r.start+'. The first payment clears after operating costs. Confirm the delivery window and buyer terms before committing.</p>'+
       line('Lowest cash',dollars(r.minimum))+line('Projected closing cash',dollars(r.closing))+
-      line('Still owed by Lumen',dollars(r.outstanding))+'<p>No signed Lumen contract or funds posted.</p>',5),true)
+      line('Still owed by Lumen',dollars(r.outstanding))+'<p>No signed Lumen contract or funds posted.</p>','Closed'),true)
     action('Revise equipment or equity',()=>planLumen(f,full,{...draft,shocks}))
     action('Hold the expansion',()=>stop('Hall 02 remains on hold.',
       '<p>No equipment or equity changes.</p>'+line('Cash unchanged',dollars(f.closing))+
-      line('Additional funding needed for this forecast',dollars(Math.max(0,-r.margin))),5))
+      line('Additional funding needed for this forecast',dollars(Math.max(0,-r.margin))),'Closed'))
   }
   for(const key of Object.keys(shocks)) el(key).onclick=()=>{
     shocks[key]=!shocks[key]

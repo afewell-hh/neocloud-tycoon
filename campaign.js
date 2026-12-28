@@ -1,10 +1,22 @@
 // One disposable run. Only the signed service month crosses into the capital forecast.
 const chapters=['Bid','Design','Deploy','Accept','Grow']
+const expansion=['Pitch','Plan','Runway']
+const openingGoal=el('companyGoal').textContent
 const dollars=cents=>'$'+(cents/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
 const line=(label,value)=>`<div class="row"><span>${label}</span><strong>${value}</strong></div>`
 let lead,design,crew,receipt
-function trail(index) {
-  el('trail').innerHTML=chapters.map((name,i)=>
+function trail(stage) {
+  const hall=typeof stage==='string'
+  const steps=hall?expansion:chapters
+  const index=hall?expansion.indexOf(stage):stage
+  const closed=hall && stage==='Closed'
+  el('chapter').textContent=hall?'Chapter 02 / Hall 02 · Optional':'Chapter 01 / First rent'
+  el('companyGoal').textContent=hall?'Keep Kite running. Check whether a second fleet can reach its first payment without breaking your cash floor. Lumen has no signed contract.':openingGoal
+  el('kiteReceipt').hidden=!hall
+  el('trail').hidden=closed
+  el('trail').classList.toggle('expansion',hall)
+  el('trail').setAttribute('aria-label',hall?'Hall 02 planning progress':'First rent progress')
+  el('trail').innerHTML=closed?'':steps.map((name,i)=>
     `<li ${i===index?'aria-current="step"':i<index?'class="past"':''}><b>${i<index?'✓':'0'+(i+1)}</b>${name}</li>`).join('')
 }
 function scene(index,role,title,content) {
@@ -147,6 +159,10 @@ function funding(start) {
 function finish(f,books) {
   if(f.month!==lab.service(rehearsal)||f.shortfall||!books.collected||receipt) return
   receipt=books
+  el('receiptAmount').textContent=dollars(books.collected)+' · M'+f.paidIn
+  el('receiptFacts').innerHTML=line('Cash after settlement',dollars(f.closing))+
+    line('Protected floor',dollars(f.floor))+line('Still owed by Kite',dollars(books.outstanding))+
+    line('Supplier credit',dollars(f.credit))
   showReceipt(f,books)
 }
 function showReceipt(f,books) {
@@ -156,10 +172,12 @@ function showReceipt(f,books) {
     <div class="task">${line('Cash after settlement',dollars(f.closing))}${line('Still owed by Kite',dollars(books.outstanding))}${line('Hall 02 decision',f.offer.label)}${line('Bridge fee',dollars(f.finance.fee))}</div>
     <h3>${f.credit?'A slot is reserved. Who will fill it?':'You kept your options open.'}</h3>
     <p>${f.credit?'You have $2.4M in purchase credit, no second tenant and no new hall yet. Secure demand before deciding whether to build.':'You have no second slot. Can you secure demand before risking another deposit?'}</p>
-    <p class="note">You can finish here. No company balances are saved.</p>`)
-  action('Try another run',()=>location.reload())
-  action('Review Lumen’s inquiry →',()=>inquiry(f,books))
+    <div class="handoff"><small>Optional · Hall 02</small><h3>Lumen Weather is looking for a fleet.</h3>
+    <p>Pitch once on your own or check which offers qualify first. An invitation lets you design a second fleet and test its cash needs.</p></div>
+    <p class="note">First rent is complete. Stop here or continue below. Restarting clears this run.</p>`)
+  action('Review without hints →',()=>inquiry(f,books))
   action('Check eligibility first',()=>inquiry(f,books,true))
+  action('Restart from scratch',()=>location.reload())
 }
 
 function inquiry(f,books,summary=false) {
@@ -169,7 +187,9 @@ function inquiry(f,books,summary=false) {
   const proof=line('Cash after settlement',dollars(f.closing))+
     line('Protected floor',dollars(f.floor))+line('Available above floor',dollars(available))+
     line('Unpaid invoices',dollars(books.outstanding))+line('Supplier credit',dollars(f.credit))
-  scene(5,'M'+f.paidIn+' · Optional prospect','Which proposal will Lumen review?',`
+  const blocked=summary && fullReasons.length>0 && pilotReasons.length>0
+  scene(blocked?'Closed':'Pitch','M'+f.paidIn+' · Optional prospect',blocked?'Neither proposal qualifies this round.':'Which proposal will Lumen review?',`
+    ${blocked?'<p>Return to your receipt to finish, or restart to try a different deposit or payment date. Checking eligibility used no pitch.</p>':''}
     <p>Lumen Weather wants a dedicated B300 fleet. Kite has all 256 GPUs in Hall 01 through M36. You can pitch one plan for Hall 02. A failed screen closes this round.</p>
     <div class="proposals">
       <div class="task"><small>32 nodes · Full build</small><h3>Target M9</h3>
@@ -194,11 +214,11 @@ function inquiry(f,books,summary=false) {
       reasons.length?reasons.join(' ')+' Lumen accepts one proposal per round.':
       full?'Your paid slot qualified in time. Lumen wants a financing plan and a delivery schedule before considering M9.':
       'Your cash met the screen. Lumen wants a separate eight-node design and cost estimate before considering M12.'
-    scene(5,'Lumen · Screening result',title,`<p>${result}</p>
+    scene(passed || reasons.length?'Closed':'Plan','Lumen · Screening result',title,`<p>${result}</p>
       <div class="task">${line('Signed customers','1 · Kite')}${line('Unassigned GPUs','0')}${line('Cash unchanged',dollars(f.closing))}${line('Supplier credit',dollars(f.credit))}</div>
       <p>No new contract, equipment or rent. Hall 02 still needs funding, installation and its own acceptance tests.</p>`)
-    action('Start a new run',()=>location.reload())
     if(!passed && !reasons.length) action('Plan Hall 02 →',()=>planLumen(f,full),true)
+    action('Start a new run',()=>location.reload())
   }
 }
 trail(0)
