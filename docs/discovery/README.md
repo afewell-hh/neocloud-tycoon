@@ -31,7 +31,7 @@ Parallel work should answer distinct questions. At every stage protect [engineer
 
 | Order | Lead's question and deliverable | Decision |
 |---|---|---|
-| Now | Challenge the receipt as an ending. Compare three synthetic perspectives, record dissent, prepare a playable-on-paper dilemma and its analysis control. | [Round 01](round-01.md) is ready for review. No human observations yet. |
+| Now | Challenge the receipt as an ending. Compare three synthetic perspectives, record dissent, prepare a playable-on-paper dilemma and its analysis comparator. | [Round 01](round-01.md) is ready for review. No human observations yet. |
 | Next, with owner approval | Test the immediate second decision with infrequent players. One facilitator, a small initial sample, no instrumentation required. Keep the existing unmodified preview. | Keep one direction, revise the cards or discard the premise. Do not turn all panel suggestions into features. |
 | Conditional | If the company matters, test a local save and resume with one consequential follow-through. If the first purchase undermines trust earlier, move the matched procurement case first. If only the engineering rescue attracts interest, test that as an opening. | Re-scope #2 against the result and estimate it again before dispatch. Keep the original proposal available as a technical baseline. |
 
