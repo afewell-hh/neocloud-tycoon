@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northstar · Win Kite’s business | NeoCloud Tycoon</title>
+<link rel="stylesheet" href="roles.css?v=e44a7452a8">
+<link rel="stylesheet" href="racks.css?v=e44a7452a8">
+<link rel="stylesheet" href="commission.css?v=e44a7452a8">
+<header><strong>◈ NeoCloud <em>Tycoon</em></strong><small>Design study · Fictional bid</small><a href="https://github.com/afewell-hh/neocloud-tycoon/issues/1" target="_blank" rel="noopener noreferrer">Public feedback ↗</a></header>
+<main>
+<div class="hero">
+<div><div class="tag">Northstar Compute · Chapter 01 / First rent</div>
+<h1>Win Kite’s business.<br><em>Build a cloud empire.</em></h1>
+<p>You have $25 million and one empty hall. Kite Robotics wants an exclusive training cluster of <strong>32 servers with eight NVIDIA B300 GPUs each</strong>. Can you deliver all 256 GPUs and earn your first rent?</p>
+</div>
+<img src="campus.svg?v=e44a7452a8" alt="One data hall and plans for future expansion">
+</div>
+<div class="row"><strong id="prompt">Choose how to tackle Kite’s bid</strong><small>Kite term ends month 36</small></div>
+<nav aria-label="Choose a job">
+<button id="finance" aria-pressed="false">CEO → <span>Decide what to promise</span></button>
+<button id="build" aria-pressed="false">Deployment engineer → <span>Design the cluster</span></button>
+</nav>
+<dl><div><dt>Bank cash</dt><dd>$25,000,000</dd></div><div><dt>Installed GPUs</dt><dd>0 of 256</dd></div><div><dt>Hall 01</dt><dd>Before order</dd></div><div><dt>Rent collected</dt><dd>$0</dd></div></dl>
+<div class="grid" id="intro">
+<article><div class="tag">01 / The offer</div><h2>$1,350,208</h2><p>Gross rent for the first full month of service. Kite pays only after acceptance and delivery.</p></article>
+<section><div class="tag">02 / The catch</div><h2>Can you stand behind the design?</h2><p>Your supplier sent a generic parts list. The network plan looks promising, but a mistake could leave a multimillion-dollar cluster sitting dark. Decide what evidence you need before ordering.</p></section>
+<aside><div class="tag">03 / Your goal</div><h2>Return a bid decision</h2><p>Request a qualified quote, hold or walk away. This rehearsal ends before purchase. Switch jobs without resetting your work.</p></aside>
+</div>
+<div class="actions" id="shortcut"><a href="./">Play the guided campaign →</a><button id="tryLab">Rehearse commissioning →</button><button id="tryClose">CEO · Review Kite’s signature →</button><button id="tryRacks">Plan a rack layout and quote →</button><button id="tryChange">Try the wiring workbench with a sample plan →</button></div>
+<div class="grid" id="job" hidden>
+<article><div class="tag">Kite Robotics · RFQ 01</div><h2>32 × HGX B300</h2><p>Eight GPUs per server. Exclusive through month 36. Target month 3 for first service. $1,350,208 gross for the first full month.</p>
+<hr><small>Engineering work orders</small><ol class="steps"><li>Size the training fabric</li><li>Repair the cut sheet</li><li>Check supplier evidence</li><li>Plan the first server boot</li></ol>
+<p>One practice architecture. Kite specifies the workload and nodes. Northstar proposes Ethernet.</p><div class="actions"><button id="openLab">Commissioning drill →</button><button id="openRacks">Plan rack placement →</button><button id="resumeChange" hidden>Reopen wiring workbench →</button></div></article>
+<section>
+<div class="row"><div id="stage" class="tag"></div><button id="back" hidden>← Back</button></div>
+<div class="bar"><div id="progress"></div></div>
+<h2 id="taskTitle" tabindex="-1"></h2>
+<div id="task"></div>
+<output id="message" aria-live="polite"></output>
+<div class="actions" id="next"></div>
+</section>
+<aside><div class="tag">Shared bid record</div><h2 id="status">Design pending</h2><p id="record"></p>
+<hr><small>Bid recommendation</small><p id="bid">No decision yet.</p>
+<hr><small>Purchase on hold</small><p>Supplier qualification and physical tests remain open. No funds move in this study.</p>
+<details><summary>Why Hedgehog?</summary><p>Hedgehog here means the fabric platform at <a href="https://hedgehog.cloud" target="_blank" rel="noopener">hedgehog.cloud</a> and <a href="https://github.com/githedgehog" target="_blank" rel="noopener">github.com/githedgehog</a>. The OCP reference ships Hedgehog wiring definitions for open switches. Can reusing them save review and change effort against a team’s existing automation? No measured saving is assumed.</p></details>
+<details><summary>Inspect reference material</summary>
+<p><a href="https://github.com/opencomputeproject/OCP-OCDAI-training-fabric/tree/9e39c73ae6d98d5f35e62640ad22240c9c462230/compositions/opg/opg-256/dual-plane--cx8-2x400g--bf3-2x200g--2p--storage-conv-2x200g" target="_blank" rel="noopener">OPG-256 plan and wiring ↗</a></p>
+<p><a href="https://docs.nvidia.com/reference-architectures/hgx-ai-factory/network-logical-architecture/" target="_blank" rel="noopener">NVIDIA HGX B300 tables 5–7 ↗</a></p></details>
+</aside></div>
+<div id="commission" hidden></div>
+<div id="rackBoard" hidden></div>
+<div id="workbench" class="bench" hidden></div>
+<footer>NeoCloud Tycoon · A flagship application of Geniverse, sponsored and led by Genaissance. Fictional terms. Offline planning exercise only. Reload clears drafts. <a href="guide.html" target="_blank" rel="noopener">Study notes</a><br>Preview e44a7452a8 · <a href="https://github.com/afewell-hh/neocloud-tycoon/issues/1" target="_blank" rel="noopener noreferrer">Public feedback ↗</a> · Share only fictional examples. No private details.</footer>
+</main>
+<dialog id="closeReview" aria-labelledby="closeTitle">
+  <div class="row"><small class="tag">Northstar / CEO · Simulated M3 close</small>
+    <form method="dialog"><button>Exit review</button></form>
+  </div>
+  <div id="closeBody"></div>
+</dialog>
+<script src="kite.js?v=e44a7452a8"></script>
+<script src="change.js?v=e44a7452a8"></script>
+<script src="design.js?v=e44a7452a8"></script>
+<script src="workbench.js?v=e44a7452a8"></script>
+<script src="racks.js?v=e44a7452a8"></script>
+<script src="rack-ui.js?v=e44a7452a8"></script>
+<script src="commission.js?v=e44a7452a8"></script>
+<script src="commission-ui.js?v=e44a7452a8"></script>
+<script src="bid.js?v=e44a7452a8"></script>
+<script src="revision.js?v=e44a7452a8"></script>
+<script src="revision-ui.js?v=e44a7452a8"></script>
+<script src="figures.js?v=e44a7452a8"></script>
+<script src="capital.js?v=e44a7452a8"></script>
+<script src="capital-ui.js?v=e44a7452a8"></script>
+<script src="acceptance.js?v=e44a7452a8"></script>
+</html>

@@ -2,26 +2,61 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101d2a">
-<title>First rent · NeoCloud Tycoon</title>
-<link rel="stylesheet" href="style.css">
-<body>
-<header><div class="brand"><svg viewBox="0 0 34 34" width="31" aria-hidden="true"><path fill="#86e6c0" d="M2 25V9L17 1l15 8v16l-15 8zm4-3 9 5V16l-9-5zm22-11-9 5v11l9-5z"/></svg>NeoCloud <b>Tycoon</b></div>
-<a href="https://github.com/afewell-hh/neocloud-tycoon/issues/1#issuecomment-8136920419" aria-label="Give public feedback on GitHub in a new tab" target="_blank" rel="noopener noreferrer">Feedback ↗</a></header>
+<title>First rent · Northstar Compute | NeoCloud Tycoon</title>
+<link rel="stylesheet" href="roles.css?v=e44a7452a8">
+<link rel="stylesheet" href="commission.css?v=e44a7452a8">
+<link rel="stylesheet" href="campaign.css?v=e44a7452a8">
+<header><strong>◈ NeoCloud <em>Tycoon</em></strong><small>Chapter 01 / First rent</small>
+<a href="roles.html">Open individual exercises ↗</a><a href="https://github.com/afewell-hh/neocloud-tycoon/issues/1" target="_blank" rel="noopener noreferrer">Public feedback ↗</a></header>
 <main>
-<aside>
-<div class="eyebrow">Founding campaign &nbsp; / &nbsp; 01</div>
-<h1>First rent<span>.</span></h1>
-<p>One empty hall. One buyer. How much will you risk to deliver a month sooner?</p>
-<ol id="steps"></ol>
-<p class="fine">Interactive storyboard · Fictional terms<br>Progress lasts until you reload.</p>
-</aside>
-<article>
-<div class="top"><strong>✦ &nbsp;Northstar Compute</strong><button id="reset">Restart</button></div>
-<div id="screen"></div>
-<footer>Concept preview · Simulated evidence · No real money<br><a href="https://github.com/afewell-hh/neocloud-tycoon/blob/3e8aeb61b925d34f27ff72b642549db0b53c4ccf/kickoff/campaign.md" target="_blank" rel="noopener noreferrer">Campaign assumptions ↗</a> &nbsp;·&nbsp; Reload resets progress</footer>
-</article>
+<ol id="trail" aria-label="Campaign progress"></ol>
+<div id="opening">
+  <div class="hero">
+    <div><div class="tag">Northstar Compute · Hall 01</div>
+      <h1>One empty hall.<br><em>Build a cloud empire.</em></h1>
+      <p>Kite Robotics needs 32 servers with eight B300 GPUs each. Bring 256 GPUs online, win the contract and decide whether to reserve Hall 02 before the first rent arrives.</p>
+    </div>
+    <img src="campus.svg?v=e44a7452a8" alt="Northstar’s first data hall and expansion plans">
+  </div>
+  <dl><div><dt>Starting cash</dt><dd>$25,000,000</dd></div><div><dt>Kite offer</dt><dd>$1,350,208 / mo</dd></div><div><dt>Fleet</dt><dd>0 / 256 GPUs</dd></div><div><dt>First rent</dt><dd>$0 collected</dd></div></dl>
+  <h2>Who will lead the bid?</h2>
+  <nav aria-label="Choose a starting role">
+    <button id="startCEO"><small>Executive route</small>CEO →<span>Review the offer. Delegate installation, challenge the crew’s evidence and protect cash.</span></button>
+    <button id="startEngineer"><small>Technical route</small>Deployment engineer →<span>Design the fabric or start with a crew plan. Commission the cluster and brief the CEO.</span></button>
+  </nav>
+  <p class="note">Both routes finish at the same funding desk. You can stop at any time. This offline rehearsal uses fictional terms and resets on reload.</p>
+</div>
+<div id="desk" hidden>
+  <section>
+    <div class="tag" id="role"></div>
+    <h2 id="heading" tabindex="-1"></h2>
+    <div id="task"></div>
+    <output id="message" aria-live="polite"></output>
+    <div class="actions" id="next"></div>
+  </section>
+  <aside><div class="tag">Northstar · Run summary</div><h3>Kite Robotics</h3>
+    <div id="record"></div>
+    <hr><small>Company goal</small>
+    <p>Turn dependable service into the next investment. Keep enough cash to operate while you wait for payment.</p>
+  </aside>
+</div>
+<div id="commission" hidden></div>
+<footer>Guided simulation · No live orders or cash postings. Reload to restart. <a href="guide.html" target="_blank" rel="noopener">How the chapter works</a> · A Geniverse application<br>Preview e44a7452a8 · <a href="https://github.com/afewell-hh/neocloud-tycoon/issues/1" target="_blank" rel="noopener noreferrer">Public feedback ↗</a> · Share only fictional examples. No private details.</footer>
 </main>
-<script src="figures.js"></script><script src="scene.js"></script><script src="play.js"></script>
-</body>
+<dialog id="closeReview" aria-labelledby="closeTitle">
+  <div class="row"><small class="tag">Working capital</small><form method="dialog"><button>Exit forecast</button></form></div>
+  <div id="closeBody"></div>
+</dialog>
+<script src="kite.js?v=e44a7452a8"></script>
+<script src="change.js?v=e44a7452a8"></script>
+<script src="design.js?v=e44a7452a8"></script>
+<script src="racks.js?v=e44a7452a8"></script>
+<script src="commission.js?v=e44a7452a8"></script>
+<script src="commission-ui.js?v=e44a7452a8"></script>
+<script src="figures.js?v=e44a7452a8"></script>
+<script src="capital.js?v=e44a7452a8"></script>
+<script src="capital-ui.js?v=e44a7452a8"></script>
+<script src="runway.js?v=e44a7452a8"></script>
+<script src="lumen.js?v=e44a7452a8"></script>
+<script src="campaign.js?v=e44a7452a8"></script>
 </html>
