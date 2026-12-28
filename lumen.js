@@ -30,12 +30,12 @@ const lumen=(()=>{
     const margin=cash-f.floor-buffer
     return {issues,leaf,spine,equipment,due,cash,margin}
   }
-  return {screen,terms,size}
+  return {screen,terms,size,stakes:[0,20,30]}
 })()
 
 function planLumen(f,full,draft){
   const {nodes,buffer,offers}=lumen.terms(full)
-  const stakes=[0,20,30]
+  const {stakes}=lumen
   scene('Plan','Hall 02 · Conditional equipment plan',nodes+' nodes for Lumen Weather',`
     <p>Design a separate two-plane fabric. Keep your cash floor plus ${dollars(buffer)} for startup. Test how much of Northstar you would give up to fund the equipment.</p>
     <div class="proposals">
@@ -54,11 +54,16 @@ function planLumen(f,full,draft){
         <div id="funding"></div>
       </div>
     </div>
+    ${comparisonPanel}
     <div id="assessment" aria-live="polite"></div>
     <p class="note">Fictional allowances. No order or equity changes. Excludes future rent, invoices and ongoing costs. A balanced design still needs OEM, site, schedule and acceptance review.</p>`)
   function recalculate(){
     const links=Number(el('links').value), cages=Number(el('cages').value), offer=Number(el('stake').value)
     const p=lumen.size(f,full,cages,links,offer)
+    paintOffers(f,full,{cages,links,offer,shocks:draft?.shocks},next=>{
+      el('stake').value=next
+      recalculate()
+    })
     el('ports').innerHTML=line('Cages per leaf',p.leaf+' / '+cages)+line('Cages per spine',p.spine+' / '+cages)+
       line('Per leaf · down / up',nodes*800+' / '+links*1600+' Gb/s')
     el('funding').innerHTML=line('Equipment estimate',dollars(p.equipment))+line('Credit',dollars(f.credit))+
@@ -77,7 +82,7 @@ function planLumen(f,full,draft){
       line('Projected cash after purchase',dollars(p.cash))+line('Floor plus startup buffer',dollars(f.floor+buffer))+
       '<p>Verify power, cooling, optics, delivery and operating runway before promising service. No new order, ownership change or contract.</p>')
       draftBoard(nodes,status,stakes[offer],p)
-      action('Test operating runway →',()=>showRunway(f,full,p,{links,cages,offer,stake:stakes[offer],shocks:draft?.shocks}))
+      action('Test operating runway →',()=>showRunway(f,full,{links,cages,offer,shocks:draft?.shocks}))
       action('Start a new run',()=>location.reload())
     },true)
     action('Hold the build',()=>stop('Hall 02 remains on hold.',
