@@ -84,7 +84,7 @@ function quote(personal) {
     <div class="task"><small>Fictional supplier response</small>
     <h3>32 eight-GPU B300 servers · $21,260,800</h3>
     <p>Assume the supplier confirms the server build, compatible 400G media and delivery at the original OCP allowance. Use the starter rack plan. No live order is placed.</p></div>
-    <p>Continue to a simulated installation. Both paths require the same evidence. Delegation changes who checks the work, with no assumed time or cost advantage.</p>`)
+    <p>Continue to a simulated installation. Both paths require the same evidence. Delegation changes who checks the work, with no assumed time or cost advantage.</p><button id="inspectQuote">Rehearse the fabric inspection · Optional ↗</button>`)
   const own=lead==='Engineer'
   action(own?'Commission the cluster →':'Delegate to the field crew →',()=>deploy(own),true)
   action(own?'Delegate to the field crew':'Commission the cluster yourself',()=>deploy(!own))
