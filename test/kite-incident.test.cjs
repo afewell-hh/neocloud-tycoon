@@ -60,9 +60,10 @@ function signedHall(role) {
     : [['bid', {kind:'funded-bid'}]]
   const setup = [...route, ...['deploy','provision','accepted','sign'].map(kind => [kind, {kind}])]
   const facts = new Map([...setup,
-    [loss, {kind:'down', host:17}],
+    [loss, {kind:'down', host:17, lossId:loss}],
+    ['repeat-loss', {kind:'down', host:17, lossId:loss}],
     [returnToService, {kind:'restore', host:17, lossId:loss}],
-    ['second-loss', {kind:'down', host:17}],
+    ['second-loss', {kind:'down', host:17, lossId:'second-loss'}],
     ['second-verified', {kind:'restore', host:17, lossId:'second-loss'}],
     ['wrong-host', {kind:'restore', host:18, lossId:loss}],
     ['payment', {kind:'settle', month:3}],
@@ -74,6 +75,8 @@ function signedHall(role) {
   const account = company(scope, () => now, id => {
     const fact = facts.get(id)
     if (!fact) return null
+    // The issuer assigns one canonical command ID to each verified loss.
+    if (fact.kind === 'down' && fact.lossId !== id) return null
     if (fact.kind === 'restore') {
       const latest = account.read().commands.findLast(c => c.fact.kind === 'down')
       if (!latest || fact.lossId !== latest.id) return null
@@ -120,4 +123,13 @@ test('an unconsumed report for a relieved incident cannot close the next loss on
   assert.deepEqual(run.read(), active)
   assert.equal(run.send('second-verified', later + H / 4).outage, null)
   assert.equal(run.send('payment', 3 * M + H).cash, full - 5780 - 1445)
+})
+
+test('a new command ID for the same verified loss cannot reopen a restored host', () => {
+  const run = signedHall('ceo')
+  run.send(loss, start)
+  const recovered = run.send(returnToService, start + H / 4)
+  assert.throws(() => run.send('repeat-loss', start + H / 2), /ineligible company event/)
+  assert.deepEqual(run.read(), recovered)
+  assert.equal(run.send('payment', 3 * M + H).cash, full - 1445)
 })
