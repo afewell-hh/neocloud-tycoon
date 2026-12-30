@@ -83,7 +83,7 @@ test('all 360 orders of two learners and a duplicate guided result preserve tota
   assert.equal(count,360)
 })
 
-test('each learner needs both live slots, and only independent Hedgehog installation meets the product gate',()=>{
+test('each learner needs both live slots and the product gate requires unaided inspection of the Hedgehog installation handover',()=>{
   assert.equal(recognize([guided,operations]).path,'A/beginner/1')
   const otherOps={...operations,id:'bo',learner:'B'}
   const history=[alternate,guided,second,otherOps]
@@ -102,7 +102,7 @@ test('each learner needs both live slots, and only independent Hedgehog installa
   assert.equal(recognize(history,'B').productProof,false)
 })
 
-test('a full 60 XP path can lack product proof, which a new module adds at zero extra XP',()=>{
+test('the two-slot fixture can reach 60 XP without product proof, which a new module adds at zero extra XP',()=>{
   for(const assisted of [true,false]){
     const history=[alternate,{...operations,assisted},
       {...independent,id:'bi',learner:'B'},{...operations,id:'bo',learner:'B',assisted}]
