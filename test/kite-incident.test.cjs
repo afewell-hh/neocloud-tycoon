@@ -61,13 +61,25 @@ function signedHall(role) {
   const setup = [...route, ...['deploy','provision','accepted','sign'].map(kind => [kind, {kind}])]
   const facts = new Map([...setup,
     [loss, {kind:'down', host:17}],
-    [returnToService, {kind:'restore', host:17}],
-    ['wrong-host', {kind:'restore', host:18}],
+    [returnToService, {kind:'restore', host:17, lossId:loss}],
+    ['second-loss', {kind:'down', host:17}],
+    ['second-verified', {kind:'restore', host:17, lossId:'second-loss'}],
+    ['wrong-host', {kind:'restore', host:18, lossId:loss}],
     ['payment', {kind:'settle', month:3}],
     ['another-payment', {kind:'settle', month:3}]
   ])
   let now = 0
-  const account = company(scope, () => now, id => facts.has(id) ? {scope, ...facts.get(id)} : null)
+  // Proposed check at the trusted lookup boundary for this serial pilot.
+  // Only one host can be down at once. Never correlate by host alone.
+  const account = company(scope, () => now, id => {
+    const fact = facts.get(id)
+    if (!fact) return null
+    if (fact.kind === 'restore') {
+      const latest = account.read().commands.findLast(c => c.fact.kind === 'down')
+      if (!latest || fact.lossId !== latest.id) return null
+    }
+    return {scope, ...fact}
+  })
   function send(id, at) {
     now = at
     return account.command({id, revision:account.read().revision})
@@ -94,4 +106,18 @@ test('a fictional monthly support option can reverse at renewal without changing
   assert.equal(avoided, 4335)
   assert.equal(6 * avoided - monthlyFee, -3990)
   assert.equal(7 * avoided - monthlyFee, 345)
+})
+
+test('an unconsumed report for a relieved incident cannot close the next loss on host 17', () => {
+  const run = signedHall('engineer')
+  run.send(loss, start)
+  // The automatic relief crew covered the first outage. Its delayed proof
+  // has never been submitted, so command ID deduplication alone cannot help.
+  const later = start + 2 * H
+  const active = run.send('second-loss', later)
+  assert.equal(active.outage.host, 17)
+  assert.throws(() => run.send(returnToService, later + 1), /ineligible company event/)
+  assert.deepEqual(run.read(), active)
+  assert.equal(run.send('second-verified', later + H / 4).outage, null)
+  assert.equal(run.send('payment', 3 * M + H).cash, full - 5780 - 1445)
 })
