@@ -114,3 +114,17 @@ test('both prices, both story lengths and one actual lease reconcile to the offl
   assert.equal(views.bpaid.cash,'$4,148,208')
   assert.equal(views.gone.cash,views.start.cash)
 })
+
+test('reviewing a changed price preserves the original evidence and story position',()=>{
+  const s=require('../scenarios/company-time/handover-preview.cjs').build()
+  assert.deepEqual(s.stale.entries,s.b.entries)
+  for(const [key,view] of Object.entries(s)){
+    for(const {to} of view.actions){
+      if(to==='start') continue
+      const next=s[to]
+      assert.ok(next.time>=view.time,key)
+      assert.ok(view.entries.every(entry=>next.entries.includes(entry)),key)
+    }
+  }
+  assert.equal(s.credit.day,s.ready.day)
+})

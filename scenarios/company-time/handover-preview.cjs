@@ -27,7 +27,7 @@ function build(){
       cash:money(s.cash),accrued:currency(s),invoice:invoice&&!paid?money(invoice.cents):'$0',
       quote:installed?'Purchased':price?money(price.cents):'Expired',
       actions:links.map(([label,to])=>({label,to})),
-      entries:events.sort((a,b)=>b[0]-a[0]).map(([t,text])=>stamp(t)+' · '+text)}
+      entries:events.reverse().sort((a,b)=>b[0]-a[0]).map(([t,text])=>stamp(t)+' · '+text)}
   }
   screen('start',0,'Build Northstar’s first cluster.',
     'Kite Robotics needs 256 GPUs. Rehearse a 90-day installation, then decide whether to buy 32 staged B300 servers. The market runs at real speed. Only the preview lets you jump ahead.',
@@ -39,7 +39,7 @@ function build(){
   const options=[['Review today’s offer','a'],['Let one market hour pass','stale']]
   screen('ready',90,'The handover checks passed.',
     'The crew’s report covers the installation. The supplier still owns the cluster. Its current offer expires at 13:00 UTC. Buy now or see what happens if you wait.',options)
-  screen('credit',0,'Your prior training counts.',
+  screen('credit',90,'Your prior training counts.',
     'A verified installation exercise satisfies the same requirement. You still need to buy the equipment and bring Kite online. Your earlier practice earned no rent.',options)
   now+=H
   let refused=false
@@ -53,13 +53,14 @@ function build(){
     'Your training remains valid. The supplier has no stock left in this window. Keep your cash and look for the next allocation. A lesson replay cannot restore an expired quote.',
     [['Restart practice','start']])
   for(const k of ['a','b']){
-    now=launch+(k==='a'?0:H)
+    now=launch
     d=desk(()=>now)
     send('installation')
+    if(k==='b') now+=H
     const cents=quote(now).cents
     screen(k,90,'Buy Hall 01?',
       'Pay '+money(cents)+' for the staged cluster. Cash falls from $25,000,000 to '+money(2500000000-cents)+'. No rent until Kite signs. The quote expires at '+(k==='a'?'13':'14')+':00 UTC.',
-      [['Buy for '+money(cents),k+'installed'],['Pass on this offer',k==='a'?'stale':'gone']])
+      [['Buy for '+money(cents),k+'installed'],['Wait one market hour',k==='a'?'stale':'gone']])
     send('buy-'+k)
     now+=60000
     screen(k+'installed',90,'32 installed. None earning.',
@@ -76,7 +77,7 @@ function build(){
     send('accept')
     now+=60000
     screen(k+'verified',90,'Kite is ready to sign.',
-      'Access works and the neighbor was denied. Kite offers $8.50 per billed GPU-hour at 85% billed share. All 32 hosts will earn a combined $1,849.60 per service hour.',
+      'Access works and the neighbor was denied. Kite offers $8.50 per billed GPU-hour at 85% billed share. All 32 hosts will earn a combined $1,849.60 per service hour before expenses.',
       [['Accept and start service',k+'active']])
     send('sign')
     screen(k+'active',90,'The first rental hour starts now.',
