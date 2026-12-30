@@ -50,17 +50,15 @@ function decline() {
   declined=true
   stop('You kept the hall open.', '<p>You declined Kite before committing. Northstar retains $25 million and has no contracted rent. Look for another customer or revisit the offer in a new run.</p>',0)
 }
-function bid(job) {
-  lead=job
-  scene(0,job+' · Kite request for proposals','Is the first contract worth pursuing?',`
+function bid() {
+  lead='CEO'
+  scene(0,lead+' · Kite request for proposals','Is the first contract worth pursuing?',`
     <p>Kite wants exclusive use of 256 GPUs through month 36. Every month lost before service costs a selling month. The supplier sent a generic parts list.</p>
     <div class="task">${line('Starting equity','$25,000,000')}${line('OCP equipment estimate','$21,260,800')}${line('Cash left before deployment','$3,739,200')}${line('First full month of service','$1,350,208 gross')}</div>
     <p>First, verify the design and request a matched quote. Kite pays only after qualification, acceptance and delivery.</p>`)
-  const engineer=job==='Engineer'
-  const self=()=>designStep()
-  const delegate=()=>quote(false)
-  action(engineer?'Design the cluster →':'Request a quote with the crew’s plan →',engineer?self:delegate,true)
-  action(engineer?'Use the crew’s design →':'Take the technical review yourself',engineer?delegate:self)
+  bidDesk.mount(el('task'))
+  action('Request a quote with the crew’s plan →',()=>quote(false),true)
+  action('Take the technical review yourself',designStep)
   action('Decline the bid',decline)
 }
 function designStep() {
@@ -85,9 +83,8 @@ function quote(personal) {
     <h3>32 eight-GPU B300 servers · $21,260,800</h3>
     <p>Assume the supplier confirms the server build, compatible 400G media and delivery at the original OCP allowance. Use the starter rack plan. No live order is placed.</p></div>
     <p>Continue to a simulated installation. Both paths require the same evidence. Delegation changes who checks the work, with no assumed time or cost advantage.</p><button id="inspectQuote">Rehearse the fabric inspection · Optional ↗</button>`)
-  const own=lead==='Engineer'
-  action(own?'Commission the cluster →':'Delegate to the field crew →',()=>deploy(own),true)
-  action(own?'Delegate to the field crew':'Commission the cluster yourself',()=>deploy(!own))
+  action('Delegate to the field crew →',()=>deploy(false),true)
+  action('Commission the cluster yourself',()=>deploy(true))
   action('Decline before ordering',decline)
 }
 function deploy(personal) {
@@ -158,6 +155,7 @@ function funding(start) {
   scene(4,'CEO · Working capital','Protect first rent. Can you grow?',`
     <p>Kite signed at M${start-1} close. You have ${37-start} selling months through M36.</p>
     <div class="task">${line('Service begins','M'+start)}${line('After commissioning',dollars(cash))}${line('Kite cash received','$0')}</div>
+    ${bidDesk.debrief(start)}
     <p>Fund service before collection. A supplier offers a slot for Hall 02. Compare deposits or keep cash. No second tenant has signed. Use the forecast to simulate the first payment.</p>
     <p class="note">Market lead · Lumen opens its screening at first collection. Apply for its full build with a paid slot by M4 close. Its pilot requires $1M above your cash floor at application by M6 close. You may submit only one proposal.</p>`)
   action('Plan M'+start+' and collect rent →',()=>{
@@ -236,5 +234,4 @@ function inquiry(f,books,summary=false) {
   }
 }
 trail(0)
-el('startCEO').onclick=()=>bid('CEO')
-el('startEngineer').onclick=()=>bid('Engineer')
+el('startCEO').onclick=bid

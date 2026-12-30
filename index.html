@@ -3,15 +3,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>First rent · Northstar Compute | NeoCloud Tycoon</title>
-<link rel="stylesheet" href="roles.css?v=f5cbdfc3c2">
-<link rel="stylesheet" href="commission.css?v=f5cbdfc3c2">
-<link rel="stylesheet" href="campaign.css?v=f5cbdfc3c2">
-<link rel="stylesheet" href="dashboard.css?v=f5cbdfc3c2">
-<link rel="stylesheet" href="compare.css?v=f5cbdfc3c2">
-<link rel="stylesheet" href="topology.css?v=f5cbdfc3c2">
-<link rel="stylesheet" href="inspection.css?v=f5cbdfc3c2">
+<link rel="stylesheet" href="roles.css?v=0f4bd2f7d8">
+<link rel="stylesheet" href="commission.css?v=0f4bd2f7d8">
+<link rel="stylesheet" href="campaign.css?v=0f4bd2f7d8">
+<link rel="stylesheet" href="dashboard.css?v=0f4bd2f7d8">
+<link rel="stylesheet" href="compare.css?v=0f4bd2f7d8">
+<link rel="stylesheet" href="topology.css?v=0f4bd2f7d8">
+<link rel="stylesheet" href="inspection.css?v=0f4bd2f7d8">
 <header><strong>◈ NeoCloud <em>Tycoon</em></strong><small id="chapter">Chapter 01 / First rent</small>
-<a href="roles.html" target="_blank" rel="noopener">Open individual exercises ↗</a><a href="https://github.com/afewell-hh/neocloud-tycoon/issues/1" target="_blank" rel="noopener noreferrer">Public feedback ↗</a></header>
+<a href="roles.html" target="_blank" rel="noopener">Practice library ↗</a><a href="https://github.com/afewell-hh/neocloud-tycoon/issues/1" target="_blank" rel="noopener noreferrer">Public feedback ↗</a></header>
 <main>
 <ol id="trail" aria-label="Campaign progress"></ol>
 <details id="kiteReceipt" hidden>
@@ -24,10 +24,18 @@
       <h1>One empty hall.<br><em>Build a cloud empire.</em></h1>
       <p><strong>You run Northstar Compute</strong>, a fictional company that builds and rents out GPU clusters for AI training. Your first potential customer, Kite Robotics, wants 32 servers with eight B300 GPUs each.</p>
     </div>
-    <img src="campus.svg?v=f5cbdfc3c2" alt="Northstar’s first data hall and expansion plans">
+    <img src="campus.svg?v=0f4bd2f7d8" alt="Northstar’s first data hall and expansion plans">
   </div>
+  <dl><div><dt>Starting cash</dt><dd>$25,000,000</dd></div><div><dt>First service month</dt><dd>$1,350,208 gross</dd></div><div><dt>Fleet</dt><dd>0 / 256 GPUs</dd></div><div><dt>First rent</dt><dd>$0 collected</dd></div></dl>
+  <h2>Choose how to build Northstar</h2>
+  <nav aria-label="Choose a starting role">
+    <button id="startCEO"><small>Business decisions</small>CEO →<span>Risk $21.26M on Kite’s offer? Test the price, commission the hall and collect your first invoice.</span></button>
+    <a id="startEngineer" href="engineering/"><small>Guided training</small>Engineer →<span>Take over the 32-server installation. Trace a GPU connection, bring Kite online and restore service.</span></a>
+  </nav>
+  <p class="note">Unranked preview · CEO decisions reset on reload. Engineering remembers practice on this device when available. Practice never adds company cash.</p>
+  <h2 class="samples">Explore a later shift</h2>
   <div class="shift-preview">
-    <div><small>New preview · 4 min practice</small>
+    <div><small>Optional · 4 min practice</small>
       <strong>Can Kite start training?</strong>
       <p>A link warning has put a training job on hold. Try a shift in an operating hall without changing your campaign.</p>
     </div>
@@ -36,16 +44,9 @@
       <a href="duty-desk/#pending">Sample company summary</a>
     </div>
   </div>
-  <dl><div><dt>Starting cash</dt><dd>$25,000,000</dd></div><div><dt>Kite offer</dt><dd>$1,350,208 / mo</dd></div><div><dt>Fleet</dt><dd>0 / 256 GPUs</dd></div><div><dt>First rent</dt><dd>$0 collected</dd></div></dl>
-  <h2>Who will lead the bid?</h2>
-  <nav aria-label="Choose a starting role">
-    <button id="startCEO"><small>Executive route</small>CEO →<span>Review the offer. Delegate installation, challenge the crew’s evidence and protect cash.</span></button>
-    <button id="startEngineer"><small>Technical route</small>Deployment engineer →<span>Design the fabric or start with a crew plan. Commission the cluster and brief the CEO.</span></button>
-  </nav>
-  <p><a href="engineering/" style="color:#85ebc6;font-weight:650">Engineering path →</a> Follow a GPU connection and bring Kite online. <small>Separate practice save</small></p>
   <button id="tryTopology">Try the network lab · 8-node example ↗</button>
   <button id="tryInspection">Inspect the fabric · Shift rehearsal ↗</button>
-  <p class="note">Both routes lead to first rent. Continuing to Hall 02 is optional. You can stop at any time. This offline rehearsal uses fictional terms and resets on reload.</p>
+
 </div>
 <div id="fieldBoard"></div>
 <div id="desk" hidden>
@@ -69,7 +70,7 @@
 
 </div>
 <div id="commission" hidden></div>
-<footer>Guided simulation · No live orders or cash postings. Reload to restart. <a href="guide.html" target="_blank" rel="noopener">How the chapter works</a> · A Geniverse application<br>Preview f5cbdfc3c2 · <a href="https://github.com/afewell-hh/neocloud-tycoon/issues/1" target="_blank" rel="noopener noreferrer">Public feedback ↗</a> · Share only fictional examples. No private details.</footer>
+<footer>Guided simulation · No live orders or cash postings. Reload to restart. <a href="guide.html" target="_blank" rel="noopener">How the chapter works</a> · A Geniverse application<br>Preview 0f4bd2f7d8 · <a href="https://github.com/afewell-hh/neocloud-tycoon/issues/1" target="_blank" rel="noopener noreferrer">Public feedback ↗</a> · Share only fictional examples. No private details.</footer>
 </main>
 <dialog id="inspection" aria-labelledby="shiftTitle"></dialog>
 <dialog id="networkLab" aria-labelledby="netTitle"></dialog>
@@ -77,24 +78,26 @@
   <div class="row"><small class="tag">Working capital</small><form method="dialog"><button>Exit forecast</button></form></div>
   <div id="closeBody"></div>
 </dialog>
-<script src="kite.js?v=f5cbdfc3c2"></script>
-<script src="change.js?v=f5cbdfc3c2"></script>
-<script src="design.js?v=f5cbdfc3c2"></script>
-<script src="racks.js?v=f5cbdfc3c2"></script>
-<script src="commission.js?v=f5cbdfc3c2"></script>
-<script src="commission-ui.js?v=f5cbdfc3c2"></script>
-<script src="figures.js?v=f5cbdfc3c2"></script>
-<script src="capital.js?v=f5cbdfc3c2"></script>
-<script src="capital-ui.js?v=f5cbdfc3c2"></script>
-<script src="compare.js?v=f5cbdfc3c2"></script>
-<script src="readiness.js?v=f5cbdfc3c2"></script>
-<script src="runway.js?v=f5cbdfc3c2"></script>
-<script src="lumen.js?v=f5cbdfc3c2"></script>
-<script src="dashboard.js?v=f5cbdfc3c2"></script>
-<script src="campaign.js?v=f5cbdfc3c2"></script>
-<script src="prediction.js?v=f5cbdfc3c2"></script>
-<script src="topology.js?v=f5cbdfc3c2"></script>
-<script src="inspection.js?v=f5cbdfc3c2"></script>
-<script src="inspection-sim.js?v=f5cbdfc3c2"></script>
-<script src="inspection-ui.js?v=f5cbdfc3c2"></script>
+<script src="kite.js?v=0f4bd2f7d8"></script>
+<script src="change.js?v=0f4bd2f7d8"></script>
+<script src="design.js?v=0f4bd2f7d8"></script>
+<script src="racks.js?v=0f4bd2f7d8"></script>
+<script src="commission.js?v=0f4bd2f7d8"></script>
+<script src="commission-ui.js?v=0f4bd2f7d8"></script>
+<script src="figures.js?v=0f4bd2f7d8"></script>
+<script src="capital.js?v=0f4bd2f7d8"></script>
+<script src="capital-ui.js?v=0f4bd2f7d8"></script>
+<script src="compare.js?v=0f4bd2f7d8"></script>
+<script src="readiness.js?v=0f4bd2f7d8"></script>
+<script src="runway.js?v=0f4bd2f7d8"></script>
+<script src="lumen.js?v=0f4bd2f7d8"></script>
+<script src="dashboard.js?v=0f4bd2f7d8"></script>
+<script src="offer-risk.js?v=0f4bd2f7d8"></script>
+<script src="underwriting.js?v=0f4bd2f7d8"></script>
+<script src="campaign.js?v=0f4bd2f7d8"></script>
+<script src="prediction.js?v=0f4bd2f7d8"></script>
+<script src="topology.js?v=0f4bd2f7d8"></script>
+<script src="inspection.js?v=0f4bd2f7d8"></script>
+<script src="inspection-sim.js?v=0f4bd2f7d8"></script>
+<script src="inspection-ui.js?v=0f4bd2f7d8"></script>
 </html>
