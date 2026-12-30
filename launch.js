@@ -39,6 +39,7 @@ const launchWindow=(()=>{
     const left=c.opening-c.capex
     render(`<small class="tag">Kite Robotics &nbsp; / &nbsp; Offer ${picks.length+1} of 2</small>
       <h2 tabindex="-1">${full?'One clause changed. Same choice?':'Is an earlier launch worth '+money(c.fee)+'?'}</h2>
+      <p data-practice><strong>Practice only. Your campaign cash stays unchanged.</strong></p>
       <p>${full?`You chose <strong>${labels[picks[0]]}</strong> on the first draft. Start again with the same budget and equipment. Only the end date changes.`:`You run Northstar Compute. Kite wants 256 GPUs at $8.50 per billed GPU-hour. Your installer has one early test slot. Kite may need extra time to sign.`}</p>
       <div class="lc-clause"><small>${names[term]} · ${full?'Draft B':'Draft A'}</small>
         <strong>${full?'Kite buys 34 selling months, whenever service starts.':'Kite leaves after month 36, even if service starts late.'}</strong>
@@ -51,11 +52,11 @@ const launchWindow=(()=>{
         <p>At 85% assumed billing, sales start at $1,350,208 per month. Commissioning costs about $376,951 per month before service. This comparison assumes acceptance in time for a month 3 or 4 start. Net present value (NPV) measures project value after costs and a 12% required return.</p>
       </details>
       <div class="lc-options">
-        <button data-pick="priority">Reserve priority<span>${money(left-c.fee)} left today</span></button>
-        <button data-pick="standard">Keep standard<span>${money(left)} left today</span></button>
-        <button data-pick="pass">Pass on bid<span>Keep ${money(c.opening)}</span></button>
+        <button data-pick="priority">Try priority<span>Would leave ${money(left-c.fee)}</span></button>
+        <button data-pick="standard">Try standard<span>Would leave ${money(left)}</span></button>
+        <button data-pick="pass">Pass on bid<span>Would keep ${money(c.opening)}</span></button>
       </div>
-      <p class="lc-note">Two alternative bids for one hall. Your choices lock before the same supplier report is opened. Practice uses fictional terms and leaves campaign cash unchanged.</p>`)
+      <p class="lc-note">Two fictional bids for the same hall. Choose both before you see the buyer’s report.</p>`)
     for(const button of body.querySelectorAll('[data-pick]'))button.onclick=()=>{
       picks.push(button.dataset.pick)
       if(picks.length===1)decide()
@@ -82,10 +83,10 @@ const launchWindow=(()=>{
     const declined=picks.every(choice=>choice==='pass')
     render(`<small class="tag">${view===report?'Buyer report · choices locked':'What if · same choices'}</small>
       <h2 tabindex="-1">${view==='ready'?'Kite was ready on time.':view==='delayed'?'The early slot went unused.':'The deal fell through.'}</h2>
-      <p data-report>${declined?'You passed on both drafts. No equipment was ordered or contract signed. The slot comparison below is hypothetical.':news[view]} ${declined||view==='expired'?'':'Project NPV is forecast value above the required return. No cash has been collected.'}</p>
+      <div class="lc-tabs" role="group" aria-label="Compare buyer outcomes">${[['ready','On time'],['delayed','One month late'],['expired','No signature']].map(([key,title])=>`<button data-view="${key}" aria-pressed="${view===key}">${title}</button>`).join('')}</div>
+      <p data-report role="status">${declined?'You passed on both drafts. No equipment was ordered or contract signed. The slot comparison below is hypothetical.':news[view]} ${declined||view==='expired'?'':'Project NPV is forecast value above the required return. No cash has been collected.'}</p>
       <div class="lc-grid">${clauses.map((k,i)=>card(k,i,view)).join('')}</div>
       <p>${view==='ready'?'With a fixed end, priority saves a selling month. With a full term it only shifts sales earlier and avoids a month of commissioning. Those savings fall short of the fee.':view==='delayed'?'The fee bought an opportunity. With no earlier service, both options deliver the same rent.':'Cash includes commissioning through month 3 on any purchased fleet. With no replacement tenant or resale estimate, a lifetime return would be speculation.'}</p>
-      <div class="lc-tabs" role="group" aria-label="Compare buyer outcomes">${[['ready','On time'],['delayed','One month late'],['expired','No signature']].map(([key,title])=>`<button data-view="${key}" aria-pressed="${view===key}">${title}</button>`).join('')}</div>
       <details><summary>Check the numbers and assumptions</summary>
         <p>Fictional $8.50 × 256 GPUs × 730 hours × 85% assumed billed share = $1,350,208 in the first selling month. Rate falls 10% after each 12 selling months. Payment at month end, no debt or resale. The fee comes out once, today.</p>
         <p>Net present value discounts monthly cash flows at 12% annually. Each comparison shows your slot’s value minus the other slot’s value under the same draft. Commissioning costs about $376,951 per month before service.</p>
@@ -95,8 +96,9 @@ const launchWindow=(()=>{
     for(const b of body.querySelectorAll('[data-view]'))b.onclick=()=>{
       const choice=b.dataset.view
       results(choice,false)
-      modal.scrollTop=0
-      body.querySelector('h2').focus({preventScroll:true})
+      const selected=body.querySelector('[data-view][aria-pressed="true"]')
+      selected.focus({preventScroll:true})
+      selected.parentElement.scrollIntoView({block:'nearest'})
     }
     el('returnBid').onclick=()=>modal.close()
     el('windowReplay').onclick=()=>{picks=[];decide()}
