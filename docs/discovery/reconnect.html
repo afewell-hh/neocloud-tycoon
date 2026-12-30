@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northstar Compute · Shift handoff</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f4;color:#122f3e;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102a38;color:white}
+header div,main{width:min(94%,1000px);margin:auto}
+header div,nav,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header div{padding:17px 0}
+header b{letter-spacing:-.4px}header span{color:#8deaca}
+small,header small{font:650 12px/1.5 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+nav{margin:24px 0 18px}
+nav div{display:flex;flex-wrap:wrap;gap:4px;border:1px solid #c5d1d6;background:white;padding:4px;border-radius:12px}
+a{color:#145d6d;text-underline-offset:4px}
+nav a{display:flex;align-items:center;justify-content:center;color:#315361;padding:10px 15px;border-radius:8px;font-weight:650;text-decoration:none}
+[aria-current]{color:white;background:#164859}
+a:focus-visible,summary:focus-visible{outline:3px solid #168bba;outline-offset:2px}
+article,details{background:white;border:1px solid #d0dade;border-radius:16px;box-shadow:0 5px 14px #12354406}
+article{padding:clamp(16px,3vw,34px)}
+h1{font-size:clamp(24px,3.1vw,35px);line-height:1.21;letter-spacing:-.036em;margin:0;max-width:43ch}
+p{margin:0}h2{margin:0 0 10px;font-size:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:24px}
+.line{padding:8px 0;border-bottom:1px solid #e1e8ea;color:#415d6c;gap:4px}
+.line b{color:#122f3e}
+.total{font-weight:bold;border:0;color:#132a34}
+.total b{font-size:20px}
+.note{font-size:14px;color:#415d6c;margin-top:8px}
+#service{background:#eef6fa;border-radius:10px;padding:12px 16px;margin-top:18px}
+details{margin-top:14px}
+summary{padding:16px 22px;cursor:pointer;font-weight:650;color:#145d6d}
+ol{list-style:none;margin:0 24px 24px 31px;padding:0;border-left:2px solid #bbd6d6}
+li{padding:0 0 14px 20px;position:relative}
+li:last-child{padding-bottom:0}
+li:before{content:"";width:10px;height:10px;border-radius:50%;background:#097965;position:absolute;left:-6px;top:7px}
+li small{color:#066e61}
+footer{padding:18px 0 36px;color:#516b76;font-size:14px}
+@media(max-width:700px){.grid{grid-template-columns:1fr;gap:20px}nav{margin:14px 0}nav div{width:100%}nav a{flex:1;min-width:68px;text-align:center;padding:10px 3px;font-size:14px}header div{gap:4px}header small{font-size:11px}.line{font-size:14px}.total b{font-size:17px}}
+.eyebrow{display:block;color:#146457;margin-bottom:7px}
+#change{margin:12px 0 4px;font-size:17px}
+#service{border-left:4px solid #128576}
+#trail{margin:6px 0 12px;border-radius:10px;box-shadow:none;background:#f6faf9}
+summary{padding:11px 12px;font-size:15px}
+ol{margin:0 12px 0 20px}
+footer{display:block}
+.grid section{min-width:0}
+</style>
+<header><div><b><span>◈</span> Northstar Compute</b><small>Hall 01 / Kite Robotics</small></div></header>
+<main>
+<nav aria-label="Practice snapshots">
+<div><a href="#close">M3 close</a><a href="#paid">+1h · Paid</a><a href="#pending">+1h · Unpaid</a></div>
+<small id="period"></small>
+</nav>
+<article aria-live="polite">
+<small class="eyebrow">Shift report · Delayed payment practice</small>
+<h1 id="headline"></h1>
+<p id="change"></p>
+<p id="service" hidden></p>
+<div class="grid">
+<section><h2>Kite’s M3 invoice</h2>
+<div id="rent"></div>
+<details id="trail"><summary>Why was rent lower?</summary><ol id="events"></ol></details>
+<div id="invoice"></div></section>
+<section><h2>Cash change since M3 began</h2><div id="cash"></div>
+<p class="note">Spendable cash depends on Northstar’s opening cash balance, which this exercise doesn’t include.</p></section>
+</div>
+</article>
+<footer>Offline simulation · Compare two possible returns at the same time. Switching views makes no payments and leaves your campaign unchanged.</footer>
+</main>
+<script src="reconnect-data.js"></script>
+<script>
+const byId=id=>document.getElementById(id)
+const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
+const money=c=>usd.format(c/100)
+const delta=c=>(c<0?'−':c>0?'+':'')+money(Math.abs(c))
+const line=(name,amount,total=false)=>'<div class="line'+(total?' total':'')+'"><span>'+name+'</span><b>'+amount+'</b></div>'
+const eventRow=(time,copy)=>'<li><small>'+time+'</small><p>'+copy+'</p></li>'
+const trail=byId('trail')
+trail.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && trail.open){
+    trail.open=false
+    trail.querySelector('summary').focus()
+  }
+})
+function render(){
+  const links=[...document.querySelectorAll('nav a')]
+  const index=Math.max(0,links.findIndex(a=>a.hash===location.hash))
+  const s=checkpoints[index]
+  const later=index!==0
+  links.forEach(a=>a.removeAttribute('aria-current'))
+  links[index].setAttribute('aria-current','step')
+  byId('period').textContent='M'+s.campaign+' · Selling month '+s.selling+' · '+s.hours+'/730 h'
+  byId('headline').textContent=s.collected?'Kite paid the invoice in full.':
+    later?'Kite hasn’t paid yet.':'Kite owes '+money(s.due)+'.'
+  byId('change').textContent=later?
+    'Cash change since M3 closed is '+delta(s.cash-checkpoints[0].cash)+'. '+(s.due?'Check the outstanding invoice before committing more cash.':'The payment is now in the bank.'):
+    'The invoice went out. Operating expenses reduced cash by '+money(s.expense)+'.'
+  byId('service').hidden=!later
+  byId('service').textContent=later?'M4 service · '+money(s.unbilled)+' earned in the first hour. Unbilled and excluded from cash and the M3 invoice.':''
+  byId('rent').innerHTML=line('Gross rent',money(s.gross))+line(s.minutes+' min · Host credit',delta(-s.credit))
+  byId('invoice').innerHTML=line('Invoiced',money(s.invoice))+line('Collected',money(s.collected))+line('Kite still owes',money(s.due),true)
+  byId('cash').innerHTML=line('Payment received',money(s.collected))+line('Operating expense',delta(-s.expense))+line('Cash change',delta(s.cash),true)
+  trail.open=false
+  byId('events').innerHTML=eventRow('M3 opening','Kite signed for '+s.hosts+' hosts.')+
+    eventRow('M3 · '+s.lossHour+' hour in','Host '+s.host+' lost service for '+s.minutes+' minutes. The other '+(s.hosts-1)+' kept earning. One host at '+money(s.hostRate)+' an hour × '+s.minutes+'/60 = '+money(s.credit)+' off the bill.')+
+    eventRow('M3 close','Northstar invoiced '+money(s.invoice)+' after the credit. No payment had arrived.')+
+    (later?eventRow('M4 · One hour in',s.collected?'Kite paid '+money(s.collected)+'.':'The invoice remains outstanding.'):'')
+}
+window.addEventListener('hashchange',render)
+render()
+</script>
+</html>
