@@ -77,6 +77,9 @@ footer p{margin:0;max-width:660px}
 @media(max-width:840px){
 .grid{grid-template-columns:1fr}
 .scene svg{max-height:300px}
+.compact .scene{min-height:0;flex:none}
+.compact .scene svg{display:none}
+.compact .scene .chip{position:static;justify-self:start;margin:8px 12px}
 .intro{padding:20px 0 15px;gap:8px}
 .cash{display:flex;width:100%;justify-content:space-between;align-items:center;padding:0}
 }
@@ -162,7 +165,7 @@ th,td{font-size:13px;padding:9px 2px}
 <div class="details" id="compare" hidden></div>
 <details class="details"><summary>How the deal works</summary>
 <p>Both offers cover the same 32 ready B300 servers. The first supplier charges $500,000 today to hold its block until noon tomorrow. The $20 million purchase price is additional. You may use another supplier instead, but you lose the fee.</p>
-<p>The second supplier reveals its price at 08:00 UTC tomorrow. Either purchase must complete before noon. A standing order automatically buys the cheapest available block at 08:00. If you choose manual approval and miss noon, both offers expire.</p>
+<p>The second supplier reveals its price at 08:00 UTC tomorrow. Either purchase must complete before noon. A standing order automatically buys the cheapest available block at 08:00. If you choose manual approval and miss noon, the chance to buy expires.</p>
 <p>Deliver on time and assume Kite pays enough to leave $24 million after operating costs over the contract. Subtract equipment and any reservation fee to estimate the project gain. No residual value, financing, tax or advance payment. Odds and amounts are fictional.</p>
 </details>
 </main>
@@ -205,6 +208,7 @@ function screen({title,lead,stage,clock,stock,mode,ask,body,cash=opening,hosts=0
   for(const [id,value] of Object.entries({title,lead,stage,clock,stock,ask,hosts,
     spent:usd(opening-cash),cash:usd(cash)}))el(id).textContent=value
   el('hall').dataset.mode=mode
+  el('hall').classList.toggle('compact',!!plan)
   el('body').innerHTML=body
   el('actions').replaceChildren()
   el('compare').hidden=true
@@ -249,7 +253,7 @@ function prepare(held){
     lead:held?'You paid $500,000. You have the right to buy this hall for $20M. No servers have changed hands.':'You paid no fee and have no guaranteed capacity. Tomorrow’s second supplier is your only route to Kite.',
     stage:held?'Held until noon':'No reservation',mode:held?'held':'stock',cash:plan.cash,
     stock:held?'Exclusive purchase right':'No guaranteed hosts',clock:'Today · 12:00 UTC',ask:'Who approves the order?',
-    body:'<p>Spot stock opens in 20 hours. You have four hours after that to act.</p><p><strong>Manual</strong> lets you choose after the price appears. Come back late and both offers expire.</p>'+
+    body:'<p>Spot stock opens in 20 hours. You have four hours after that to act.</p><p><strong>Manual</strong> lets you choose after the price appears. Come back late and the chance to buy expires.</p>'+
     '<p><strong>Standing order</strong> buys the cheapest available block at 08:00, even while you’re away. '+(held?'Maximum purchase $20M.':'Maximum purchase $21M. No stock means no order.')+'</p>'})
   action('I’ll decide tomorrow',()=>reveal(false))
   action('Authorize a standing order',()=>reveal(true))
@@ -261,14 +265,14 @@ function reveal(standing){
   const price=market[index]
   const missed=!plan.held && price===null
   screen({title:price===null?'Spot stock sold out.':'Spot price · '+usd(price),
-    lead:plan.held?'The original supplier still holds your 32 hosts for $20M. Your $500,000 fee is sunk.':missed?'Your unreserved allocation is gone. No other supplier has a block before noon.':'The spot supplier can deliver all 32 hosts. You have no reservation fee to cover.',
+    lead:plan.held?'The original supplier still holds your 32 hosts for $20M. Your $500,000 fee is sunk.':missed?'The spot supplier has no stock. No other supplier has a block before noon.':'The spot supplier can deliver all 32 hosts. You have no reservation fee to cover.',
     stage:'Market open',clock:'Tomorrow · 08:00 UTC',cash:plan.cash,
     mode:plan.held?'held':missed?'gone':'stock',stock:plan.held?'Original offer still held':missed?'No stock':'Spot offer available',
     ask:missed?'No hosts for Kite':'Four hours to deliver',
     body:'<p>'+(missed?'Without servers, Northstar cannot take this contract. See what the reservation would have changed.':'Only one 32-host block can serve Kite. Buying closes this round. Missing the noon cutoff forfeits the contract.')+'</p>'})
   if(plan.held)action('Buy reserved block for $20M',()=>finish('exercise'))
   if(price!==null)action('Buy spot for '+usd(price),()=>finish('spot'))
-  action(missed?'See the outcome':'Stay away until noon',()=>finish('expire'))
+  action(missed?'See the outcome':'Let the noon deadline pass',()=>finish('expire'))
 }
 function finish(command){
   outcome=result(plan,index,command)
@@ -277,22 +281,25 @@ function finish(command){
   const why=bought?(outcome.action==='exercise'?'You bought the reserved hall.':'You bought from the spot supplier.'):(missed?'The buying window closed.':'There were no spot servers left.')
   screen({title:bought?'Kite has its 32 hosts.':'Kite went elsewhere.',
     lead:(auto?'Standing order · ':'Manual decision · ')+names[index]+'. '+why+(plan.held?' The $500,000 fee stays paid.':''),
-    stage:bought?'Delivered':'Window closed',mode:bought?'owned':'gone',clock:'Tomorrow · '+(missed?'12:00':'08:00')+' UTC',
+    stage:bought?'Delivered':missed?'Window closed':'Spot sold out',mode:bought?'owned':'gone',clock:'Tomorrow · '+(missed?'12:00':'08:00')+' UTC',
     stock:bought?'Allocated to Kite':'No equipment acquired',cash:outcome.cash,hosts:outcome.hosts,
     ask:'Projected gain · '+usd(outcome.delta),
     body:'<p>'+(bought?'$24M projected over the term − '+usd(outcome.payment)+' equipment'+(plan.held?' − $500,000 fee':'')+'.':'No contract proceeds. '+(plan.held?'The fee is your only loss.':'You kept the opening cash.'))+'</p>'+
       '<p class="note">Only equipment and fees affect cash today. No service payment has arrived.</p>'})
-  action('Play another round',()=>begin())
   const box=el('compare')
+  box.tabIndex=-1
+  action('Compare both choices',()=>{box.focus();box.scrollIntoView({block:'start'})},true)
+  action('Play another round',()=>begin())
   box.hidden=false
-  box.innerHTML='<div class="tag">Decision review</div><h2>What if you had chosen differently?</h2><p>Compare both starting choices using the cheapest available purchase at 08:00. These are projected project gains, including the fee where applicable.</p>'+
+  box.innerHTML='<div class="tag">Decision review</div><h2>What if you had chosen differently?</h2><p>The table holds the original odds fixed. Compare both starting choices using the cheapest available purchase at 08:00. These are projected project gains, including the fee where applicable.</p>'+
     '<table><thead><tr><th>Spot market</th><th>Reserve</th><th>Wait</th></tr></thead><tbody>'+
     names.map((n,i)=>'<tr'+(i===index?' class="highlight"':'')+'><td>'+n+' · '+[60,30,10][i]+'%</td><td>'+millions(result(choose(true),i,'auto').delta)+'</td><td>'+millions(result(choose(false),i,'auto').delta)+'</td></tr>').join('')+
     '<tr><th>Weighted mean</th><th>'+millions(average(true))+'</th><th>'+millions(average(false))+'</th></tr></tbody></table>'+
     '<p id="gap"></p><p class="note">A reservation lets you shop. Always using the $20M block would project $3.5M after the fee. Buying the cheaper available block instead projects $4.1M on average. One lucky outcome cannot tell you which policy works better over time.</p>'+
-    '<div class="compare"><strong>What if shortages become rarer?</strong><div id="risks"></div><p id="forecast" aria-live="polite"></p></div>'
+    '<div class="compare"><strong>How does sellout risk change the choice?</strong><div id="risks"></div><p id="forecast" aria-live="polite"></p></div>'
   const gap=result(plan,index,'auto').delta-outcome.delta
-  el('gap').textContent=gap?'With your original choice, buying the cheapest available block in time would have improved the outcome by '+usd(gap)+'.':'You achieved the best available result for your starting choice in this market.'
+  el('gap').textContent=!bought && !missed?
+    'Without a hold there was nothing to buy at 08:00. Reserving and exercising would have projected a $3.5M gain after the fee.':gap?'With your original choice, buying the cheapest available block in time would have improved the outcome by '+usd(gap)+'.':'You achieved the best available result for your starting choice in this market.'
   for(const pct of [0,5,10,20]){
     const b=document.createElement('button')
     b.textContent=pct+'% sold out'
