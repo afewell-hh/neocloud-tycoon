@@ -23,6 +23,12 @@ CEO metrics should compare choices against feasible alternatives under the same 
 
 [The integration example](../../scenarios/company-time/eligibility.cjs) composes the existing in-memory ledger with a trusted resolver. It simulates only the first hall. The resolver is responsible for validating identity, funding and evidence outside this example. It must never accept client-supplied facts. No credential issuer, production persistence or leaderboard is connected. Run `node --test test/eligibility.test.cjs`.
 
+### What replay proves
+
+Run `node --test test/replay-evidence.test.cjs` for [#15](https://github.com/afewell-hh/neocloud-tycoon/issues/15). A fresh company starts empty. The test supplies a fictional history of authorized IDs, revisions, original times and account-scoped facts. It recovers both early skills and one receipt. If Kite signs one millisecond after month 2 closes, service starts a month later and there is no month 3 invoice.
+
+The resolver must preserve the original evidence and verify who earned it. A missing assessment stops replay. Swapping equivalent installation routes produces the same milestone and an identical ledger, so comparing snapshots cannot establish which route the engineer used. Browser reminders supply no such evidence. This test adds no save or authentication service.
+
 ## Next experiments
 
 - CEO team first tests a committed choice between a protected delivery date, waiting and declining. Reveal a previously hidden buyer response under the same recorded scenario for all peers. Compare against the simpler price calculator. Avoid inventing market odds. Stop if one choice wins under every plausible condition.
