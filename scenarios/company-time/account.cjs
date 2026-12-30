@@ -76,6 +76,10 @@ function apply(s,fact){
   const {origin,expiry,month,hosts,relief}=s.terms
   const now=s.through
   switch(fact?.kind){
+    case 'milestone':
+      // Authorization has verified the transition. Recording it moves no funds.
+      requireThat(key(fact.milestone),'invalid milestone')
+      break
     case 'sign':
       requireThat(s.start===null && now<=origin+3*month,'signed or expired')
       s.signedAt=now
