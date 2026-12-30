@@ -49,6 +49,7 @@ function project(snapshot,now){
   requireThat(integer(now) && now>=snapshot.through,'clock rollback')
   const s=structuredClone(snapshot)
   const {origin,month,expiry,costs}=s.terms
+  const cycle=s.terms.edition==='kite-delivery-1'?s.start:origin
   const boundaries=new Set([now])
   if(s.start!==null){
     // Every scheduled reprice and expiry also falls on a month boundary.
@@ -61,10 +62,10 @@ function project(snapshot,now){
     accrue(s,end)
     if(s.outage && (end===s.outage.until || end===expiry)) s.outage=null
     for(const c of costs) if(c.at===end) post(s,'cost',c.id,end,{cents:c.cents})
-    if(s.start!==null && end>s.start && end<=expiry && (end-origin)%month===0){
+    if(s.start!==null && end>s.start && end<=expiry && (end-cycle)%month===0){
       const cents=(s.remainder+DEN/2n)/DEN
       s.remainder-=cents*DEN
-      post(s,'invoice',(end-origin)/month,end,{cents:Number(cents)})
+      post(s,'invoice',(end-cycle)/month,end,{cents:Number(cents)})
     }
   }
   return s
@@ -80,10 +81,22 @@ function apply(s,fact){
       // Authorization has verified the transition. Recording it moves no funds.
       requireThat(key(fact.milestone),'invalid milestone')
       break
+    case 'purchase':
+      requireThat(s.terms.edition==='kite-delivery-1' && s.start===null &&
+        integer(fact.cents) && fact.cents>0 && s.cash>=fact.cents,'insufficient capital')
+      post(s,'cost','staged-hall',now,{cents:fact.cents})
+      break
     case 'sign':
-      requireThat(s.start===null && now<=origin+3*month,'signed or expired')
-      s.signedAt=now
-      s.start=origin+(now<=origin+2*month?2:3)*month
+      if(s.terms.edition==='kite-delivery-1'){
+        requireThat(s.start===null && s.postings.some(p=>p.id==='cost:staged-hall') &&
+          integer(now+34*month),'invalid delivery')
+        s.signedAt=s.start=now
+        s.terms.expiry=now+34*month
+      } else {
+        requireThat(s.start===null && now<=origin+3*month,'signed or expired')
+        s.signedAt=now
+        s.start=origin+(now<=origin+2*month?2:3)*month
+      }
       s.rates=[57800,52020,46818].map((tenths,i)=>({at:s.start+12*i*month,tenths}))
       break
     case 'down':
@@ -113,7 +126,21 @@ function apply(s,fact){
 // Server supplies both dependencies. A request can only reference a stable,
 // independently authorized fact for this account. No client state import.
 function ranked(options,clock,authorize){
-  let current=open(options)
+  return transactions(open(options),clock,authorize)
+}
+
+// Separate experimental terms. Only the trusted delivery resolver can supply
+// the purchase amount. The legacy campaign keeps its original signing window.
+function deliveryAccount(origin,capital,clock,authorize){
+  requireThat(integer(capital),'invalid opening balance')
+  const s=open({origin})
+  s.terms.edition='kite-delivery-1'
+  s.cash=capital
+  return transactions(s,clock,authorize)
+}
+
+function transactions(initial,clock,authorize){
+  let current=initial
   const read=()=>structuredClone(current)
   function command(request){
     const {id,revision}=request
@@ -133,4 +160,4 @@ function ranked(options,clock,authorize){
   }
   return {read,command}
 }
-module.exports={open,project,ranked}
+module.exports={open,project,ranked,deliveryAccount}
