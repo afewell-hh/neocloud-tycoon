@@ -2,6 +2,10 @@
 
 Decision for [#11](https://github.com/afewell-hh/neocloud-tycoon/issues/11). Use Kite as the first shared setting. Share asset identity, the customer’s terms and a dated model when applicable. A new story can belong to a single role. Revisit the split if players can gain a competitive advantage by switching interfaces or doing equivalent exercises twice.
 
+## Start with the same event
+
+For a deployment, an incident or a new service, ask what changes for the customer and what each role could do about it. Offer a decision, an update or nothing to each role. Never require two exercises. Keep one incident identity and one set of consequences even if multiple people could contribute later. See [the Kite example](kite-incident.md) and [Studio’s director example](https://github.com/afewell-hh/neocloud-tycoon-learning/issues/22).
+
 ## Who builds what
 
 | Team | Goal and work product | Independent reviewer and evidence |
