@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eight servers coming free · Northstar Compute</title>
+<style>
+* { box-sizing:border-box }
+:root { color-scheme:dark; --ink:#f1f6fa; --soft:#bccbd6; --rule:#30455a; --sea:#66e6cf; --sky:#8fbdf7; --gold:#ffd28c }
+body { margin:0; background:radial-gradient(ellipse at 80% 0,#172f47,transparent 55%),#081420;
+  color:var(--ink); font:16px/1.5 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+main { max-width:960px; margin:auto; padding:30px 5% 60px }
+header,.line,.pick { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px }
+header { border-bottom:1px solid var(--rule); padding-bottom:16px }
+header strong { display:flex; align-items:center; gap:10px }
+.star { width:25px; height:25px; background:var(--sea); clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%) }
+small { font:600 12px/1.5 ui-monospace,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--sea) }
+h1,h2,p { margin:0 }
+h1 { margin:28px 0 10px; font-size:clamp(32px,5vw,52px); line-height:1.08; letter-spacing:-.04em }
+h2 { font-size:19px; line-height:1.3 }
+p { color:var(--soft); max-width:76ch }
+p strong { color:var(--ink) }
+.fleet { display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px; margin:24px 0 }
+.fleet section { font-size:14px; color:var(--soft) }
+.fleet b { display:block; color:var(--ink) }
+.fleet section:last-child b { color:var(--gold) }
+.rack { display:flex; gap:4px; margin-bottom:8px; color:var(--sky) }
+section:nth-child(2) .rack { color:var(--sea) }
+section:nth-child(3) .rack { color:var(--gold) }
+.rack i { flex:1; height:40px; background:repeating-linear-gradient(currentColor 0 3px,transparent 3px 6px); border-radius:2px }
+section:nth-child(3) .rack i { background:transparent; border:1px dashed currentColor }
+.board { background:#102338; border:1px solid var(--rule); border-radius:18px; padding:clamp(14px,3vw,26px); margin:16px 0 }
+button,summary,input { cursor:pointer }
+button { background:#20374d; color:var(--ink); min-height:44px; font:inherit; font-weight:600; border-radius:9px; border:1px solid #50667c; padding:9px 12px }
+button:hover { border-color:var(--sea) }
+:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+button[aria-pressed=true] { background:var(--sea); color:#07272a; border-color:var(--sea) }
+.pair { display:flex; gap:6px; flex-wrap:wrap }
+.pair button { font-size:14px; flex:auto }
+.line { margin-bottom:10px }
+output { color:var(--sea); font-size:22px; font-weight:bold }
+input[type=checkbox] { flex:none; width:20px; height:20px; margin:0; accent-color:var(--sea) }
+input[type=range] { width:100%; accent-color:var(--sea); margin:0; min-height:28px }
+.hint { font-size:14px }
+.market { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:20px 0 }
+.market section { min-width:0; display:flex; flex-direction:column }
+.market b { font-size:clamp(24px,3.3vw,34px); letter-spacing:-.04em }
+.market p { font-size:15px }
+.track { height:8px; background:#2b4358; border-radius:12px; margin:10px 0 }
+.track i { display:block; border-radius:12px; background:var(--sky); height:100%; width:80% }
+#bar { background:var(--sea) }
+.result { border-top:1px solid var(--rule); padding-top:14px }
+#edge { font-size:19px; color:var(--gold) }
+.pick { margin-top:18px }
+.pick button { flex:auto }
+#saved { padding:12px 0; margin-top:14px; border-top:1px solid var(--rule) }
+summary { color:var(--sky); font-weight:bold; padding:12px 0 }
+details p + p { margin-top:12px }
+@media(max-width:600px) {
+  main { padding:18px 4% 42px }
+  h1 { margin-top:20px }
+  .rack { gap:2px }
+  .rack i { height:28px }
+  .fleet { gap:7px; margin:18px 0 }
+  .fleet section { font-size:13px }
+  .pair { width:100% }
+  .market { gap:14px }
+  .market p { font-size:14px }
+  .market b { font-size:clamp(17px,5.6vw,25px) }
+  h2 { font-size:16px }
+  .pick { display:grid; grid-template-columns:1fr 1fr }
+  .pick button { font-size:14px; padding:9px 5px }
+  .pick button:last-child { grid-column:1/-1 }
+}
+[hidden] { display:none }
+</style>
+</head>
+<body>
+<main>
+<header><strong><i class="star" aria-hidden="true"></i>Northstar Compute</strong><small>CEO practice · Fictional season</small></header>
+<h1>Eight servers coming free</h1>
+<p>A lease expires tonight. Take a guaranteed one-month booking or let a cloud partner find renters? <strong>You owe the same debt payment either way.</strong></p>
+<div class="fleet" aria-label="32 HGX B300 servers">
+  <section><div class="rack" aria-hidden="true"></div><b>16 leased</b>6 months left</section>
+  <section><div class="rack" aria-hidden="true"></div><b>8 leased</b>3 months left</section>
+  <section><div class="rack" aria-hidden="true"></div><b>8 open</b>Next month</section>
+</div>
+<p class="hint">Your 32 HGX B300 servers each have 8 GPUs. Northstar lacks a rental platform. The partner handles sales, provisioning and reimaging. It pays only for booked time.</p>
+<section class="board" aria-label="Compare net proceeds">
+  <div class="line">
+    <h2>Partner terms</h2>
+    <div class="pair" role="group" aria-label="Fictional offers before signing">
+      <button data-edition="A" aria-pressed="true">A · $5.00</button>
+      <button data-edition="B" aria-pressed="false">B · cut to $4.20</button>
+    </div>
+  </div>
+  <p class="hint">Test a rate cut before signing. Both offers show what Northstar keeps per paid GPU-hour after partner fees.</p>
+  <div class="line" style="margin:16px 0 0"><label for="fill">Assumed paid fill</label><output id="percent" for="fill">90%</output></div>
+  <input id="fill" type="range" min="0" max="100" value="90">
+  <p class="hint" id="volume"></p>
+  <label class="hint" style="display:flex;align-items:center;gap:9px;min-height:44px"><input id="spare" type="checkbox">Partner requires one unpaid spare</label>
+  <div class="market">
+    <section><h2>Fixed lease</h2><b id="block"></b><div class="track"><i></i></div><p>$4.00 net for every available GPU-hour, even when idle.</p></section>
+    <section><h2>Partner</h2><b id="channel"></b><div class="track"><i id="bar"></i></div><p id="yield"></p></section>
+  </div>
+  <div class="result" aria-live="polite" aria-atomic="true">
+    <strong id="edge"></strong><p id="threshold"></p>
+  </div>
+  <p class="hint">Next 730 hours on the open eight only. Projected proceeds before common costs. All offers and demand assumptions are fictional.</p>
+  <div class="pick" id="picks">
+    <button data-route="block">Take the lease</button>
+    <button data-route="channel">Use partner</button>
+    <button data-route="idle">Leave idle</button>
+  </div>
+  <section id="saved" hidden>
+    <small>Original decision · Locked</small>
+    <h2 tabindex="-1" id="receipt"></h2>
+    <p id="record"></p>
+    <p class="hint">Change the controls for a what-if comparison. Your original terms stay fixed. Practice resets on reload.</p>
+    <button id="again" style="margin-top:12px">Try another decision</button>
+  </section>
+  <noscript>This comparison needs JavaScript. At 90% paid fill the partner leads on A and the lease leads on B.</noscript>
+</section>
+<p class="hint">Separate from Kite’s campaign. No campaign cash moves and no account is required.</p>
+<details>
+  <summary>What could change the decision?</summary>
+  <p><strong>Only one channel can use the eight servers.</strong> Either agreement reserves the entire pool for the month. The other 24 servers stay reserved even if their GPUs sit idle. A booking can be paid while the hardware is quiet. Physical activity and power draw remain unknown.</p>
+  <p><strong>Paid fill is a scenario.</strong> The partner resells whole servers. Each paid server-hour counts for all eight GPUs. When a spare is required, the partner holds it unpaid and fill applies to the other seven servers. Keep the same fill in A and B to isolate the price change. A lower rate alone cannot tell us how many buyers will show up.</p>
+  <p><strong>Check the contract.</strong> We assume full availability, equal settlement dates, equal operating costs, verified partner support and no onboarding delay. If any differ, compare the extra costs, lost hours and timing first. A public retail quote alone cannot establish what Northstar receives.</p>
+</details>
+</main>
+<script id="scenario">
+function compare(edition, fill, spare = false) {
+  if (typeof spare !== 'boolean') throw Error('Check the spare policy.')
+  if (!['A','B'].includes(edition) || !Number.isInteger(fill) || fill < 0 || fill > 100)
+    throw Error('Choose a known quote and a whole percentage from 0 to 100.')
+  const capacity = 8 * 8 * 730
+  const hours = spare ? 7 * 8 * 730 : capacity
+  const paid = hours * fill / 100
+  const rate = edition === 'A' ? 500 : 420
+  const block = capacity * 400
+  const channel = hours * fill * rate / 100
+  return {capacity, hours, paid, rate, block, channel, delta:channel-block}
+}
+function choose(edition, fill, route, spare = false) {
+  if (!['block','channel','idle'].includes(route)) throw Error('Choose one route.')
+  const q = compare(edition, fill, spare)
+  return Object.freeze({edition, fill, route, spare, rate:q.rate, forecast:route === 'idle' ? 0 : q[route]})
+}
+</script>
+<script>
+const byId = id => document.getElementById(id)
+const dollars = cents => (cents/100).toLocaleString('en-US', {style:'currency',currency:'USD',minimumFractionDigits:cents%100===0?0:2,maximumFractionDigits:2})
+let edition = 'A'
+const fill = byId('fill')
+for (const [i, rack] of document.querySelectorAll('.rack').entries())
+  for (let n=0; n<(i===0?16:8); n++) rack.append(document.createElement('i'))
+function draw() {
+  const f = Number(fill.value)
+  const q = compare(edition, f, byId('spare').checked)
+  byId('percent').textContent = f+'%'
+  byId('volume').textContent = q.paid.toLocaleString('en-US')+' of '+q.hours.toLocaleString('en-US')+' listed GPU-hours paid. Hardware use may differ.'
+  byId('block').textContent = dollars(q.block)
+  byId('channel').textContent = dollars(q.channel)
+  byId('bar').style.width = 100*q.channel/(q.capacity*500)+'%'
+  byId('yield').textContent = '$'+(q.channel/(q.capacity*100)).toFixed(2)+' per GPU-hour across all eight servers.'
+  byId('edge').textContent = q.delta === 0 ? 'Both return the same amount.' :
+    (q.delta>0?'Partner':'Lease')+' leads by '+dollars(Math.abs(q.delta))
+  const tie = 100*q.block/(q.hours*q.rate)
+  byId('threshold').textContent = tie > 100 ? 'With a spare, even full bookings cannot match the lease at this rate.' :
+    'Partner matches the lease at about '+tie.toFixed(2)+'% paid fill.'
+  for (const b of document.querySelectorAll('[data-edition]')) b.setAttribute('aria-pressed', b.dataset.edition===edition)
+}
+for (const b of document.querySelectorAll('[data-edition]')) b.onclick=()=>{edition=b.dataset.edition;draw()}
+fill.oninput=draw
+byId('spare').onchange=draw
+for (const b of document.querySelectorAll('[data-route]')) b.onclick=()=>{
+  const record = choose(edition,Number(fill.value), b.dataset.route, byId('spare').checked)
+  byId('picks').hidden=true
+  byId('saved').hidden=false
+  const label = {idle:'Left idle',block:'Fixed lease',channel:'Partner'}[record.route]
+  byId('receipt').textContent = label+' · '+dollars(record.forecast)+' projected'
+  byId('record').textContent = 'Partner offer '+record.edition+' quoted $'+(record.rate/100).toFixed(2)+' per paid GPU-hour. You assumed '+record.fill+'% fill on '+(record.spare?'seven servers with one spare. ':'all eight servers. ')+(record.route==='channel'?'Only the rate locks. Paid hours remain uncertain.':record.route==='block'?'The lease pays $4.00 per available GPU-hour.':'The pool earns nothing this month.')
+  byId('receipt').focus()
+}
+byId('again').onclick=()=>{byId('saved').hidden=true;byId('picks').hidden=false;byId('picks').querySelector('button').focus()}
+draw()
+</script>
+</body>
+</html>
