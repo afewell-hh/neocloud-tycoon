@@ -120,7 +120,7 @@ footer { color:var(--dim); font-size:13px }
     <div class="legend"><span class="fixed">Fixed lease</span><span class="partner">Partner</span></div>
   </div>
   <div class="pair">
-    <div class="card"><p>Fixed · collected +10</p><strong class="fixed" id="fixed"></strong><span id="fixedStatus"></span></div>
+    <div class="card"><p>Fixed · Block C paid +10</p><strong class="fixed" id="fixed"></strong><span id="fixedStatus"></span></div>
     <div class="card"><p id="terms"></p><strong class="partner" id="partner"></strong><span id="partnerStatus"></span></div>
   </div>
   <small>Projected cash after obligations · USD</small>
@@ -223,7 +223,7 @@ const usd = cents => (cents/100).toLocaleString('en-US',{style:'currency',curren
 const price = cents => '$'+(cents/100).toFixed(2)
 const status = margin => usd(Math.abs(margin))+(margin<0?' short':' left')+' at +15'
 const plot = $('plot')
-let terms = {}, q, index = 5, block = 2
+let terms = {}, q, index = 5, block = 2, locked = false
 const events = ['Opening cash','Contracts A + B','Operating costs','Fixed receipt','Partner window','Principal due','Partner window']
 
 function inspect(i) {
@@ -237,7 +237,7 @@ function inspect(i) {
     $(key+'Math').textContent = (r.change && index ? usd(before)+(r.change<0?' − ':' + ')+usd(Math.abs(r.change))+' = ' : '')+usd(r.requiredBalance)
   }
   $('actual').textContent = row.unpaid
-    ? 'Partner case missed principal. '+usd(row.cash)+' cash on hand, full $525,000 still due. No borrowing or automatic repayment.'
+    ? 'Principal missed at +15 under partner terms. '+usd(row.cash)+' cash on hand, full $525,000 still due. No borrowing or automatic repayment.'
     : date>=15 ? 'Both cover principal in full on day +15.'
     : date===5 ? '$397,120 from A and $175,200 from B. Both are paid even if idle.'
     : date===8 ? 'Both offers carry the same $400,000 operating cost.'
@@ -310,6 +310,7 @@ all('.blocks button').forEach((button,i) => {
 })
 
 function draw(driver='') {
+  if (!locked) showChoices()
   const old = q
   q = forecast(terms)
   const {fixed,partner,delta,rate,fill,listed,paid} = q
@@ -325,7 +326,7 @@ function draw(driver='') {
     $(key+'Status').textContent = status(offer.margin)
     $(key+'Status').className = offer.margin<0?'bad':''
   }
-  $('terms').textContent = 'Partner · collected +'+partner.day
+  $('terms').textContent = 'Partner · Block C paid +'+partner.day
   $('pct').textContent = fill+'%'
   $('volume').textContent = number(paid)+' of '+number(listed)+' listed GPU-hours paid · '+usd(partner.revenue)
   const tie = fixed.revenue*100/(listed*rate)
@@ -355,6 +356,7 @@ $('reset').onclick = () => {
 }
 for (const button of all('[data-choice]')) button.onclick = () => {
   const c = choose(button.dataset.choice,terms)
+  locked = c.accepted
   const name = {fixed:'Fixed lease',partner:'Partner',idle:'Decline both'}[c.route]
   $('picks').hidden = true
   $('saved').hidden = false
@@ -364,9 +366,13 @@ for (const button of all('[data-choice]')) button.onclick = () => {
     (!c.accepted ? 'Choose fixed or test earlier partner payment and sufficient fill.' : 'Changes above are what-if only.')
   $('decision').focus()
 }
-$('again').onclick = () => {
+function showChoices() {
+  locked = false
   $('picks').hidden = false
   $('saved').hidden = true
+}
+$('again').onclick = () => {
+  showChoices()
   document.querySelector('[data-choice]').focus()
 }
 draw()

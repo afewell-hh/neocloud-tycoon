@@ -65,3 +65,29 @@ test('reject splits, double bookings, malformed terms and external dependencies'
     assert.throws(() => forecast(terms))
   assert.doesNotMatch(html, /<script[^>]*\bsrc=|https?:\/\/|localStorage|fetch\(/i)
 })
+
+test('changing settlement clears a refusal but keeps an accepted choice', () => {
+  const elements = {}
+  const element = id => elements[id] ??= {focus(){}, setAttribute(){}}
+  const partner = {dataset:{choice:'partner'}}
+  const early = {dataset:{day:'12'}, setAttribute(){}}
+  const document = {
+    getElementById:element,
+    querySelectorAll:selector => ({'[data-choice]':[partner], '[data-day]':[early]})[selector] || []
+  }
+  const ui = html.match(/<script>([\s\S]*?)<\/script>/)[1]
+  vm.runInNewContext(source+'\n'+ui, {document, window:{}})
+  partner.onclick()
+  assert.match(elements.decision.textContent, /refused/)
+  early.onclick()
+  assert.equal(elements.saved.hidden, true)
+  assert.equal(elements.picks.hidden, false)
+  assert.match(elements.terms.textContent, /Block C paid \+12/)
+  partner.onclick()
+  const receipt = elements.record.textContent
+  assert.match(receipt, /107,560/)
+  elements.reset.onclick()
+  assert.equal(elements.saved.hidden, false)
+  assert.equal(elements.record.textContent, receipt)
+  assert.match(elements.actual.textContent, /Principal missed at \+15/)
+})
