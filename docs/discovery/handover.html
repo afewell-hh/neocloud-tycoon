@@ -220,7 +220,7 @@ small,dt,.tag{font-size:11px}
       </g>`)
   }
 
-  function render(id, focus = true) {
+  function render(id, focus = true, pointer = false) {
     const state = states[id]
     for (const key of ['day','time','body','installed','earning','cash','invoice','quote','accrued']) {
       byId(key).textContent = state[key]
@@ -232,7 +232,15 @@ small,dt,.tag{font-size:11px}
     byId('actions').replaceChildren(...state.actions.map(({label,to}) => {
       const button = document.createElement('button')
       button.textContent = label
-      button.addEventListener('click', () => render(to))
+      // A second pointer click on Review must never activate Buy.
+      if (pointer && (id === 'a' || id === 'b') && to.endsWith('installed')) {
+        button.disabled = true
+        setTimeout(() => { button.disabled = false }, 650)
+      }
+      button.addEventListener('click', event => {
+        if (event.detail > 1) return
+        render(to, true, event.detail > 0)
+      })
       return button
     }))
     byId('history').hidden = !state.entries.length
