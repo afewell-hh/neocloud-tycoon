@@ -11,7 +11,7 @@ const bidDesk=(()=>{
     parent.insertAdjacentHTML('beforeend',`
       <details id="bidRisk">
         <summary>CEO analysis · Would a discount still clear ${hurdle}%?</summary>
-        <p>What if Kite asked for 25¢ off each billed GPU-hour? Test the discount against a one-month delay. Your bid stays at ${price(offer)}.</p>
+        <p>What if Kite asked for 25¢ off each billed GPU-hour? Test the discount against a one-month delay. Your bid stays at ${price(offer)}. This forecast excludes the priority fee in launch practice.</p>
         <div class="rate-control">
           <label for="trialRate">Test net price per GPU-hour</label>
           <strong id="testPrice"></strong>

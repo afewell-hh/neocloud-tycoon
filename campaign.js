@@ -57,6 +57,8 @@ function bid() {
     <div class="task">${line('Starting equity','$25,000,000')}${line('OCP equipment estimate','$21,260,800')}${line('Cash left before deployment','$3,739,200')}${line('First full month of service','$1,350,208 gross')}</div>
     <p>First, verify the design and request a matched quote. Kite pays only after qualification, acceptance and delivery.</p>`)
   bidDesk.mount(el('task'))
+  el('task').insertAdjacentHTML('beforeend','<button id="playWindow"><small>CEO practice · 2 minutes</small>Would you pay $750,000 to launch early? →</button>')
+  el('playWindow').onclick=launchWindow.open
   action('Request a quote with the crew’s plan →',()=>quote(false),true)
   action('Take the technical review yourself',designStep)
   action('Decline the bid',decline)
@@ -235,3 +237,11 @@ function inquiry(f,books,summary=false) {
 }
 trail(0)
 el('startCEO').onclick=bid
+
+function launchShortcut(){
+  if(location.hash!=='#launch'||el('opening').hidden)return
+  bid()
+  launchWindow.open()
+}
+window.addEventListener('hashchange',launchShortcut)
+launchShortcut()
