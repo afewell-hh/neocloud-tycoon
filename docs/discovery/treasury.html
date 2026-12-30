@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treasury · Northstar Compute</title>
+<style>
+:root { color-scheme:dark; --bg:#08111e; --panel:#101e30; --edge:#283c50; --dim:#acbfd2;
+  --ink:#f2f7ff; --fixed:#62e4ce; --partner:#ffcb79; --bad:#ff9999; --blue:#94bbff }
+* { box-sizing:border-box }
+body { background:var(--bg); margin:0; color:var(--ink); font:15px/1.45 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+main { width:min(1200px,94%); margin:auto; padding-bottom:40px }
+header,.line,.legend,label { display:flex; align-items:center; gap:10px }
+header,.line { justify-content:space-between; flex-wrap:wrap }
+header { padding:18px 0; border-bottom:1px solid var(--edge); color:var(--dim) }
+.brand { color:var(--ink); font-size:17px; letter-spacing:-.03em }
+.brand svg { color:var(--fixed) }
+small { font:bold 12px/1.5 ui-monospace,monospace; text-transform:uppercase; color:var(--dim); letter-spacing:.09em }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(31px,3.6vw,50px); letter-spacing:-.045em; line-height:1.13; margin:6px 0 10px }
+h2 { font-size:19px; letter-spacing:-.02em }
+p { color:var(--dim) }
+p strong { color:var(--ink) }
+.lead { padding:25px 0 22px }
+.lead small { color:var(--fixed) }
+.lead p { font-size:17px }
+.grid { display:grid; grid-template-columns:minmax(0,2.15fr) minmax(340px,1fr); gap:18px }
+.panel { background:var(--panel); padding:21px; border:1px solid var(--edge); border-radius:15px; min-width:0 }
+button,input,summary { cursor:pointer }
+button { color:var(--ink); background:#192c42; font:600 14px/1.3 system-ui,sans-serif; border:1px solid #40546a; border-radius:8px; min-height:42px; padding:7px 10px }
+button:hover { border-color:var(--ink) }
+button[aria-pressed=true] { color:var(--partner); background:#342e27; border-color:var(--partner) }
+:focus-visible { outline:3px solid white; outline-offset:3px }
+.fixed { color:var(--fixed) }
+.partner { color:var(--partner) }
+.bad { color:var(--bad) }
+.legend { gap:18px; font-weight:600; font-size:14px }
+.legend span:before { content:""; display:inline-block; width:22px; margin:0 6px 4px 0; border-top:3px solid }
+.legend .partner:before { border-top-style:dashed }
+.pair { display:grid; gap:8px; grid-template-columns:1fr 1fr }
+.card { padding:12px 0 }
+.card strong { display:block; font-size:clamp(26px,2.5vw,35px); line-height:1.25; letter-spacing:-.035em }
+.card span { display:block; font-weight:600; margin-top:4px }
+.hint,.card p,.detail { font-size:14px }
+#plot { width:100%; display:block; cursor:crosshair; touch-action:pan-y; color:var(--dim); font:12px system-ui,sans-serif }
+.detail { background:#0b1726; border-radius:9px; padding:12px 14px; margin:9px 0 }
+.detail .pair { margin:6px 0 }
+.detail b { display:block }
+#event { font-size:15px }
+.arrow { min-height:34px; width:36px; font-size:17px; padding:0 }
+summary,.reset { color:var(--blue); font-weight:600; font-size:14px }
+summary { padding:10px 0 0 }
+.reset { padding:2px; background:none; border:none; min-height:34px }
+fieldset { padding:0; margin:15px 0; border:none; min-width:0 }
+legend { padding:0 0 7px }
+input { margin:0; accent-color:var(--partner) }
+input[type=range] { width:100%; min-height:32px }
+input[type=checkbox] { width:20px; height:20px }
+label { min-height:36px }
+output { color:var(--partner); font-size:20px; font-weight:650 }
+#impact { border-block:1px solid var(--edge); padding:12px 0; margin:10px 0 16px }
+#picks { margin-top:10px }
+#picks button { width:100%; margin-bottom:8px }
+#picks .fixed { background:var(--fixed); color:#072622; border-color:transparent }
+#picks .partner { background:var(--partner); color:#321e04; border-color:transparent }
+.fleet { margin:18px 0 }
+.blocks { display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px; margin:14px 0 }
+.blocks button { border:1px solid transparent; text-align:left; background:#0c1827; padding:12px }
+.blocks button[aria-pressed=true] { border-color:currentColor }
+.blocks button:hover { background:#1b314a }
+.blocks button:first-child { color:var(--blue) }
+.blocks button:nth-child(2) { color:#beaafa }
+.rack { display:flex; gap:4px; margin-bottom:9px }
+.rack i { flex:1; height:32px; background:repeating-linear-gradient(currentColor 0 3px,transparent 3px 5px); border-radius:2px }
+.blocks button:last-child i { background:none; border:1px dashed }
+footer { color:var(--dim); font-size:13px }
+@media(max-width:900px) {
+  .grid { grid-template-columns:1fr }
+  .panel { padding:16px }
+  .lead p { font-size:16px }
+}
+@media(max-width:550px) {
+  header { padding:14px 0 }
+  header small { font-size:10px }
+  .brand { font-size:15px }
+  .lead { padding:20px 0 }
+  .lead small { font-size:11px }
+  .panel { padding:13px }
+  .detail { padding:10px }
+  .detail .pair { grid-template-columns:1fr; gap:4px }
+  .detail b { display:inline }
+  .card p,.card span { font-size:13px }
+  .card strong { font-size:clamp(18px,5.6vw,26px) }
+  .blocks { gap:5px }
+  .blocks button { font-size:12px; padding:7px 4px }
+  .rack { gap:2px }
+  .blocks button { align-self:stretch }
+  .rack i { height:25px }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <strong class="line brand"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+    <path fill="currentColor" d="M16 0L19 13L32 16L19 19L16 32L13 19L0 16L13 13Z"/>
+    <path fill="#94bbff" d="M4 4L14 10L10 14ZM28 4L18 10L22 14ZM4 28L14 22L10 18ZM28 28L18 22L22 18Z"/>
+  </svg>Northstar Compute</strong>
+  <small>CEO · Fictional case</small>
+</header>
+<section class="lead" aria-live="polite" aria-atomic="true">
+  <small>Treasury / 8 open hosts · 730 hours</small>
+  <h1 id="verdict">Can you cover the debt?</h1>
+  <p id="reason">Choose one offer for the whole block. $525,000 of principal is due 15 days after service closes.</p>
+</section>
+<noscript>Enable JavaScript to compare the offers.</noscript>
+<div class="grid">
+<section class="panel">
+  <div class="line"><h2>Portfolio contribution before debt</h2>
+    <div class="legend"><span class="fixed">Fixed lease</span><span class="partner">Partner</span></div>
+  </div>
+  <div class="pair">
+    <div class="card"><p>Fixed · Block C paid +10</p><strong class="fixed" id="fixed"></strong><span id="fixedStatus"></span></div>
+    <div class="card"><p id="terms"></p><strong class="partner" id="partner"></strong><span id="partnerStatus"></span></div>
+  </div>
+  <small>Projected cash after obligations · USD</small>
+  <svg id="plot" role="slider" tabindex="0" aria-label="Inspect days after service close" aria-valuemin="0" aria-valuemax="6" aria-describedby="readout"></svg>
+  <p class="hint">Days after close · Select a date or use arrow keys. Below $0 shows missing funds.</p>
+  <div class="detail" id="readout" aria-live="polite">
+    <div class="line"><strong id="event"></strong>
+      <div><button class="arrow" id="prev" aria-label="Earlier event">←</button> <button class="arrow" id="next" aria-label="Later event">→</button></div>
+    </div>
+    <div class="pair">
+      <div><b class="fixed">Fixed </b><span id="fixedMath"></span></div>
+      <div><b class="partner">Partner </b><span id="partnerMath"></span></div>
+    </div>
+    <p id="actual"></p>
+  </div>
+  <details><summary>Reconcile the two contributions</summary><p id="math"></p></details>
+</section>
+<section class="panel">
+  <div class="line"><h2>Test partner terms</h2><button class="reset" id="reset">Reset</button></div>
+  <fieldset>
+    <legend>Cash arrives after close</legend>
+    <div class="pair"><button data-day="20">Day +20</button><button data-day="12">Day +12</button></div>
+  </fieldset>
+  <fieldset>
+    <legend>Net per paid GPU-hour</legend>
+    <div class="pair"><button data-rate="500">$5.00</button><button data-rate="420">$4.20 revised</button></div>
+  </fieldset>
+  <div class="line"><label for="fill">Assumed paid fill</label><output id="pct" for="fill"></output></div>
+  <input type="range" id="fill" min="0" max="100" value="90">
+  <label><input type="checkbox" id="spare">Hold one unpaid partner spare</label>
+  <div id="impact" aria-live="polite">
+    <p id="volume"></p>
+    <p id="threshold" class="hint"></p>
+    <p class="hint" id="driver"></p>
+  </div>
+  <h2>Allocate all eight hosts</h2>
+  <p class="hint">The fixed lease pays $4.00 net per committed GPU-hour, even when idle.</p>
+  <div id="picks">
+    <div class="pair"><button class="fixed" data-choice="fixed">Take fixed</button><button class="partner" data-choice="partner">Take partner</button></div>
+    <button data-choice="idle">Decline both · $0 on this block</button>
+  </div>
+  <div hidden id="saved"><h3 id="decision" tabindex="-1"></h3><p id="record"></p><button class="reset" id="again">Choose again</button></div>
+</section>
+</div>
+<section class="panel fleet">
+  <div class="line"><h2>Portfolio · 32 hosts</h2><p class="hint">8 GPUs per host · Select a block to inspect its contract</p></div>
+  <div class="blocks">
+    <button><span class="rack" aria-hidden="true"></span>A · 16 committed</button>
+    <button><span class="rack" aria-hidden="true"></span>B · 8 committed</button>
+    <button class="partner"><span class="rack" aria-hidden="true"></span>C · 8 open</button>
+  </div>
+  <p id="contract" aria-live="polite"></p>
+</section>
+<footer>Offline rehearsal · Fictional terms and paid hours. No account, financing, partial principal payment or automatic catch-up. Decisions clear on reload.</footer>
+</main>
+<script id="scenario">
+// Dollar amounts use integer cents. Positive changes are receipts.
+const opening = 25000000, costs = 40000000, principal = 52500000
+const hoursPerHost = 8 * 730
+const contracts = [{hosts:16, rate:425}, {hosts:8, rate:375}]
+const receipts = contracts.map(c => c.hosts * hoursPerHost * c.rate)
+const committed = receipts[0] + receipts[1]
+
+function path(revenue, day) {
+  const changes = [[0,opening],[5,committed],[8,-costs],[10,0],[12,0],[15,-principal],[20,0]]
+  let cash = 0, unpaid = 0
+  const rows = changes.map(([date, base]) => {
+    const change = base + (date === day ? revenue : 0)
+    if (cash + change < 0) unpaid = -change
+    else cash += change
+    return {day:date, change, cash, unpaid, requiredBalance:cash-unpaid}
+  })
+  const margin = rows.find(row => row.day===15).requiredBalance
+  return {revenue, day, margin, rows, contribution:committed+revenue-costs}
+}
+
+function forecast({rate=500, day=20, spare=false, fill=90}={}) {
+  if (![500,420].includes(rate) || ![12,20].includes(day) || typeof spare!=='boolean' ||
+      !Number.isInteger(fill) || fill<0 || fill>100) throw Error('Check partner terms')
+  const listed = (spare ? 7 : 8)*hoursPerHost
+  const fixed = path(8*hoursPerHost*400,10)
+  const partner = path(listed*fill*rate/100, day)
+  const delta = partner.contribution-fixed.contribution
+  const best = partner.margin<0 || delta<0 ? 'fixed' : delta===0 ? 'tie' : 'partner'
+  return {fixed,partner,delta,best,rate,fill,spare,listed,paid:listed*fill/100}
+}
+
+function choose(route, terms) {
+  if (!['fixed','partner','idle'].includes(route)) throw Error('Pick one whole block')
+  const q = forecast(terms)
+  const {revenue, day, contribution, margin} = route==='idle' ? path(0,null) : q[route]
+  return Object.freeze({accepted:margin>=0,route,revenue,day,contribution,margin,rate:q.rate,fill:q.fill,spare:q.spare})
+}
+</script>
+<script>
+const $ = id => document.getElementById(id)
+const all = selector => document.querySelectorAll(selector)
+const number = n => n.toLocaleString('en-US')
+const usd = cents => (cents/100).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:cents%100 ? 2 : 0})
+const price = cents => '$'+(cents/100).toFixed(2)
+const status = margin => usd(Math.abs(margin))+(margin<0?' short':' left')+' at +15'
+const plot = $('plot')
+let terms = {}, q, index = 5, block = 2, locked = false
+const events = ['Opening cash','Contracts A + B','Operating costs','Fixed receipt','Partner window','Principal due','Partner window']
+
+function inspect(i) {
+  index = Math.max(0,Math.min(i,6))
+  const row = q.partner.rows[index]
+  const date = row.day
+  $('event').textContent = (date ? '+'+date : 'Close')+' · '+events[index]
+  for (const key of ['fixed','partner']) {
+    const r = q[key].rows[index]
+    const before = index ? q[key].rows[index-1].requiredBalance : 0
+    $(key+'Math').textContent = (r.change && index ? usd(before)+(r.change<0?' − ':' + ')+usd(Math.abs(r.change))+' = ' : '')+usd(r.requiredBalance)
+  }
+  $('actual').textContent = row.unpaid
+    ? 'Principal missed at +15 under partner terms. '+usd(row.cash)+' cash on hand, full $525,000 still due. No borrowing or automatic repayment.'
+    : date>=15 ? 'Both cover principal in full on day +15.'
+    : date===5 ? '$397,120 from A and $175,200 from B. Both are paid even if idle.'
+    : date===8 ? 'Both offers carry the same $400,000 operating cost.'
+    : date===0 ? 'Spendable cash at service close, before any collections.'
+    : date===10 ? 'Fixed pays for all 46,720 GPU-hours.' : 'Partner settles on day +'+q.partner.day+'.'
+  plot.setAttribute('aria-valuenow',index)
+  plot.setAttribute('aria-valuetext',$('event').textContent)
+  drawPlot()
+}
+
+const x = day => 50+(plot.clientWidth-72)*day/20
+function drawPlot() {
+  const w = plot.clientWidth, h = w<500 ? 214 : 234
+  const y = cents => 22+(85000000-cents)*(h-56)/100000000
+  const line = (x1,y1,x2,y2,stroke,dash='') => '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+stroke+'" stroke-dasharray="'+dash+'"/>'
+  const label = (a,b,t,c='currentColor',anchor='middle') => '<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" fill="'+c+'">'+t+'</text>'
+  const rows = q.fixed.rows
+  const selected = rows[index].day
+  plot.setAttribute('height',h)
+  let svg = '<rect x="50" width="'+(w-72)+'" y="'+y(0)+'" height="'+(h-29-y(0))+'" fill="#ff77771a"/>'
+  for (const k of [800,600,400,200,0]) {
+    const top = y(k*100000)
+    svg += line(50,top,w-15,top,k?'#283c50':'#ff9999',k?'':'5 3')
+    svg += label(43,top+4,k?'$'+k+'k':'$0',k?'currentColor':'#ff9999','end')
+  }
+  svg += line(x(15),19,x(15),h-28,'#ff9999','4 4')
+  svg += label(x(15),13,w<500?'$525k due':'$525,000 principal due','#ffb4b4')
+  for (const r of rows) {
+    const active = r.day===selected
+    if (active) svg += '<rect x="'+(x(r.day)-11)+'" y="20" width="22" height="'+(h-22)+'" rx="6" fill="#ffffff14"/>'
+    svg += label(x(r.day),h-9,r.day?'+'+r.day:'0',active?'white':'currentColor')
+  }
+  for (const key of ['fixed','partner']) {
+    const series = q[key].rows
+    const color = key==='fixed'?'#62e4ce':'#ffcb79'
+    const pathData = series.map((r,i) => (i?'H':'M')+x(r.day)+(i?'V':' ')+y(r.requiredBalance)).join('')
+    svg += '<path d="'+pathData+'h12" fill="none" stroke="'+color+'" stroke-width="3" stroke-linejoin="round" '+(key==='partner'?'stroke-dasharray="7 5"':'')+'/>'
+    for (const [i,r] of series.entries()) {
+      if (!r.change && i!==index) continue
+      svg += '<circle cx="'+x(r.day)+'" cy="'+y(r.requiredBalance)+'" r="'+(index===i?5:3)+'" fill="'+color+'" stroke="#08111e" stroke-width="1.5"/>'
+    }
+  }
+  if (q.partner.margin<0) svg += label(x(15)-9,y(-10268000)+4,usd(-q.partner.margin)+' gap','#ffaaaa','end')
+  plot.innerHTML = svg
+}
+plot.onclick = e => {
+  const pos = e.clientX-plot.getBoundingClientRect().left
+  const distances = q.fixed.rows.map(r => Math.abs(x(r.day)-pos))
+  inspect(distances.indexOf(Math.min(...distances)))
+}
+plot.onkeydown = e => {
+  const move = {ArrowLeft:index-1,ArrowDown:index-1,ArrowRight:index+1,ArrowUp:index+1,Home:0,End:6}
+  if (Object.hasOwn(move,e.key)) { e.preventDefault(); inspect(move[e.key]) }
+}
+$('prev').onclick = () => inspect(index-1)
+$('next').onclick = () => inspect(index+1)
+window.onresize = drawPlot
+
+function inspectBlock(i) {
+  block = i
+  all('.blocks button').forEach((button,n) => button.setAttribute('aria-pressed',n===i))
+  const c = contracts[i]
+  $('contract').textContent = c
+    ? c.hosts+' hosts × 8 GPUs × 730 hours = '+number(c.hosts*hoursPerHost)+' committed GPU-hours × '+price(c.rate)+' net = '+usd(receipts[i])+' on day +5. Idle hardware earns the same. This booking stays locked.'
+    : '64 GPUs × 730 hours = 46,720 GPU-hours. Fixed earns '+usd(q.fixed.revenue)+' on +10. Partner earns '+usd(q.partner.revenue)+' on +'+q.partner.day+' for '+number(q.paid)+' paid GPU-hours at '+price(q.rate)+' net. Neither offer allows splitting the block.'
+}
+all('.blocks button').forEach((button,i) => {
+  button.querySelector('.rack').innerHTML = '<i></i>'.repeat(i===0?16:8)
+  button.onclick = () => inspectBlock(i)
+})
+
+function draw(driver='') {
+  if (!locked) showChoices()
+  const old = q
+  q = forecast(terms)
+  const {fixed,partner,delta,rate,fill,listed,paid} = q
+  $('verdict').textContent = q.best==='tie' ? 'Both offers tie and cover the debt.' :
+    q.best==='partner' ? 'Take the partner offer.' : 'Take the fixed lease.'
+  const lead = !delta ? 'Contributions tie. ' : 'Partner earns '+usd(Math.abs(delta))+(delta>0?' more. ':' less. ')
+  $('reason').textContent = lead + (partner.margin<0 ?
+    'It leaves a '+usd(-partner.margin)+' gap on the $525,000 principal due day +15.'+(partner.day===20?' Try settlement on day +12.':'') :
+    'Both cover the $525,000 principal due day +15.')
+  for (const key of ['fixed','partner']) {
+    const offer = q[key]
+    $(key).textContent = usd(offer.contribution)
+    $(key+'Status').textContent = status(offer.margin)
+    $(key+'Status').className = offer.margin<0?'bad':''
+  }
+  $('terms').textContent = 'Partner · Block C paid +'+partner.day
+  $('pct').textContent = fill+'%'
+  $('volume').textContent = number(paid)+' of '+number(listed)+' listed GPU-hours paid · '+usd(partner.revenue)
+  const tie = fixed.revenue*100/(listed*rate)
+  const minimum = Math.ceil((principal+costs-opening-committed)*100/(listed*rate))
+  $('threshold').textContent = (tie>100 ? 'Even full fill trails fixed.' : 'Matches fixed at '+Number(tie.toFixed(2))+'% fill.')+
+    ' To fund principal, collect on +12 at ≥'+minimum+'% fill.'
+  $('math').textContent = 'Both earn $572,320 on A and B, less $400,000 operating costs. Add block C at '+usd(fixed.revenue)+' fixed or '+usd(partner.revenue)+' partner. Opening cash and debt principal are excluded. At +20, cash less outstanding principal is fixed '+usd(fixed.rows.at(-1).requiredBalance)+' and partner '+usd(partner.rows.at(-1).requiredBalance)+' (negative indicates a shortfall).'
+  for (const key of ['day','rate']) for (const btn of all('[data-'+key+']'))
+    btn.setAttribute('aria-pressed',Number(btn.dataset[key])===(key==='day'?partner.day:rate))
+  if (driver) {
+    const changed = (old.partner.margin<0)!==(partner.margin<0)
+    $('driver').textContent = driver+' · '+(changed ? (partner.margin<0?'Payment now unfunded.':'Payment now funded.') : 'Funding status unchanged.')+
+      (old.partner.revenue===partner.revenue?' Same contribution.':'')+' A and B stay booked. '+$('verdict').textContent
+  } else $('driver').textContent = ''
+  inspect(5)
+  inspectBlock(block)
+}
+for (const key of ['day','rate']) for (const button of all('[data-'+key+']'))
+  button.onclick = () => { terms[key] = Number(button.dataset[key]); draw(key==='day'?'Settlement':'Rate') }
+$('fill').oninput = () => { terms.fill = Number($('fill').value); draw('Paid fill') }
+$('spare').onchange = () => { terms.spare = $('spare').checked; draw('Spare') }
+$('reset').onclick = () => {
+  terms = {}
+  $('fill').value=90
+  $('spare').checked=false
+  draw()
+}
+for (const button of all('[data-choice]')) button.onclick = () => {
+  const c = choose(button.dataset.choice,terms)
+  locked = c.accepted
+  const name = {fixed:'Fixed lease',partner:'Partner',idle:'Decline both'}[c.route]
+  $('picks').hidden = true
+  $('saved').hidden = false
+  $('decision').textContent = name+(!c.accepted?' · Unfunded, refused':' · Choice locked')
+  $('record').textContent = (c.route==='partner'?price(c.rate)+' at '+c.fill+'% on '+(c.spare?7:8)+' hosts, paid +'+c.day+'. ':'')+
+    usd(c.contribution)+' portfolio contribution. '+status(c.margin)+'. '+
+    (!c.accepted ? 'Choose fixed or test earlier partner payment and sufficient fill.' : 'Changes above are what-if only.')
+  $('decision').focus()
+}
+function showChoices() {
+  locked = false
+  $('picks').hidden = false
+  $('saved').hidden = true
+}
+$('again').onclick = () => {
+  showChoices()
+  document.querySelector('[data-choice]').focus()
+}
+draw()
+</script>
+</body>
+</html>
