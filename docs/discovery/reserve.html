@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hold the hall · Northstar Compute</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#73f1cf;--ink:#f3f7fc;--sky:#97c4ff;--muted:#afc3d6;--gold:#ffce83;--line:#304158}
+body{margin:0;background:#08101d;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1110px,92%);margin:auto}
+header,.between,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:74px;border-bottom:1px solid var(--line)}
+a{color:var(--mint);text-underline-offset:4px}
+.brand{display:flex;gap:10px;align-items:center;color:white;text-decoration:none;font-weight:750;font-size:18px;letter-spacing:-.5px}
+.brand svg{width:31px}
+nav{display:flex;gap:18px;align-items:center}
+button{border:1px solid #536c86;background:#17283d;color:var(--ink);cursor:pointer;border-radius:10px;padding:13px 16px;min-height:46px;font:inherit;font-weight:650}
+button:hover{background:#233d56;border-color:var(--mint)}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#reset{padding:7px 12px;min-height:40px;background:transparent;font-size:14px}
+button.primary{color:#071d20;background:var(--mint);border-color:var(--mint)}
+button.primary:hover{background:#b4ffe7}
+button[disabled]{cursor:default;opacity:.62}
+.intro{padding:30px 0 22px;flex-wrap:wrap;align-items:flex-start}
+.tag,dt,.subtag{font:600 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
+.tag{color:var(--mint)}
+h1{font-size:clamp(32px,4vw,52px);line-height:1.08;letter-spacing:-.045em;margin:9px 0 12px}
+h2{font-size:25px;line-height:1.22;letter-spacing:-.7px;margin:6px 0 12px}
+p{color:#c4d3e3;margin:8px 0}
+.intro p{max-width:710px;margin:0}
+.cash{text-align:right;padding:10px 0}
+.cash strong{font-size:clamp(22px,3vw,31px);display:block;letter-spacing:-1px}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+.card,.details{background:#101d2e;border-radius:18px;border:1px solid var(--line);min-width:0;overflow:hidden}
+.card{display:flex;flex-direction:column}
+.scene{position:relative;background:radial-gradient(ellipse at 55% 56%,#234561 0,#112840 48%,#0d1d31 85%);flex:1;display:grid;align-items:center;min-height:250px}
+.scene svg{width:100%;display:block}
+.scene .chip{position:absolute;top:16px;left:18px;color:var(--sky);border:1px solid #466277;background:#0c1d30;border-radius:30px;padding:5px 12px;font-size:13px;font-weight:600}
+#hall{--led:#88bbda}
+#hall[data-mode="held"]{--led:var(--gold)}
+#hall[data-mode="owned"]{--led:var(--mint)}
+#hall[data-mode="gone"] #row{opacity:.25}
+#row{transition:opacity .35s}
+#hall .lamp{fill:var(--led);transition:fill .3s}
+.readout{padding:16px 22px 20px;border-top:1px solid var(--line)}
+.readout strong{font-size:18px}
+.readout .subtag{font-size:11px;color:var(--sky)}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0 0}
+dd{font-size:22px;font-weight:650;margin:3px 0 0;letter-spacing:-.5px}
+.panel{padding:25px}
+.panel .tag{color:var(--gold)}
+.note{font-size:14px;color:var(--muted)}
+#actions{display:grid;gap:10px;margin-top:auto;padding-top:15px}
+#actions button{text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#actions button:after{content:'→'}
+label.policy{display:flex;align-items:flex-start;gap:10px;margin-top:14px;font-size:15px;cursor:pointer}
+.policy input{margin:2px 0 0;width:19px;height:19px;flex:none;accent-color:var(--mint)}
+.odds{margin:16px 0 3px}
+.rail{display:flex;height:8px;gap:3px;margin:10px 0 12px}
+.rail span{border-radius:3px}
+.key{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:14px}
+.key b{margin-right:4px}
+.details{margin:20px 0;padding:16px 22px}
+summary{cursor:pointer;font-weight:650}
+table{width:100%;border-collapse:collapse;text-align:right;margin-top:10px;font-size:15px}
+th,td{padding:10px 4px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600}
+.highlight{color:var(--mint)}
+.gold{color:var(--gold)}
+.compare{margin-top:18px}
+.compare button{font-size:14px;margin:4px 4px 2px 0}
+.compare button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;flex-wrap:wrap;font-size:14px}
+footer p{margin:0;max-width:660px}
+[hidden]{display:none!important}
+@media(max-width:840px){
+.grid{grid-template-columns:1fr}
+.scene svg{max-height:300px}
+.compact .scene{min-height:0;flex:none}
+.compact .scene svg{display:none}
+.compact .scene .chip{position:static;justify-self:start;margin:8px 12px}
+.intro{padding:20px 0 15px;gap:8px}
+.cash{display:flex;width:100%;justify-content:space-between;align-items:center;padding:0}
+}
+@media(max-width:560px){
+header{height:60px}
+.brand{font-size:16px;gap:6px}
+.brand svg{width:24px}
+h2{font-size:22px}.intro p{font-size:15px}
+.panel,.details{padding:16px}.readout{padding:10px 15px 14px}
+.scene{min-height:0}.scene .chip{font-size:11px;top:8px;left:9px;padding:4px 8px}
+dl{margin-top:9px;gap:8px}dd{font-size:17px}dt,.subtag{font-size:10px}
+.grid{gap:12px}.key{font-size:13px}
+th,td{font-size:13px;padding:9px 2px}
+.readout .between{gap:6px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header>
+<a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 24 16 40 20 24 24 20 40 16 24 0 20 16 16Z" fill="#73f1cf"/><path d="M35 5 24 18 28 19ZM5 35 16 22 12 21ZM5 5 18 16 19 12ZM35 35 22 24 21 28Z" fill="#97c4ff"/></svg>Northstar Compute</a>
+<button id="reset">Restart</button></header>
+<main>
+<section class="between intro">
+<div><span class="tag">CEO practice &nbsp; / &nbsp; 32 hosts</span>
+<h1 id="title" tabindex="-1">Hold the hall?</h1>
+<p id="lead">Kite Robotics needs 256 GPUs tomorrow. Pay to guarantee the servers now or risk shopping when the price changes.</p></div>
+<div class="cash"><span class="subtag">Practice cash</span><strong id="cash">$25,000,000</strong></div>
+</section>
+<div class="grid">
+<section class="card" id="hall" aria-label="Capacity and cash">
+<div class="scene">
+<svg viewBox="0 0 560 306" aria-hidden="true">
+<defs>
+<pattern id="grid" width="56" height="28" patternUnits="userSpaceOnUse"><path d="M0 14 28 0 56 14 28 28Z" fill="none" stroke="#4b6f88" stroke-opacity=".3" stroke-width=".8"/></pattern>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#345877"/><stop offset="1" stop-color="#172e46"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#526e84"/><stop offset=".45" stop-color="#2a4058"/><stop offset="1" stop-color="#193146"/></linearGradient>
+<pattern id="grill" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#051321"/><path d="M0 0H2V1H0Z" fill="#405b6d"/></pattern>
+<filter id="blur" x="-50%" y="-80%" width="200%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
+<g id="host">
+<rect width="68" height="12" rx="1" fill="url(#metal)" stroke="#50708a" stroke-width=".5"/>
+<rect x="4" y="2" width="48" height="8" fill="url(#grill)"/>
+<path d="M16 2v8m12-8v8m12-8v8" stroke="#071524" stroke-width="2"/>
+<rect x="56" y="4" width="7" height="4" fill="var(--led)" filter="url(#blur)"/>
+<rect x="56" y="5" width="7" height="2.8" fill="var(--led)"/>
+<rect x="64" y="3" width="1" height="6" fill="#c3cfdd"/>
+</g>
+<g id="rack">
+<path d="M0 0 39 -19 119 -6 80 13Z" fill="#58748c" stroke="#849db0"/>
+<path d="M14 0 40 -13 105 -4 79 8Z" fill="url(#grill)"/>
+<path d="M80 13 119 -6V144L80 163Z" fill="#0b1c2c" stroke="#36516b"/>
+<path d="M86 21 113 8V133L86 147Z" fill="#142b41"/><path d="M92 24V135M99 21V131M106 18V127" stroke="#0e2030" stroke-width="3"/>
+<g transform="skewY(9.23)">
+<rect width="80" height="150" fill="#081221" stroke="#6c889f"/>
+<path d="M3 4V146M77 4V146" stroke="#435975" stroke-width="2"/>
+<rect x="8" y="7" width="64" height="7" rx="1" fill="#223c55"/>
+<path d="M12 10H41" stroke="#8fa7bc" stroke-width="2"/>
+<g transform="translate(6 20)">
+<use href="#host"/><use href="#host" y="14"/><use href="#host" y="28"/><use href="#host" y="42"/>
+<use href="#host" y="56"/><use href="#host" y="70"/><use href="#host" y="84"/><use href="#host" y="98"/>
+</g>
+<rect x="7" y="136" width="66" height="8" fill="url(#grill)"/>
+</g></g>
+</defs>
+<path fill="url(#grid)" d="M0 0H560V306H0Z"/>
+<g transform="translate(24 14)">
+<path d="M12 182 115 132 502 195V207L400 260 12 197Z" fill="#071321" stroke="#507492"/>
+<path d="M12 182 115 132 502 195 400 247Z" fill="url(#floor)" stroke="#6996b2"/>
+<path d="M26 191 400 253 483 212" stroke="var(--led)" stroke-width="2" fill="none"/>
+<g id="row"><use href="#rack" x="306" y="61"/><use href="#rack" x="222" y="47"/><use href="#rack" x="138" y="33"/><use href="#rack" x="54" y="19"/></g>
+</g>
+</svg>
+<span class="chip" id="stage"></span>
+</div>
+<div class="readout">
+<div class="between"><strong id="stock"></strong><span class="subtag">32 × 8 GPUs</span></div>
+<dl><div><dt>Paid so far</dt><dd id="spent"></dd></div><div><dt>Hosts owned</dt><dd id="hosts"></dd></div></dl>
+</div>
+</section>
+<section class="card panel">
+<div class="tag" id="clock"></div>
+<h2 id="ask" tabindex="-1"></h2><div id="body"></div>
+<div id="actions"></div>
+</section></div>
+<div class="details" id="compare" hidden></div>
+<details class="details"><summary>How the deal works</summary>
+<p>Both offers cover the same 32 ready B300 servers. The first supplier charges $500,000 today to hold its block until noon tomorrow. The $20 million purchase price is additional. You may use another supplier instead, but you lose the fee.</p>
+<p>The second supplier reveals its price at 08:00 UTC tomorrow. Either purchase must complete before noon. A standing order automatically buys the cheapest available block at 08:00. If you choose manual approval and miss noon, the chance to buy expires.</p>
+<p>Deliver on time and assume Kite pays enough to leave $24 million after operating costs over the contract. Subtract equipment and any reservation fee to estimate the project gain. No residual value, financing, tax or advance payment. Odds and amounts are fictional.</p>
+</details>
+</main>
+<footer><p>Independent practice rounds · No campaign cash, ranking or saved progress. Times advance only in this preview.</p>
+<a href="../handover/">Try the handover →</a><a href="../">Back to Tycoon</a></footer>
+<noscript>This practice needs JavaScript.</noscript>
+<script id="terms">
+const premium=500000, strike=20000000, opening=25000000, contribution=24000000
+const market=[19000000,21000000,null]
+function draw(u){
+  if(!(u>=0 && u<1))throw Error('outside draw')
+  return u<.6?0:u<.9?1:2
+}
+function choose(held){
+  if(typeof held!=='boolean')throw Error('select a plan')
+  return Object.freeze({held,fee:held?premium:0,cash:opening-(held?premium:0),hosts:0})
+}
+function result(plan,index,action){
+  if(plan.hosts!==0 || plan.closed || ![0,1,2].includes(index))throw Error('closed or invalid')
+  const price=market[index]
+  if(action==='auto')action=plan.held && (price===null || strike<=price)?'exercise':price===null?'expire':'spot'
+  let payment=0
+  if(action==='exercise' && plan.held)payment=strike
+  else if(action==='spot' && price!==null)payment=price
+  else if(action!=='expire')throw Error('invalid purchase')
+  return Object.freeze({...plan,closed:true,action,payment,cash:plan.cash-payment,hosts:payment?32:0,
+    delta:(payment?contribution:0)-payment-plan.fee})
+}
+function average(held){
+  return [6,3,1].reduce((v,w,i)=>v+w*result(choose(held),i,'auto').delta,0)/10
+}
+</script>
+<script>
+const el=id=>document.getElementById(id)
+const usd=v=>(v<0?'−':'')+'$'+Math.abs(v).toLocaleString('en-US')
+const millions=v=>(v<0?'−':'')+'$'+(Math.abs(v)/1e6).toFixed(1)+'M'
+const names=['$19M spot','$21M spot','Sold out']
+let plan, index, auto, outcome, lastClick
+function screen({title,lead,stage,clock,stock,mode,ask,body,cash=opening,hosts=0},focus=true){
+  for(const [id,value] of Object.entries({title,lead,stage,clock,stock,ask,hosts,
+    spent:usd(opening-cash),cash:usd(cash)}))el(id).textContent=value
+  el('hall').dataset.mode=mode
+  el('hall').classList.toggle('compact',!!plan)
+  el('body').innerHTML=body
+  el('actions').replaceChildren()
+  el('compare').hidden=true
+  if(focus) {
+    el('title').focus({preventScroll:true})
+    window.scrollTo(0,0)
+  }
+}
+function action(label,fn,primary=false){
+  const btn=document.createElement('button')
+  btn.type='button'
+  btn.textContent=label
+  if(primary)btn.className='primary'
+
+  btn.onclick=e=>{
+    if(e.detail>1)return
+    if(e.detail>0){
+      const hit=[e.clientX,e.clientY,e.timeStamp]
+      if(lastClick && hit[2]-lastClick[2]<400 && Math.hypot(hit[0]-lastClick[0],hit[1]-lastClick[1])<12)return
+      lastClick=hit
+    }
+    fn()
+  }
+  el('actions').append(btn)
+}
+function begin(focus=true){
+  plan=outcome=index=null
+  auto=false
+  screen({title:'Hold the hall?',lead:'Kite Robotics needs 256 GPUs tomorrow. Deliver all 32 servers on time and the contract could yield $24M after running costs, before equipment and fees.',
+    stage:'Ready stock',clock:'Today · 12:00 UTC',stock:'One hall available',mode:'stock',
+    ask:'Is certainty worth $500,000?',
+    body:'<p>Pay <strong>$500,000 today</strong> for the right to buy at <strong>$20M tomorrow</strong>. The fee is nonrefundable and separate from the price. You can still shop for a cheaper block.</p>'+
+      '<div class="odds"><div class="subtag">Tomorrow’s spot market · Fictional odds</div><div aria-hidden="true" class="rail"><span style="flex:6;background:var(--mint)"></span><span style="flex:3;background:var(--sky)"></span><span style="flex:1;background:var(--gold)"></span></div>'+
+      '<div class="key"><span><b class="highlight">60%</b> $19M</span><span><b style="color:var(--sky)">30%</b> $21M</span><span><b class="gold">10%</b> Sold out</span></div></div>'+
+      '<p class="note">Spot prices appear at 08:00 UTC. Buy before noon tomorrow or lose Kite’s contract. Practice only. No campaign cash moves.</p>'},focus)
+  action('Reserve for $500,000',()=>prepare(true))
+  action('Wait for the spot market',()=>prepare(false))
+}
+function prepare(held){
+  plan=choose(held)
+  screen({title:held?'Your block is held.':'You kept the cash.',
+    lead:held?'You paid $500,000. You have the right to buy this hall for $20M. No servers have changed hands.':'You paid no fee and have no guaranteed capacity. Tomorrow’s second supplier is your only route to Kite.',
+    stage:held?'Held until noon':'No reservation',mode:held?'held':'stock',cash:plan.cash,
+    stock:held?'Exclusive purchase right':'No guaranteed hosts',clock:'Today · 12:00 UTC',ask:'Who approves the order?',
+    body:'<p>Spot stock opens in 20 hours. You have four hours after that to act.</p><p><strong>Manual</strong> lets you choose after the price appears. Come back late and the chance to buy expires.</p>'+
+    '<p><strong>Standing order</strong> buys the cheapest available block at 08:00, even while you’re away. '+(held?'Maximum purchase $20M.':'Maximum purchase $21M. No stock means no order.')+'</p>'})
+  action('I’ll decide tomorrow',()=>reveal(false))
+  action('Authorize a standing order',()=>reveal(true))
+}
+function reveal(standing){
+  auto=standing
+  index=draw(Math.random())
+  if(auto)return finish('auto')
+  const price=market[index]
+  const missed=!plan.held && price===null
+  screen({title:price===null?'Spot stock sold out.':'Spot price · '+usd(price),
+    lead:plan.held?'The original supplier still holds your 32 hosts for $20M. Your $500,000 fee is sunk.':missed?'The spot supplier has no stock. No other supplier has a block before noon.':'The spot supplier can deliver all 32 hosts. You have no reservation fee to cover.',
+    stage:'Market open',clock:'Tomorrow · 08:00 UTC',cash:plan.cash,
+    mode:plan.held?'held':missed?'gone':'stock',stock:plan.held?'Original offer still held':missed?'No stock':'Spot offer available',
+    ask:missed?'No hosts for Kite':'Four hours to deliver',
+    body:'<p>'+(missed?'Without servers, Northstar cannot take this contract. See what the reservation would have changed.':'Only one 32-host block can serve Kite. Buying closes this round. Missing the noon cutoff forfeits the contract.')+'</p>'})
+  if(plan.held)action('Buy reserved block for $20M',()=>finish('exercise'))
+  if(price!==null)action('Buy spot for '+usd(price),()=>finish('spot'))
+  action(missed?'See the outcome':'Let the noon deadline pass',()=>finish('expire'))
+}
+function finish(command){
+  outcome=result(plan,index,command)
+  const bought=outcome.hosts>0
+  const missed=command==='expire' && (plan.held||market[index]!==null)
+  const why=bought?(outcome.action==='exercise'?'You bought the reserved hall.':'You bought from the spot supplier.'):(missed?'The buying window closed.':'There were no spot servers left.')
+  screen({title:bought?'Kite has its 32 hosts.':'Kite went elsewhere.',
+    lead:(auto?'Standing order · ':'Manual decision · ')+names[index]+'. '+why+(plan.held?' The $500,000 fee stays paid.':''),
+    stage:bought?'Delivered':missed?'Window closed':'Spot sold out',mode:bought?'owned':'gone',clock:'Tomorrow · '+(missed?'12:00':'08:00')+' UTC',
+    stock:bought?'Allocated to Kite':'No equipment acquired',cash:outcome.cash,hosts:outcome.hosts,
+    ask:'Projected gain · '+usd(outcome.delta),
+    body:'<p>'+(bought?'$24M projected over the term − '+usd(outcome.payment)+' equipment'+(plan.held?' − $500,000 fee':'')+'.':'No contract proceeds. '+(plan.held?'The fee is your only loss.':'You kept the opening cash.'))+'</p>'+
+      '<p class="note">Only equipment and fees affect cash today. No service payment has arrived.</p>'})
+  const box=el('compare')
+  box.tabIndex=-1
+  action('Compare both choices',()=>{box.focus();box.scrollIntoView({block:'start'})},true)
+  action('Play another round',()=>begin())
+  box.hidden=false
+  box.innerHTML='<div class="tag">Decision review</div><h2>What if you had chosen differently?</h2><p>The table holds the original odds fixed. Compare both starting choices using the cheapest available purchase at 08:00. These are projected project gains, including the fee where applicable.</p>'+
+    '<table><thead><tr><th>Spot market</th><th>Reserve</th><th>Wait</th></tr></thead><tbody>'+
+    names.map((n,i)=>'<tr'+(i===index?' class="highlight"':'')+'><td>'+n+' · '+[60,30,10][i]+'%</td><td>'+millions(result(choose(true),i,'auto').delta)+'</td><td>'+millions(result(choose(false),i,'auto').delta)+'</td></tr>').join('')+
+    '<tr><th>Weighted mean</th><th>'+millions(average(true))+'</th><th>'+millions(average(false))+'</th></tr></tbody></table>'+
+    '<p id="gap"></p><p class="note">A reservation lets you shop. Always using the $20M block would project $3.5M after the fee. Buying the cheaper available block instead projects $4.1M on average. One lucky outcome cannot tell you which policy works better over time.</p>'+
+    '<div class="compare"><strong>How does sellout risk change the choice?</strong><div id="risks"></div><p id="forecast" aria-live="polite"></p></div>'
+  const gap=result(plan,index,'auto').delta-outcome.delta
+  el('gap').textContent=!bought && !missed?
+    'Without a hold there was nothing to buy at 08:00. Reserving and exercising would have projected a $3.5M gain after the fee.':gap?'With your original choice, buying the cheapest available block in time would have improved the outcome by '+usd(gap)+'.':'You achieved the best available result for your starting choice in this market.'
+  for(const pct of [0,5,10,20]){
+    const b=document.createElement('button')
+    b.textContent=pct+'% sold out'
+    b.onclick=()=>{
+      for(const node of el('risks').children)node.setAttribute('aria-pressed',node===b)
+      const weighted=held=>[70-pct,30,pct].reduce((v,w,i)=>v+w*result(choose(held),i,'auto').delta,0)/100
+      const r=weighted(true),w=weighted(false)
+      el('forecast').textContent=(70-pct)+'% at $19M, 30% at $21M. Reserving projects '+usd(r)+' versus '+usd(w)+' for waiting. '+(r===w?'They tie.':(r>w?'Reserving':'Waiting')+' leads by '+usd(Math.abs(r-w))+'.')
+    }
+    el('risks').append(b)
+    if(pct===10)b.click()
+  }
+}
+el('reset').onclick=()=>begin()
+begin(false)
+</script>
+</html>
