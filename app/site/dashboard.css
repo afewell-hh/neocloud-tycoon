@@ -1,0 +1,25 @@
+#companyBoard{background:#0e1e2c;border:1px solid var(--edge);border-radius:14px;overflow-wrap:anywhere;min-width:0;grid-column:2;grid-row:1}
+#companyBoard summary{cursor:pointer;padding:14px 18px;color:var(--mint);font-weight:650}
+#boardSummary,#boardAlert:not(:empty){display:block;font-size:14px;color:var(--dim);font-weight:450;margin-top:3px}
+#boardAlert:not(:empty){color:var(--gold)}
+#companyBoard>div{border-top:1px solid var(--edge);padding:16px 18px}
+#companyBoard h3{margin:6px 0}
+#companyBoard .row,.boardTop{display:flex;justify-content:space-between;align-items:baseline;gap:4px 8px;flex-wrap:wrap;font-size:14px;color:var(--dim);padding:4px 0;border:0}
+#companyBoard strong{color:white;font-variant-numeric:tabular-nums}
+#companyBoard .bank{font-size:clamp(21px,2vw,29px);color:var(--mint);font-weight:700;margin:4px 0}
+.nodeMap{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:10px 0}
+.nodeMap i{border:1px solid #40576b;border-radius:3px;height:18px;background:#142635}
+.nodeMap .installed{background:var(--mint);border-color:var(--mint)}
+#proposal{background:#282631}
+#proposal small,#proposal h3{color:var(--gold)}
+#proposal p,#companyGoal{font-size:14px;color:var(--dim)}
+.ownership{background:var(--gold);border-radius:4px;overflow:hidden;margin:8px 0 2px}
+.ownership i{display:block;height:7px;background:var(--mint)}
+#desk>section{grid-column:1;grid-row:1}
+#fieldBoard #companyBoard[open]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+#fieldBoard summary{grid-column:1/-1}
+@media(max-width:760px){
+ #desk>#companyBoard,#desk>section{grid-column:1;grid-row:auto}
+ #companyBoard summary{padding:10px 14px}
+ #boardSummary{margin:0}
+}

@@ -1,0 +1,49 @@
+#rackBoard{margin:24px 0;scroll-margin-top:12px}
+#rackBoard>p{max-width:95ch}
+#rackTitle:focus{outline:none}
+.rackGrid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(360px,1fr);gap:16px;margin-top:16px}
+.rackGrid section,.rackGrid aside{padding:clamp(12px,1.4vw,24px)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font:13px ui-monospace,monospace;color:var(--dim);margin:12px 0}
+.blue{color:var(--ice)}
+#elevations{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:16px 0}
+.compact{display:none;color:var(--gold)}
+.column{text-align:center;font:600 14px ui-monospace,monospace}
+.column small{display:block;letter-spacing:0}
+.column.over strong,.column.over small,#checks p{color:var(--gold)}
+.column.over .cabinet{border-color:#edb971}
+.cabinet{margin:6px 0;display:grid;grid-template-rows:repeat(42,9px);grid-template-columns:1fr;padding:5px;border:2px solid #486175;border-radius:6px;background:repeating-linear-gradient(#081522 0 7px,#244056 7px 8px)}
+.cabinet button{grid-column:1;min-height:0;min-width:0;position:relative;text-align:center;padding:0;margin:0 0 1px;width:100%;border:0;border-radius:2px;color:#071522;font:700 12px/1 ui-monospace,monospace;cursor:pointer}
+.cabinet .planeA{background:var(--mint)}
+.cabinet .planeB{background:var(--ice)}
+.cabinet .blade{color:#d7edfe;font-size:15px;letter-spacing:1px;border:1px solid #486175;background:linear-gradient(100deg,#273e51,#132636)}
+.cabinet .blade::before,.cabinet .blade::after{content:"";position:absolute;left:10%;right:10%;height:9px;top:12%;background:repeating-linear-gradient(90deg,#526e82 0 2px,#0b1a26 2px 4px)}
+.cabinet .blade::after{top:auto;bottom:12%}
+.cabinet button[aria-pressed=true],.cabinet button:focus-visible,.cabinet button:hover{z-index:1;outline:2px solid #ffcf7a;outline-offset:1px}
+.rackFields{display:grid;grid-template-columns:1fr 1.3fr auto;align-items:end;gap:10px;margin:20px 0 8px}
+.rackGrid label{min-width:0;margin:10px 0 0}
+.rackFields button{padding:10px 14px;min-height:44px}
+#position,#media,#pathText,.rackGrid details p,#estimateBox p{font-size:14px}
+#pathText{margin-top:12px;line-height:1.7}
+#checks{display:grid;gap:7px;font-size:14px}
+#checks p{border-left:2px solid #edb971;padding-left:10px}
+#estimateBox .row{margin:5px 0;gap:4px}
+#estimateBox hr{margin:10px 0}
+.rackGrid table{width:100%;text-align:right;border-collapse:collapse;margin:6px 0}
+.rackGrid th,.rackGrid td{padding:7px 1px;border-bottom:1px solid var(--edge)}
+.rackGrid th{color:var(--dim);font-size:13px}
+.rackGrid th:first-child,.rackGrid td:first-child{text-align:left}
+@media(max-width:1100px){.compact{display:block}.rackGrid{grid-template-columns:minmax(0,1fr)}.rackGrid section{order:0}.rackGrid aside{order:1}}
+@media(max-width:720px){
+  #elevations{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 4px}
+  .cabinet{grid-template-rows:repeat(10,8px) repeat(32,4px);padding:3px}
+  .cabinet button{font-size:10px}
+  .cabinet .blade{font-size:12px}
+  .cabinet .blade::before,.cabinet .blade::after{height:4px}
+  .rackFields{grid-template-columns:1fr 1fr;gap:6px}
+  .rackFields button{grid-column:1/-1;text-align:center}
+  .rackGrid .actions button{width:100%}
+  #media{font-size:12px}
+}
+
+#longestRoute{margin-top:12px;font-size:14px;min-height:44px}
+#rackBoard>p{margin-top:10px}
