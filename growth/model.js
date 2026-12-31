@@ -19,4 +19,34 @@ function fundingCheck({bank,quote,floor,buffer,choice,transfer,fee=0}) {
   const margin=after-floor-buffer
   return {advance,balance,restricted,usable,serviceOwed,requested,eligible,after,margin,ready:margin>=0}
 }
+
+// One hypothetical period per rehearsal. Funding already includes the advance
+// and deducts both equipment and installation. Reserves stay in the bank.
+fundingCheck.firstBill=function(funding,seek,hours){
+  if(seek!==true||!funding.ready||funding.restricted||funding.serviceOwed!==15000000||
+     !Number.isSafeInteger(funding.after)||![24000,30000,36000].includes(hours)){
+    throw Error('Request approval on a funded advance and select an accepted workload')
+  }
+  const opening=funding.after
+  const charge=hours*500
+  const applied=Math.min(funding.serviceOwed,charge)
+  const owed=funding.serviceOwed-applied
+  const due=charge-applied
+  let issued=false
+  let received=0
+  return {
+    charge,applied,owed,due,
+    get bank(){return opening+received},
+    get received(){return received},
+    issue(amount){
+      if(issued)throw Error('Statement already issued')
+      issued=amount===due
+      return issued
+    },
+    settle(){
+      if(!issued||!due||received)throw Error('No open invoice')
+      received=due
+    }
+  }
+}
 if(typeof module!=='undefined')module.exports=fundingCheck
