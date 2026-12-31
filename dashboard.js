@@ -7,8 +7,8 @@ function companyBoard({run,start,settlement,declined,field=false}){
     board.open=!field && !matchMedia('(max-width:760px)').matches
   }
   if(!field && matchMedia('(max-width:760px)').matches) board.open=false
-  const installed=run?.installed||0
-  const devices=run?lab.diagnostics(run).reduce((sum,n)=>sum+n.gpus,0):0
+  const installed=settlement?.delivery?.hosts || run?.installed || 0
+  const devices=settlement?.delivery?installed*8:run?lab.diagnostics(run).reduce((sum,n)=>sum+n.gpus,0):0
   const status=declined?'Bid declined':start?'Signed · M'+start+' service':
     run?.signature?'Offer expired':run?.stage===5?'Awaiting signature':run?'Commissioning':'Bid open'
   const cash=settlement?settlement.closing:start?figures.plans.oc[start-1].cash.at(-2):
@@ -24,7 +24,7 @@ function companyBoard({run,start,settlement,declined,field=false}){
     <div class="boardTop"><span>Kite Robotics</span><strong>${status}</strong></div>`
   el('position').innerHTML=`
     <small>Cash · ${date}</small><div class="bank">${dollars(cash)}</div>
-    ${settlement?line('Above floor',dollars(cash-settlement.floor))+line('Kite owes',dollars(receipt.outstanding))+line('Supplier credit',dollars(settlement.credit)):''}
+    ${settlement?line('Above floor',dollars(cash-settlement.floor))+line('Kite owes',dollars(receipt?.outstanding??settlement.delivery.outstanding))+line('Supplier credit',dollars(settlement.credit)):''}
     ${line('Founder ownership','100%')}`
   el('proposal').hidden=!settlement
   if(settlement) el('proposal').innerHTML='<small>Hall 02 · No fleet</small><h3>'+(settlement.credit?'Supplier slot reserved':'No slot reserved')+'</h3><p>No signed Lumen contract.</p>'
@@ -34,7 +34,8 @@ function draftBoard(nodes,status,stake=null,plan=null,runway=null){
   const proposal=el('proposal')
   const breach=runway?.breach
   const low=runway?.minimum
-  const cashLabel=plan?.cash<0?'Purchase shortfall':'Cash after purchase'
+  const short=plan && !runway && plan.margin<0
+  const cashLabel=short?'Needed incl. floor + startup':plan?.cash<0?'Equipment only · before reserves':'Cash after purchase'
   proposal.innerHTML=`
     <small>Hall 02 · Unsigned proposal</small>
     <h3>${breach?'Floor breach · M'+breach.month:status}</h3>
@@ -42,7 +43,7 @@ function draftBoard(nodes,status,stake=null,plan=null,runway=null){
       line('Low · M'+runway.lowMonth,(low<0?'−':'')+dollars(Math.abs(low))):''}
     ${runway?.advance?line(runway.refund?'Refund due':'Advance applied',dollars(runway.advance)):''}
     ${line('Proposed fleet',nodes+' nodes · '+nodes*8+' GPUs')}
-    ${plan?line(cashLabel,dollars(Math.abs(plan.cash)))+line('Founder if funded',(100-stake)+'%')+
+    ${plan?line(cashLabel,dollars(Math.abs(short?plan.margin:plan.cash)))+line('Founder if funded',(100-stake)+'%')+
       '<div class="ownership" aria-hidden="true"><i style="width:'+(100-stake)+'%"></i></div>':''}`
   el('boardAlert').textContent=breach?'Forecast · M'+breach.month+' floor breach':''
 }

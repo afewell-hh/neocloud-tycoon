@@ -122,3 +122,11 @@ dl{background:#102130;border:1px solid var(--edge);border-radius:12px;padding:18
  #bidRisk{padding:0 10px}
 }
 @media(max-width:520px){.risk-grid{grid-template-columns:1fr}}
+.supplyCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:16px;margin:22px 0}
+.supplyCards button{display:grid;grid-template-rows:auto auto 1fr auto;gap:12px;padding:22px;background:linear-gradient(130deg,#142e44,#0c202e);border-color:#456484}
+.supplyCards #readyRoute{background:linear-gradient(130deg,#133e41,#0c202e);border-color:#409784}
+.supplyCards strong{font-size:clamp(19px,2vw,24px);letter-spacing:-.7px}
+.supplyCards span{line-height:1.5;color:#cbd9e4;font-weight:400}
+.supplyCards em{font:600 14px/1.4 system-ui,sans-serif}
+.supplyCards #customRoute em{color:var(--ice)}
+@media(max-width:620px){.supplyCards{gap:10px;margin:14px 0}.supplyCards button{padding:14px;gap:7px}}

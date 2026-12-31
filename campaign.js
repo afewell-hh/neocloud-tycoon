@@ -21,12 +21,12 @@ function trail(stage) {
     `<li ${i===index?'aria-current="step"':i<index?'class="past"':''}><b>${i<index?'✓':'0'+(i+1)}</b>${name}</li>`).join('')
 }
 function refreshBoard(field=false){
-  const m=rehearsal && lab.service(rehearsal)
+  const m=settlement?.delivery ? settlement.month : rehearsal && lab.service(rehearsal)
   el('boardAlert').textContent=''
   companyBoard({run:rehearsal,start:m,settlement,declined,field})
   el('record').innerHTML=line('Starting role',lead)+line('Design',design||'Pending')+
     line('Deployment',crew||'Pending')+line('Service',m?'M'+m:rehearsal?.signature?'Expired':'Unconfirmed')+
-    line('Rent collected',receipt?dollars(receipt.collected):'$0')
+    line('Rent collected',dollars(receipt?.collected??settlement?.delivery?.collected??0))
 }
 function scene(index,role,title,content) {
   trail(index)
@@ -168,19 +168,30 @@ function funding(start) {
 }
 function finish(f,books) {
   if(f.month!==lab.service(rehearsal)||f.shortfall||!books.collected||receipt) return
+  recordReceipt(f,books)
+}
+function recordReceipt(f,books){
+  if(receipt)return
   receipt=books
   settlement=f
   el('receiptAmount').textContent=dollars(books.collected)+' · M'+f.paidIn
-  el('receiptFacts').innerHTML=line('Cash after settlement',dollars(f.closing))+
+  el('receiptFacts').innerHTML=line(f.delivery?'Bank after slot decision':'Cash after settlement',dollars(f.closing))+
     line('Protected floor',dollars(f.floor))+line('Still owed by Kite',dollars(books.outstanding))+
     line('Supplier credit',dollars(f.credit))
+  if(f.delivery){
+    el('receiptFacts').insertAdjacentHTML('beforeend',
+      line('Hall 01 hold fee',dollars(f.delivery.fee))+line('Hall 01 equipment',dollars(f.delivery.equipment))+
+      line('Operating costs',dollars(f.delivery.expense))+line('Service credit to Kite',dollars(f.delivery.credit))+
+      line('Unbilled service · M4',dollars(f.delivery.unbilled))+line('Bank before Hall 02 slot',dollars(f.delivery.bank)))
+  }
   showReceipt(f,books)
 }
 function showReceipt(f,books) {
   scene(5,'First rent · Forecast complete','Northstar collected its first rent.',`
     <div class="amount">${dollars(books.collected)}</div>
+    ${f.delivery?line('Bank at collection',dollars(f.delivery.bank))+line('Hall 02 slot paid',dollars(f.credit)):''}
     <p>Kite paid for M${f.month} in M${f.paidIn}. Your service started with ${37-f.month} selling months available.</p>
-    <div class="task">${line('Cash after settlement',dollars(f.closing))}${line('Still owed by Kite',dollars(books.outstanding))}${line('Hall 02 decision',f.offer.label)}${line('Bridge fee',dollars(f.finance.fee))}</div>
+    <div class="task">${line(f.delivery?'Bank after slot decision':'Cash after settlement',dollars(f.closing))}${line('Still owed by Kite',dollars(books.outstanding))}${line('Hall 02 decision',f.offer.label)}${line('Bridge fee',dollars(f.finance.fee))}</div>
     <h3>${f.credit?'A slot is reserved. Who will fill it?':'You kept your options open.'}</h3>
     <p>${f.credit?'You have $2.4M in purchase credit, no second tenant and no new hall yet. Secure demand before deciding whether to build.':'You have no second slot. Can you secure demand before risking another deposit?'}</p>
     <div class="handoff"><small>Optional · Hall 02</small><h3>Lumen Weather is looking for a fleet.</h3>
@@ -195,7 +206,7 @@ function inquiry(f,books,summary=false) {
   const available=f.closing-f.floor
   const fullReasons=lumen.screen(f,true), pilotReasons=lumen.screen(f,false)
   const verdict=reasons=>summary?'<h3>'+(reasons.length?'Ineligible':'Eligible to pitch')+'</h3>'+reasons.join(' '):''
-  const proof=line('Cash after settlement',dollars(f.closing))+
+  const proof=line(f.delivery?'Bank after slot decision':'Cash after settlement',dollars(f.closing))+
     line('Protected floor',dollars(f.floor))+line('Available above floor',dollars(available))+
     line('Unpaid invoices',dollars(books.outstanding))+line('Supplier credit',dollars(f.credit))
   const blocked=summary && fullReasons.length>0 && pilotReasons.length>0
@@ -236,7 +247,7 @@ function inquiry(f,books,summary=false) {
   }
 }
 trail(0)
-el('startCEO').onclick=bid
+el('startCEO').onclick=sourcing
 
 function launchShortcut(){
   if(location.hash!=='#launch'||el('opening').hidden)return
