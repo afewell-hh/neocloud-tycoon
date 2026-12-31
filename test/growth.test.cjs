@@ -26,3 +26,8 @@ test('Only settled, timely advances contribute once, including equality',()=>{
   assert.throws(()=>run('cash',null,{floor:null}))
   assert.throws(()=>run('unknown'))
 })
+test('One cent of installation overrun reverses a fully funded quote at equality',()=>{
+  assert.equal(run('advance','paid',{fee:1087402}).ready,true)
+  assert.equal(run('advance','paid',{fee:1087403}).ready,false)
+  assert.throws(()=>run('advance','paid',{fee:-1}))
+})

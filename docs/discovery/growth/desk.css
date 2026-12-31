@@ -42,3 +42,9 @@ footer{padding:18px 0 36px;color:var(--dim);font-size:14px}
 [hidden]{display:none!important}
 @media(max-width:820px){section{grid-template-columns:1fr;gap:10px;margin-top:16px}.tag{margin-top:18px}header{padding:12px 0}#racks{padding:6px;gap:4px}u{height:4px}button,select{font-size:14px}.choices button{padding:8px}.row{font-size:14px}.caption{font-size:13px}}
 
+
+#extra{margin-top:16px;background:#091b2a;padding:12px;border-radius:10px}
+#extra label{display:block;margin:14px 0 0}
+#fee{width:100%;accent-color:var(--mint);margin:0;min-height:44px}
+#feeValue{color:var(--mint);font-weight:750}
+#extra p{font-size:14px}

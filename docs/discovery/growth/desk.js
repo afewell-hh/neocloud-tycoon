@@ -11,6 +11,10 @@
     get('back').textContent='← Growth plans'
   }
   get('racks').innerHTML='<i><u></u><u></u><u></u></i>'.repeat(8)
+  if(quote!==548800000||bank!==644887402||buffer!==10000000||readyFloor!==100000000){
+    get('desk').outerHTML='<p>The underlying quote or terms changed. This case needs review.</p>'
+    return
+  }
   get('cost').textContent=usd(quote)
   get('trace').innerHTML=row('Opening funds',order.cash*100+(order.payment+order.fee)*100)+
     row('First hall reservation',-order.fee*100)+row('First hall purchase',-order.payment*100)+
@@ -20,18 +24,21 @@
   let choice='cash'
   const buttons=[...document.querySelectorAll('.choices button')]
   function render(){
-    const f=fundingCheck({bank,quote,buffer,floor:readyFloor,choice,transfer:get('when').value})
+    const fee=Number(get('fee').value)*100
+    get('feeValue').textContent='Extra '+usd(fee)
+    get('fee').setAttribute('aria-valuetext',usd(fee))
+    const f=fundingCheck({bank,fee,quote,buffer,floor:readyFloor,choice,transfer:get('when').value})
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.id===choice)))
     get('transfer').hidden=choice!=='advance'
     const text={
       cash:'Kite’s first payment is already in the bank. The next invoice won’t clear by noon.',
-      loan:'The requested '+usd(f.requested)+' falls below this lender’s $5M minimum loan. The lender declines. No loan proceeds are available.',
-      advance:f.advance?'The funds cleared in time. Lumen gets a $150,000 credit against future service. This is cash with an obligation.':
-        get('when').value==='late'?'The transfer arrives after the quote expires. Ask the supplier to renew the price before reconsidering.':'A signature gives you a commitment. Change the transfer time to see what happens if the money arrives.'
+      loan:'The requested '+usd(f.requested)+' falls below this fictional lender’s $5M minimum loan. The lender declines. No loan proceeds are available.',
+      advance:f.advance?'The unrestricted funds cleared in time. Lumen gets a $150,000 credit against future service. This is cash with an obligation.':
+        get('when').value==='late'?'The transfer arrives after the quote expires. Ask the supplier to renew the price before reconsidering.':'Lumen has signed. Check the bank before counting the advance. You can change the transfer time above.'
     }
     get('terms').textContent=text[choice]
     get('bridge').innerHTML=row('Cash after Kite paid',bank)+row('New cash by noon',f.advance)+
-      row('New equipment',-quote)+row('Left after purchase',f.after)+
+      row('New equipment',-quote)+(fee?row('Extra installation',-fee):'')+row('Left after purchase',f.after)+
       row('Minimum cash',-readyFloor)+row('Startup reserve',-buffer)
     get('result').textContent=usd(Math.abs(f.margin))+(f.ready?' above reserves':' short')
     get('meter').firstChild.style.width=Math.max(0,Math.min(100,f.after/(readyFloor+buffer)*100))+'%'
@@ -43,14 +50,15 @@
     get('answer').hidden=true
     btn.onclick=()=>{
       get('answer').textContent=f.ready?
-        'Board review requested in this example. Only '+usd(f.margin)+' remains above reserves. Check Lumen’s contract and cost to deliver before buying. No order placed.':
-        'Order held. You keep '+usd(bank+f.advance)+' in cash. Secure cleared funds before noon or seek a new quote. You can still compare the options.'
+        'Board review requested in this example. Only '+usd(f.margin)+' remains above reserves. Use “Test an extra installation cost” to see what would reverse this decision. No order placed.':
+        'Order held. You keep '+usd(bank+f.advance)+' in cash. Negotiate more upfront or seek a new quote. You can still compare the options.'
       get('answer').hidden=false
       get('answer').scrollIntoView({block:'nearest'})
     }
   }
   buttons.forEach(b=>b.onclick=()=>{choice=b.id; render()})
   get('when').onchange=render
+  get('fee').oninput=render
   render()
   get('desk').hidden=false
 })()

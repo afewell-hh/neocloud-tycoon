@@ -8,7 +8,7 @@
 <main>
   <div class="tag">Lumen Weather &nbsp; / &nbsp; Hall 02</div>
   <h1>Kite paid. <em>Can we grow?</em></h1>
-  <p>Kite has all 256 GPUs. Lumen needs 64 more for weather forecasts. Your supplier holds the price until noon. Find a way to fund eight servers without spending Northstar’s reserves.</p>
+  <p>Kite has all 256 GPUs. Lumen wants another 64 for weather forecasts. Your supplier holds the price until noon. Find a way to fund eight servers without spending Northstar’s reserves.</p>
   <noscript>Enable JavaScript to try this simulated decision.</noscript>
   <section id="desk" hidden>
     <div class="brief">
@@ -25,12 +25,19 @@
       <div id="transfer" hidden>
         <label for="when">Lumen’s $150,000 advance</label>
         <select id="when">
-          <option value="pledged">11:00 · Signed promise only</option>
-          <option value="paid">11:50 · Cleared before noon</option>
-          <option value="late">12:10 · Cleared too late</option>
+          <option value="pledged">11:00 · Agreement signed</option>
+          <option value="paid">11:50 · Transfer cleared</option>
+          <option value="late">12:10 · Transfer cleared</option>
         </select>
       </div>
       <p id="terms"></p>
+      <details id="extra">
+        <summary>Test an extra installation cost</summary>
+        <label for="fee">What if the crew needs additional work paid at order time?</label>
+        <input id="fee" type="range" min="0" max="20000" step="500" value="0">
+        <div class="caption"><span>$0</span><output for="fee" id="feeValue"></output><span>$20,000</span></div>
+        <p>Illustrative overrun beyond the startup reserve. This applies to every plan you compare.</p>
+      </details>
     </div>
     <div class="ledger" aria-live="polite" aria-atomic="true">
       <small>Cash test &nbsp; / &nbsp; At the order deadline</small>
