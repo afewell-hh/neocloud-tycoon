@@ -73,6 +73,7 @@ const invitation=(()=>{
       <p>Try a financing plan. Only your saved bank balance and supplier credit carry into the calculation. Drafts reset when you leave.</p>`)
     draftBoard(nodes,'Invited to plan')
     action('Plan Hall 02 →',()=>planLumen(f,s.full),true)
+    marketPreview()
     action('Return home',()=>location.reload())
   }
   const read=()=>localStorage.getItem(key)
@@ -93,6 +94,7 @@ const invitation=(()=>{
       <button id="saveInvite">Save invitation on this device</button>
       <p role="status"></p>`
     el('task').append(box)
+    marketPreview()
     const button=box.querySelector('button')
     const status=box.querySelector('[role=status]')
     button.onclick=async()=>{

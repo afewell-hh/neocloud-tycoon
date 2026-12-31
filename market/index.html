@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The last eight · Northstar Compute | NeoCloud Tycoon</title>
+<link rel="stylesheet" href="desk.css?v=39">
+<script src="terms.js?v=39" defer></script>
+<script src="desk.js?v=39" defer></script>
+</head>
+<body>
+<main>
+<header><b><span aria-hidden="true">◈</span> Northstar Compute</b><a href="../index.html" id="exit">Back to Tycoon</a></header>
+<div class="kicker">CEO practice &nbsp; / &nbsp; 48-hour leasing desk</div>
+<h1 id="title" tabindex="-1">Take $7,680 or hold out?</h1>
+<p id="intro">A buyer wants your last eight servers for 24 hours. You can’t return to this deal if you wait. A broker might find a higher rate in 12 hours, but you’d have to take whatever comes in.</p>
+<div class="layout">
+<div class="left">
+<section class="hall">
+<div class="pair"><h2>Practice hall</h2><small id="clock">Hour 0</small></div>
+<div class="rack" id="rack" aria-hidden="true"></div>
+<div class="pair"><span><i></i>24 under contract</span><span id="allocation">8 open · 64 GPUs</span></div>
+<p class="hint" id="context">The first 24 servers earn $55,296 either way. Each server has eight GPUs. This is a separate simulation. Kite keeps its entire fleet.</p>
+</section>
+<section id="forecast">
+<div class="pair"><label for="chance">Chance of a later offer</label><strong id="pct"></strong></div>
+<input id="chance" type="range" min="0" max="100" value="80" step="1">
+<div class="payout"><span>Book now <b>$7,680</b></span><span>Wait · average <b id="forecastAmount"></b></span></div>
+<fieldset><legend>When could the new buyer start?</legend>
+<div class="toggle">
+<label><input type="radio" name="start" value="12" checked><span>Hour 12</span></label>
+<label><input type="radio" name="start" value="18"><span>Hour 18 · late</span></label>
+</div></fieldset>
+<p class="hint" id="duration"></p>
+<p class="hint">Try different market assumptions. These fictional odds drive the draw. You can’t set the price.</p>
+</section>
+<section id="ledger" hidden></section>
+</div>
+<section id="desk">
+<div id="decision">
+<div class="pair"><h2>Last eight servers</h2><small>Gross rent</small></div>
+<p class="hint">Prices are per GPU-hour. If a bid arrives, the broker gets $7 three times out of four and $3 the rest of the time.</p>
+<div id="odds"></div>
+<div id="actions">
+<button id="sell"><span>Book now →</span><strong>$7,680</strong><small>$5 rate · Hours 0–24 · Guaranteed rent</small></button>
+<button id="wait"><span>Wait for a bid →</span><strong id="average"></strong><small id="explain"></small></button>
+</div>
+<details id="math"><summary>What would make waiting pay?</summary><div id="sensitivity"></div></details>
+</div>
+<div id="result" hidden></div>
+</section>
+</div>
+<footer>Fictional practice · No cash collected in this window. Assume full service, equal costs, no other bookings and no effect on your saved company.</footer>
+<noscript>Enable JavaScript to compare the offers.</noscript>
+</main>
+</body>
+</html>
