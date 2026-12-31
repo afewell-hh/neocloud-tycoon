@@ -76,6 +76,7 @@ for(const width of [320,390,1366]){
     const click=s=>p.locator(s).press('Enter')
     await click('#startCEO')
     await click('#tryMarket')
+    await p.frameLocator('#marketDesk iframe').locator('#average:not(:empty)').waitFor()
     await p.frameLocator('#marketDesk iframe').locator('#sell').press('Enter')
     await p.click('#marketDesk form button')
     await p.waitForSelector('#marketDesk iframe',{state:'detached'})
@@ -89,6 +90,7 @@ for(const width of [320,390,1366]){
     for(const method of ['escape','button']){
       await click('#tryMarket')
       const frame=p.frameLocator('#marketDesk iframe')
+      await frame.locator('#average:not(:empty)').waitFor()
       await frame.locator('#wait').press('Enter')
       await fits(frame)
       assert.match(await frame.locator('#ledger').innerText(),/66,048/)
@@ -122,4 +124,23 @@ test('opening the offline exercise from CEO offers only the enclosing exit',asyn
   await p.click('#marketDesk form button')
   await p.click('#readyRoute')
   assert.match(await p.innerText('#supply #body'),/500,000/)
+})
+test('slow leasing script keeps both bids unavailable until the preview is ready',async t=>{
+  const p=await player(t,390)
+  let resume
+  const gate=new Promise(resolve=>{resume=resolve})
+  await p.route('**/market/desk.js*',async route=>{await gate;await route.continue()})
+  await p.goto(url)
+  await p.click('#startCEO')
+  await p.click('#tryMarket')
+  const frame=p.frameLocator('#marketDesk iframe')
+  try{
+    await frame.locator('#wait').waitFor({state:'attached'})
+    for(const name of ['#wait','#sell','#chance']){
+      assert.ok(await frame.locator(name).evaluate(el=>!!el.closest('[inert]')),name)
+    }
+  }finally{resume()}
+  await frame.locator('#average:not(:empty)').waitFor()
+  await frame.locator('#wait').press('Enter')
+  assert.match(await frame.locator('#ledger').innerText(),/66,048/)
 })
