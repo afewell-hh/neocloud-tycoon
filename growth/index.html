@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fund Hall 02 · NeoCloud Tycoon</title>
-<link rel="stylesheet" href="desk.css">
+<link rel="stylesheet" href="desk.css?v=55">
 <header><a id="back" href="../practice.html">← Development gallery</a><span>Northstar Compute · CEO practice</span></header>
 <main>
   <div class="tag">Lumen Weather &nbsp; / &nbsp; Hall 02</div>
@@ -26,11 +26,17 @@
         <label for="when">Lumen’s $150,000 advance</label>
         <select id="when">
           <option value="pledged">11:00 · Agreement signed</option>
-          <option value="paid">11:50 · Transfer cleared</option>
+          <option value="paid">11:50 · Cleared, free to use</option>
+          <option value="released">11:50 · Held until noon</option>
+          <option value="held">11:50 · Held until 12:01</option>
           <option value="late">12:10 · Transfer cleared</option>
         </select>
       </div>
       <p id="terms"></p>
+      <div id="compare" hidden>
+        <small>Same receipt · Margin after reserves</small>
+        <div id="margins"></div>
+      </div>
       <details id="extra">
         <summary>Test an extra installation cost</summary>
         <label for="fee">What if the crew needs additional work paid at order time?</label>
@@ -44,20 +50,24 @@
       <h2 id="result"></h2>
       <div id="coverage"></div>
       <div id="bridge"></div>
+      <div id="service" hidden></div>
       <p id="explain"></p>
-      <button id="decide">Send for approval →</button>
+      <div id="decision" role="group" aria-label="Your recommendation">
+        <button id="hold">Hold the order</button>
+        <button id="decide">Seek approval →</button>
+      </div>
       <p id="answer" hidden></p>
     </div>
   </section>
   <details><summary>Trace Kite’s receipt and the equipment quote</summary>
     <div id="trace"></div>
-    <p>One fictional CEO run with no deposit on Hall 02. Equipment prices include the server media assumption. The sample lender’s minimum, reserve and advance are scenario terms. A cleared advance can fund equipment here and reduces future customer payments by the same amount.</p>
+    <p>One fictional CEO run with no deposit on Hall 02. Equipment prices include the server media assumption. The sample lender’s minimum, reserve and advance are scenario terms. When Lumen’s transfer clears, we owe that much service against future invoices, even during a hold. The bank must release the funds by noon for us to spend them. The supplier accepts payment at exactly noon.</p>
     <p>The cash test includes the extra installation cost you select. It excludes taxes, service margins and future loan payments. A real investment decision needs a full cash forecast.</p>
   </details>
   <footer>Practice only · A supplied company · No purchase or change to your game balance</footer>
 </main>
-<script src="../supply.js?v=kite45"></script>
+<script src="../supply.js?v=kite53"></script>
 <script src="../lumen.js?v=5c1a0b7222"></script>
-<script src="model.js"></script>
-<script src="desk.js"></script>
+<script src="model.js?v=55"></script>
+<script src="desk.js?v=55"></script>
 </html>
