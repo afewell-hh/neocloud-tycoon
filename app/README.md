@@ -63,3 +63,7 @@ The pilot moves from a funded advance to a hypothetical operating period. Keep t
 ## Unused service
 
 At 24,000 accepted GPU-hours, Lumen has $30,000 of service left. Compare the existing carry term with a separately agreed refund. Keep the same $0 invoice in both examples. A promise to refund changes what Northstar owes. Only the bank debit changes cash. The board comparison reuses the noon target as a hypothetical benchmark. No term in this practice changes a saved agreement.
+
+## Return to Northstar
+
+After Kite confirms training, the growth dialog offers a maintenance ticket and the Lumen funding rehearsal. The ticket asks about a separate image worker. A support draft cannot create a service credit. Returning opens the player's own saved state, even after direct practice. The Lumen cash summary uses the supplied bank, distinguishes a refund or receivable from a bank transfer, and never updates the campaign. The staged browser checks exercise both routes in sequence and compare all browser storage before and after.
