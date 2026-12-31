@@ -118,39 +118,60 @@ const invitation=(()=>{
     }
   }
   function home(){
-    const card=el('returnCard')
+    const order=el('savedOrder')
+    const invite=el('savedInvite')
+    order.replaceChildren()
+    invite.replaceChildren()
+    readyOrders.list(order,removed)
+    listInvitation(invite,removed)
+    order.hidden=!order.hasChildNodes()
+    invite.hidden=!invite.hasChildNodes()
+    el('separateRuns').hidden=order.hidden || invite.hidden
+    el('returnCard').hidden=order.hidden && invite.hidden
+    function removed(){
+      if(el('opening').hidden || !el('kiteBrief').hidden)return
+      home()
+      window.dispatchEvent(new Event('ceo-save-removed'))
+      const remaining=el('returnCard').querySelector('button.primary') || el('openKite')
+      remaining.focus()
+    }
+  }
+  function listInvitation(card,onDelete){
     let raw
     try{raw=read()}catch{return}
-    card.hidden=raw===null
-    if(card.hidden)return
-    card.innerHTML='<div class="tag">Saved on this device · CEO</div><h2></h2><p></p><div class="actions"></div><p role="status"></p>'
+    if(raw===null)return
+    card.innerHTML='<div class="tag">Hall 02 · Invitation</div><h3>Lumen Weather</h3>'+
+      '<div class="savedBank"></div><p></p><div class="actions"></div><p role="status"></p>'
     const status=card.querySelector('[role=status]')
     const actions=card.querySelector('.actions')
     const changed='This save changed in another tab. Reload to see the current invitation.'
     const unavailable='Storage unavailable. You can still start a new run.'
     try{
       const data=decode(raw)
-      card.querySelector('h2').textContent='Northstar Compute · '+dollars(data.f.closing)+' in the bank'
-      card.querySelector('p').textContent='256 GPUs serving Kite · Lumen Weather · '+data.nodes+'-server invitation · '+new Date(data.s.at).toLocaleString()
-      actions.innerHTML='<button id="resumeInvite">Continue Northstar →</button>'
+      const {s,f,nodes}=data
+      // Minimum balanced switch package for this invitation. No equity or new cash.
+      const plan=lumen.size(f,s.full,s.full?64:32,nodes/2,0)
+      card.querySelector('h3').textContent='Lumen · '+nodes+'-server '+(s.full?'fleet':'pilot')
+      card.querySelector('.savedBank').textContent=dollars(f.closing)+' in the bank'
+      card.querySelector('p').textContent='Kite paid. Plan how to fund at least '+dollars(plan.due)+
+        ' of equipment'+(f.credit?' after supplier credit':'')+'.'
+      actions.innerHTML='<button class="primary" id="resumeInvite">Resume Lumen →</button>'
       el('resumeInvite').onclick=()=>{
         try{if(read()!==raw){status.textContent=changed;return}}catch{status.textContent=unavailable;return}
         resume(data)
       }
     }catch{
-      card.querySelector('h2').textContent='This saved invitation could not be read.'
-      card.querySelector('p').textContent='You can still start a new company below.'
+      card.querySelector('p').textContent='This saved invitation could not be read. You can still play a new run.'
     }
     const remove=document.createElement('button')
-    remove.textContent='Delete save'
+    remove.id='deleteInvite'
+    remove.textContent='Delete invite'
     actions.append(remove)
     remove.onclick=async()=>{
-      if(!confirm('Delete this saved Northstar invitation? Engineering practice will stay on this device.'))return
+      if(!confirm('Delete this Lumen invitation? Your ready-hall order and engineering progress stay here.'))return
       try{
         if(!await write(raw,null)){status.textContent=changed;return}
-        card.replaceChildren()
-        card.hidden=true
-        el('openKite').focus()
+        onDelete()
       }catch{status.textContent=unavailable}
     }
   }
