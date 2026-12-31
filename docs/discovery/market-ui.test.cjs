@@ -42,6 +42,7 @@ for(const width of [320,390,1366]){
       await new Promise(done=>setTimeout(done,600))
       await route.continue()
     })
+    if(process.env.ROUTE_URL)await p.click('#galleryLink')
     await p.click('a[href="market/index.html"]')
     await p.waitForLoadState('domcontentloaded')
     await fits(p)
@@ -74,12 +75,16 @@ for(const width of [320,390,1366]){
   test('return to Lumen and preserve the invitation at '+width,async t=>{
     const p=await player(t,width)
     const click=s=>p.locator(s).press('Enter')
+    if(process.env.ROUTE_URL)await click('#openKite')
     await click('#startCEO')
+    if(process.env.ROUTE_URL)assert.equal(await p.locator('#tryMarket').count(),0)
+    else {
     await click('#tryMarket')
     await p.frameLocator('#marketDesk iframe').locator('#average:not(:empty)').waitFor()
     await p.frameLocator('#marketDesk iframe').locator('#sell').press('Enter')
     await p.click('#marketDesk form button')
     await p.waitForSelector('#marketDesk iframe',{state:'detached'})
+    }
     await click('#readyRoute')
     for(const i of [1,2,2,1,1,1,1,1])await click('#supply #actions button:nth-child('+i+')')
     for(const i of [1,1,1])await click('#next button:nth-child('+i+')')
@@ -129,9 +134,16 @@ test('slow leasing script keeps both bids unavailable until the preview is ready
   const p=await player(t,390)
   let resume
   const gate=new Promise(resolve=>{resume=resolve})
+  await p.addInitScript(()=>{Math.random=()=>.1})
   await p.route('**/market/desk.js*',async route=>{await gate;await route.continue()})
   await p.goto(url)
+  if(process.env.ROUTE_URL)await p.click('#openKite')
   await p.click('#startCEO')
+  if(process.env.ROUTE_URL){
+    await p.click('#readyRoute')
+    for(const i of [1,2,2,1,1,1,1,1])await p.locator('#supply #actions button:nth-child('+i+')').press('Enter')
+    for(let i=0;i<3;i++)await p.locator('#next button:first-child').press('Enter')
+  }
   await p.click('#tryMarket')
   const frame=p.frameLocator('#marketDesk iframe')
   try{
