@@ -6,7 +6,7 @@ const assert=require('node:assert/strict')
 const base='f6a3b8f23cfae4eacf4d6341e6d475024ce4bef0'
 const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8')
 const git=(...args)=>execFileSync('git',args,{cwd:__dirname,maxBuffer:32*1024*1024})
-function build(){
+function build(withReplay=false){
   const files=git('ls-tree','--full-tree','-r','--name-only','-z',base).toString().split('\0').filter(Boolean)
   assert.equal(files.length,70)
   const out=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'northstar-routes-'))
@@ -29,9 +29,15 @@ function build(){
   const markup='<style>'+css+':host{display:block;background:transparent}main{width:100%}#title:focus{outline:none}</style><main>'+interior+'</main>'
   const runner=html.match(/<script>\s*(function playHall[\s\S]*?)<\/script>/)
   assert.ok(runner)
-  const js=['function openReadyHall(root,chapter){',section('script id="terms"'),runner[1],
-    'root.innerHTML='+JSON.stringify(markup),'playHall(root,chapter)','}',
-    read('route-finance.js'),read('route-shell.js')].join('\n')
+  const body=['root.innerHTML='+JSON.stringify(markup),'playHall(root,chapter)','}']
+  const intro='function openReadyHall(root,chapter){'
+  const terms=section('script id="terms"')
+  const shell=withReplay
+    ? ['const hallRules=(()=>{',terms,runner[1],intro,...body,
+       'return {choose,result,books,market,strike,openReadyHall}})()',
+       'const openReadyHall=hallRules.openReadyHall']
+    : [intro,terms,runner[1],...body]
+  const js=[...shell,read('route-finance.js'),read('route-shell.js')].join('\n')
   fs.writeFileSync(path.join(out,'supply.js'),js,{flag:'wx'})
   return out
 }
