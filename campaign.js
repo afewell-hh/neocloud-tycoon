@@ -250,6 +250,7 @@ function inquiry(f,books,summary=false) {
 }
 trail(0)
 el('startCEO').onclick=sourcing
+el('startCEO').disabled=false
 
 function launchShortcut(){
   if(location.hash!=='#launch'||el('opening').hidden)return

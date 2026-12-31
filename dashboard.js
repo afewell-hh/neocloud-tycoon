@@ -27,6 +27,8 @@ function companyBoard({run,start,settlement,declined,field=false}){
     ${settlement?line('Above floor',dollars(cash-settlement.floor))+line('Kite owes',dollars(receipt?.outstanding??settlement.delivery.outstanding))+line('Supplier credit',dollars(settlement.credit)):''}
     ${line('Founder ownership','100%')}`
   el('proposal').hidden=!settlement
+  if(el('poolCard')) el('poolCard').hidden=!settlement
+  if(el('poolBadge')) el('poolBadge').hidden=!settlement
   if(settlement) el('proposal').innerHTML='<small>Hall 02 · No fleet</small><h3>'+(settlement.credit?'Supplier slot reserved':'No slot reserved')+'</h3><p>No signed Lumen contract.</p>'
 }
 

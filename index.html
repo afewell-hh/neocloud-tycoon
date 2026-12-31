@@ -31,7 +31,7 @@
   <dl><div><dt>Starting cash</dt><dd>$25,000,000</dd></div><div><dt>First service month</dt><dd>$1,350,208 gross</dd></div><div><dt>Fleet</dt><dd>0 / 256 GPUs</dd></div><div><dt>First rent</dt><dd>$0 collected</dd></div></dl>
   <h2>Choose how to build Northstar</h2>
   <nav aria-label="Choose a starting role">
-    <button id="startCEO"><small>Business decisions</small>CEO →<span>Reserve ready servers or commission a custom build. Collect Kite’s rent and fund your next hall.</span></button>
+    <button id="startCEO" disabled><small>Business decisions</small>CEO →<span>Reserve ready servers or commission a custom build. Collect Kite’s rent and fund your next hall.</span></button>
     <a id="startEngineer" href="engineering/"><small>Guided training</small>Engineer →<span>Take over the 32-server installation. Trace a GPU connection, bring Kite online and restore service.</span></a>
   </nav>
   <p class="note">Unranked preview · CEOs can save a Lumen invitation in this browser. Other decisions reset on reload. Engineering remembers practice on this device when available. Practice never adds company cash.</p>
@@ -41,7 +41,8 @@
       <strong>Can Lark start its training run on time?</strong>
       <p>A worker needs replacing. Pay for a faster crew or verify the new server’s access.</p></div>
     <div class="shift-links"><a href="turnover/index.html">CEO · Choose a crew →</a>
-      <a href="turnover/engineer/index.html">Engineer · Check the move →</a></div>
+      <a href="turnover/engineer/index.html">Engineer · Check the move →</a>
+      <a id="poolHome" href="#operations">Next · Return the old server to service →</a></div>
   </div>
   <div class="shift-preview"><div><small>CEO · 2 min practice</small><strong>What if only 24 of 32 servers are leased?</strong><p>Take a guaranteed $7,680 on the last eight or wait for a better rate.</p></div><div class="shift-links"><a href="market/index.html">Try the leasing desk →</a></div></div>
   <div class="shift-preview">
@@ -71,9 +72,13 @@
 <div id="fieldBoard"></div>
 <div id="desk" hidden>
   <details id="companyBoard">
-    <summary>Northstar · Company<span id="boardSummary"></span><span id="boardAlert" role="status"></span></summary>
+    <summary>Northstar · Company<span id="boardSummary"></span><span id="boardAlert" role="status"></span><span id="poolBadge" hidden>Operations practice available</span></summary>
     <div id="fleet"></div>
     <div id="position"></div>
+    <div id="poolCard" hidden><small>Practice · Later shift</small>
+      <h3 id="poolStatus"></h3><p id="poolHint"></p>
+      <button id="poolOpen">Open operations →</button>
+    </div>
     <div id="proposal" hidden></div>
     <div><small>Run summary</small><div id="record"></div>
       <hr><small>Company goal</small>
@@ -116,7 +121,7 @@
 <script src="readiness.js?v=5c1a0b7222"></script>
 <script src="runway.js?v=5c1a0b7222"></script>
 <script src="lumen.js?v=5c1a0b7222"></script>
-<script src="dashboard.js?v=return37"></script>
+<script src="dashboard.js?v=pool43"></script>
 <script src="offer-risk.js?v=5c1a0b7222"></script>
 <script src="underwriting.js?v=5c1a0b7222"></script>
 <script src="launch-case.js?v=5c1a0b7222"></script>
@@ -127,8 +132,18 @@
   <div class="lc-top"><small>Separate practice</small><form method="dialog"><button>Back to CEO</button></form></div>
 </dialog>
 <script src="market/launch.js?v=41"></script>
+<link rel="stylesheet" href="pool/board.css?v=43">
+<link rel="stylesheet" href="pool/clear.css?v=43">
+<dialog id="operations" aria-labelledby="poolTitle">
+  <div class="op-nav"><small>Northstar &nbsp; / &nbsp; Operations &nbsp; · &nbsp; Practice</small>
+    <form method="dialog"><button id="poolClose">Close ×</button></form></div>
+  <div id="opContent"></div>
+</dialog>
+<script src="pool/shift.js?v=43"></script>
+<script src="pool/clear.js?v=43"></script>
+<script src="pool/board.js?v=43"></script>
 <script src="return.js?v=market39"></script>
-<script src="campaign.js?v=market39"></script>
+<script src="campaign.js?v=pool43"></script>
 <script src="prediction.js?v=5c1a0b7222"></script>
 <script src="topology.js?v=5c1a0b7222"></script>
 <script src="inspection.js?v=5c1a0b7222"></script>
