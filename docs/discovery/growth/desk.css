@@ -78,3 +78,27 @@ button:disabled{opacity:.85;cursor:default}
 #outcome .feedback{color:var(--accent)}
 #clearRefund{margin-top:14px;border-color:var(--mint)}
 @media(max-width:820px){#unused{grid-template-columns:1fr}}
+
+#cashSummary{grid-column:1/-1;display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:18px;background:linear-gradient(120deg,#123841,#102231 70%);border-color:#45847e;font-variant-numeric:tabular-nums}
+#cashSummary h2{font-size:16px;font-weight:500;color:var(--dim);margin:12px 0 0}
+#cashNow{color:var(--mint);margin:0}
+#cashSummary p{font-size:15px;margin:0}
+#projection:empty{display:none}
+#cashTrail,.return{grid-column:1/-1}
+#cashTrail{background:#081a26;border-radius:10px;padding:12px 16px}
+#cashEvents{list-style:none;margin:12px 0 0;padding:0}
+#cashEvents li{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;padding:10px 0;border-top:1px solid var(--edge);font-size:14px}
+#cashEvents b,#cashEvents li>span:last-child{text-align:right}
+#cashEvents li>span:last-child{color:var(--mint)}
+#cashEvents .usageNote{display:block;color:var(--dim);font-size:13px}
+.return{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#returnGame{display:inline-block;flex:none;background:var(--mint);color:#09242b;text-decoration:none;font-weight:700;padding:12px 16px;border-radius:9px;text-align:center}
+#returnGame:hover{background:white}
+@media(max-width:820px){
+  #cashSummary{grid-template-columns:1fr;gap:12px}
+  #cashTrail{padding:12px 9px}
+  #cashEvents li{grid-template-columns:1fr max-content;gap:6px;font-size:13px;letter-spacing:-.2px}
+  #cashEvents span:first-child{grid-column:1/-1;color:var(--dim)}
+  #cashEvents b{text-align:left}
+  .return{flex-direction:column;align-items:stretch;gap:12px}
+}

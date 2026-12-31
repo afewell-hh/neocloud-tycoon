@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fund Hall 02 · NeoCloud Tycoon</title>
-<link rel="stylesheet" href="desk.css?v=59">
+<link rel="stylesheet" href="desk.css?v=61">
 <header><a id="back" href="../practice.html">← Development gallery</a><span>Northstar Compute · CEO practice</span></header>
 <main>
   <div class="tag">Lumen Weather &nbsp; / &nbsp; Hall 02</div>
@@ -113,6 +113,25 @@
         <button id="clearRefund" hidden>Later · Record cleared refund →</button>
       </div>
     </div>
+    <div id="cashSummary" hidden>
+      <div>
+        <small>Northstar · Practice</small>
+        <h2>Bank cash now</h2>
+        <strong id="cashNow"></strong>
+      </div>
+      <div role="status" aria-atomic="true">
+        <b id="obligation"></b>
+        <p id="projection"></p>
+      </div>
+      <details id="cashTrail">
+        <summary>Follow the cash from Kite</summary>
+        <ol id="cashEvents"></ol>
+      </details>
+      <div class="return">
+        <p>This rehearsal uses a supplied company. Nothing here changes your saved game.</p>
+        <a id="returnGame" href="../">Back to the main game →</a>
+      </div>
+    </div>
   </section>
   <details><summary>Trace Kite’s receipt and the equipment quote</summary>
     <div id="trace"></div>
@@ -123,6 +142,6 @@
 </main>
 <script src="../supply.js?v=kite53"></script>
 <script src="../lumen.js?v=5c1a0b7222"></script>
-<script src="model.js?v=59"></script>
-<script src="desk.js?v=59"></script>
+<script src="model.js?v=61"></script>
+<script src="desk.js?v=61"></script>
 </html>

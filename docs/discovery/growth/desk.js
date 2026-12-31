@@ -9,6 +9,8 @@
   if(new URLSearchParams(location.search).get('from')==='kite'){
     get('back').href='../#growth'
     get('back').textContent='← Growth plans'
+    get('returnGame').href='../#growth'
+    get('returnGame').textContent='Back to growth plans →'
   }
   get('racks').innerHTML='<i><u></u><u></u><u></u></i>'.repeat(8)
   if(quote!==548800000||bank!==644887402||buffer!==10000000||readyFloor!==100000000){
@@ -30,7 +32,38 @@
   const forecasts=[get('carry'),get('refund')]
   const outcome=get('outcome')
   const clearRefund=get('clearRefund')
+  function showCash(bill,hours){
+    const {events,credit,invoice,refund,projection}=bill.cashSummary
+    get('cashNow').textContent=usd(bill.bank)
+    get('obligation').textContent=invoice?'Lumen owes us '+usd(invoice)+'.':
+      refund?'We owe Lumen a '+usd(refund)+' refund.':
+      credit?'We owe Lumen '+usd(credit)+' in future service.':
+      bill.received?'Payment cleared. Nothing outstanding.':
+      bill.refunded?'Refund cleared. Nothing outstanding.':
+      'Paid in full by the advance.'
+    get('projection').textContent=invoice?'Projected if payment clears · '+usd(projection):
+      refund?(clearRefund.hidden?'Set the refund aside. Make your forecast above.':
+        'Projected after refund · '+usd(projection)):
+      credit?'The credit carries forward without moving cash.':''
+    const labels={
+      kite:'After Kite paid · Supplied balance',
+      advance:'11:50 · Lumen advance cleared',
+      equipment:'Noon · Hall 02 equipment',
+      installation:'Noon · Extra installation',
+      usage:'Period 01 · '+hours.toLocaleString('en-US')+' GPU-hours'+
+        '<span class="usageNote">'+usd(bill.charge)+' charge · '+usd(bill.applied)+' prepaid</span>',
+      collection:'Later · Lumen payment cleared',
+      refund:'Later · Refund cleared'
+    }
+    get('cashEvents').innerHTML=events.map(({kind,change,bank})=>{
+      const delta=change===null?'Opening':change===0?'No transfer':(change>0?'+':'')+usd(change)
+      return '<li><span>'+labels[kind]+'</span><b>'+delta+'</b><span>Bank '+usd(bank)+'</span></li>'
+    }).join('')
+    get('cashSummary').hidden=false
+  }
   function clearComparison(){
+    get('cashSummary').hidden=true
+    get('cashTrail').open=false
     get('unused').hidden=true
     outcome.textContent=''
     clearRefund.hidden=true
@@ -71,6 +104,7 @@
         (bill.refundDue?row('Cash after refund',bill.projectedBank):'')+
         row('Margin vs. $1.1M target',bill.projectedMargin)
       clearRefund.hidden=!bill.refundDue
+      drawStatement()
       outcome.focus({preventScroll:true})
       outcome.parentElement.scrollIntoView({block:'nearest'})
     }
@@ -94,7 +128,6 @@
       if(!bill.refundDue)return
       bill.clearRefund()
       get('agreement').textContent='Under the signed amendment, the bank returned '+unused+' to Lumen. No credit carries forward.'
-      drawStatement()
       result()
     }
     showTerm()
@@ -146,6 +179,7 @@
           (bill.term==='return'?row('Refund due',bill.refundDue)+row('Refund cleared',-bill.refunded):'')+
           row('Bank cash',bill.bank)+'<p>'+note+'</p>'
         settle.hidden=!open
+        showCash(bill,hours)
       }
       function showBill(){
         if(bill.owed)compareTerms(bill,drawStatement)
