@@ -15,6 +15,7 @@ const readyOrders=(()=>{
       if(next===null)localStorage.removeItem(key)
       else localStorage.setItem(key,next)
       if(read()!==next)throw Error('Write interrupted')
+      window.dispatchEvent(new Event('ready-order-changed'))
       return true
     })
   }
@@ -57,7 +58,6 @@ const readyOrders=(()=>{
       if(!confirm('Discard this ready-hall order? Engineering progress and saved invitations stay here.'))return
       try{
         if(!await replace(raw,null)){status.textContent=changed;return}
-        window.dispatchEvent(new Event('ready-order-discarded'))
         if(!box.isConnected || el('desk').hidden)return
         sourcing()
         el('orderCard').textContent='Order discarded.'
@@ -97,6 +97,7 @@ const readyOrders=(()=>{
     return {
       saved,enabled:!!saved,
       resumed(){notice(savedNote)},
+      missed(){if(this.enabled)notice('No servers purchased. No order was saved.')},
       offer(body){
         try{
           if(availableSlot()!==null){

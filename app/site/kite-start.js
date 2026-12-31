@@ -90,7 +90,7 @@
   function sync(){receipt();growth()}
   window.addEventListener('pageshow',sync)
   window.addEventListener('storage',sync)
-  window.addEventListener('ready-order-discarded',receipt)
+  window.addEventListener('ready-order-changed',receipt)
   window.addEventListener('hashchange',growth)
   sync()
   get('openKite').disabled=false

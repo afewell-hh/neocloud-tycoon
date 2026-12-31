@@ -398,6 +398,7 @@ function reveal(standing){
   if(auto)return finish('auto')
   const price=market[index]
   const missed=!plan.held && price===null
+  if(missed)chapter?.slot?.missed()
   screen({title:price===null?'Spot stock sold out.':'Spot price · '+usd(price),
     lead:plan.held?'The original supplier still holds your 32 hosts for $20M. Your $500,000 fee is sunk.':missed?'The spot supplier has no stock. No other supplier has a block before noon.':'The spot supplier can deliver all 32 hosts. You have no reservation fee to cover.',
     stage:'Market open',clock:'Tomorrow · 08:00 UTC',cash:plan.cash,
@@ -417,6 +418,7 @@ function finish(command){
 }
 function showPurchase(command){
   const bought=outcome.hosts>0
+  if(!bought)chapter?.slot?.missed()
   const missed=command==='expire' && (plan.held||market[index]!==null)
   const why=bought?(outcome.action==='exercise'?'You bought the reserved hall.':'You bought from the spot supplier.'):(missed?'The buying window closed.':'There were no spot servers left.')
   screen({title:bought?'You own 32 servers.':'Kite went elsewhere.',
