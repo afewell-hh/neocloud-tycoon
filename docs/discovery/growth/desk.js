@@ -93,6 +93,7 @@
     clearRefund.onclick=()=>{
       if(!bill.refundDue)return
       bill.clearRefund()
+      get('agreement').textContent='Under the signed amendment, the bank returned '+unused+' to Lumen. No credit carries forward.'
       drawStatement()
       result()
     }

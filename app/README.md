@@ -59,3 +59,7 @@ The [growth exercise](../docs/discovery/growth/index.html) uses a supplied Hall 
 ## First service bill
 
 The pilot moves from a funded advance to a hypothetical operating period. Keep the purchase decision, assumed delivery, accepted service, new receivable and collection visible separately. Only a new receipt increases cash. Changing the plan or accepted usage starts a new comparison. Rebuild and recheck the browser walkthrough when the terms change.
+
+## Unused service
+
+At 24,000 accepted GPU-hours, Lumen has $30,000 of service left. Compare the existing carry term with a separately agreed refund. Keep the same $0 invoice in both examples. A promise to refund changes what Northstar owes. Only the bank debit changes cash. The board comparison reuses the noon target as a hypothetical benchmark. No term in this practice changes a saved agreement.
