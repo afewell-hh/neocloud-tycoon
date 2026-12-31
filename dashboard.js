@@ -7,8 +7,8 @@ function companyBoard({run,start,settlement,declined,field=false}){
     board.open=!field && !matchMedia('(max-width:760px)').matches
   }
   if(!field && matchMedia('(max-width:760px)').matches) board.open=false
-  const installed=settlement?.delivery?.hosts || run?.installed || 0
-  const devices=settlement?.delivery?installed*8:run?lab.diagnostics(run).reduce((sum,n)=>sum+n.gpus,0):0
+  const installed=settlement ? 32 : run?.installed || 0
+  const devices=settlement?installed*8:run?lab.diagnostics(run).reduce((sum,n)=>sum+n.gpus,0):0
   const status=declined?'Bid declined':start?'Signed · M'+start+' service':
     run?.signature?'Offer expired':run?.stage===5?'Awaiting signature':run?'Commissioning':'Bid open'
   const cash=settlement?settlement.closing:start?figures.plans.oc[start-1].cash.at(-2):

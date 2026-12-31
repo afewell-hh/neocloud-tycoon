@@ -1,4 +1,4 @@
-// One disposable run. Only the signed service month crosses into the capital forecast.
+// One unranked run. Only the signed service month crosses into the capital forecast.
 const chapters=['Bid','Design','Deploy','Accept','Grow']
 const expansion=['Pitch','Plan','Runway']
 const openingGoal=el('companyGoal').textContent
@@ -21,7 +21,7 @@ function trail(stage) {
     `<li ${i===index?'aria-current="step"':i<index?'class="past"':''}><b>${i<index?'✓':'0'+(i+1)}</b>${name}</li>`).join('')
 }
 function refreshBoard(field=false){
-  const m=settlement?.delivery ? settlement.month : rehearsal && lab.service(rehearsal)
+  const m=settlement ? settlement.month : rehearsal && lab.service(rehearsal)
   el('boardAlert').textContent=''
   companyBoard({run:rehearsal,start:m,settlement,declined,field})
   el('record').innerHTML=line('Starting role',lead)+line('Design',design||'Pending')+
@@ -170,7 +170,7 @@ function finish(f,books) {
   if(f.month!==lab.service(rehearsal)||f.shortfall||!books.collected||receipt) return
   recordReceipt(f,books)
 }
-function recordReceipt(f,books){
+function recordReceipt(f,books,display=true){
   if(receipt)return
   receipt=books
   settlement=f
@@ -184,7 +184,7 @@ function recordReceipt(f,books){
       line('Operating costs',dollars(f.delivery.expense))+line('Service credit to Kite',dollars(f.delivery.credit))+
       line('Unbilled service · M4',dollars(f.delivery.unbilled))+line('Bank before Hall 02 slot',dollars(f.delivery.bank)))
   }
-  showReceipt(f,books)
+  if(display)showReceipt(f,books)
 }
 function showReceipt(f,books) {
   scene(5,'First rent · Forecast complete','Northstar collected its first rent.',`
@@ -241,6 +241,7 @@ function inquiry(f,books,summary=false) {
       <p>No new contract, equipment or rent. Hall 02 still needs funding, installation and its own acceptance tests.</p>`)
     if(!passed && !reasons.length){
       draftBoard(lumen.terms(full).nodes,'Invited to plan')
+      invitation.offer(f,books,full)
       action('Plan Hall 02 →',()=>planLumen(f,full),true)
     }
     action('Start a new run',()=>location.reload())
@@ -256,3 +257,4 @@ function launchShortcut(){
 }
 window.addEventListener('hashchange',launchShortcut)
 launchShortcut()
+invitation.home()

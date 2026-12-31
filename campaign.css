@@ -130,3 +130,14 @@ dl{background:#102130;border:1px solid var(--edge);border-radius:12px;padding:18
 .supplyCards em{font:600 14px/1.4 system-ui,sans-serif}
 .supplyCards #customRoute em{color:var(--ice)}
 @media(max-width:620px){.supplyCards{gap:10px;margin:14px 0}.supplyCards button{padding:14px;gap:7px}}
+#returnCard,.saveInvite,.serviceWindow{margin:18px 0;padding:clamp(14px,2vw,26px);border-radius:14px;border:1px solid #398576;background:linear-gradient(125deg,#103939,#102334 80%);overflow-wrap:anywhere}
+#returnCard h2,.serviceWindow h3{letter-spacing:-.03em}
+#returnCard .actions{margin-bottom:0}
+#returnCard p,.saveInvite p,.serviceWindow p{font-size:15px;margin:8px 0}
+#returnCard button,.saveInvite button{min-height:44px}
+#returnCard #resumeInvite,.saveInvite button{background:var(--mint);border-color:var(--mint);color:#0b2526}
+#returnCard .tag,.serviceWindow .tag{color:var(--mint)}
+.serviceWindow .growth{display:block;font-variant-numeric:tabular-nums;font-size:clamp(24px,3vw,38px);letter-spacing:-.04em;color:var(--mint)}
+.serviceWindow progress{display:block;width:100%;height:10px;accent-color:var(--mint);margin:10px 0}
+.serviceWindow .row{margin:8px 0}
+.serviceWindow .row strong{font-variant-numeric:tabular-nums}
