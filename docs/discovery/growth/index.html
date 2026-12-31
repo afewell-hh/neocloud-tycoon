@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fund Hall 02 · NeoCloud Tycoon</title>
-<link rel="stylesheet" href="desk.css?v=55">
+<link rel="stylesheet" href="desk.css?v=57">
 <header><a id="back" href="../practice.html">← Development gallery</a><span>Northstar Compute · CEO practice</span></header>
 <main>
   <div class="tag">Lumen Weather &nbsp; / &nbsp; Hall 02</div>
@@ -59,6 +59,38 @@
       <p id="answer" hidden></p>
     </div>
   </section>
+  <section id="billing" hidden aria-labelledby="billTitle">
+    <div class="scene">
+      <small>Practice · After installation</small>
+      <h2 id="billTitle" tabindex="-1">Lumen’s first bill</h2>
+      <p>You requested approval. Imagine the board says yes. We pay the supplier and crew at noon, then install and commission all eight servers. Lumen accepts the hall before its first 720-hour period starts. Assume no other cash flows.</p>
+      <p id="purchase"></p>
+    </div>
+    <div>
+      <small>Period 01 &nbsp; / &nbsp; Usage report</small>
+      <p>64 GPUs × 720 hours = 46,080 GPU-hours available. Lumen pays $5 per <b>accepted</b> GPU-hour. Apply the $150,000 advance first. Unused credit carries forward. Any balance is payable later.</p>
+      <h3>Accepted GPU-hours</h3>
+      <p class="caption">Changing usage starts a fresh rehearsal.</p>
+      <div id="workload" role="group" aria-label="Accepted GPU-hours">
+        <button data-hours="24000">24,000</button>
+        <button data-hours="30000">30,000</button>
+        <button data-hours="36000">36,000</button>
+      </div>
+      <div id="meter" aria-hidden="true"><div></div></div>
+      <div class="caption"><span id="usage"></span><span>30,000 prepaid</span></div>
+      <h3>How much should we bill Lumen?</h3>
+      <div id="amounts" role="group" aria-label="Amount to bill">
+        <button id="zero">$0</button>
+        <button id="partial">$30,000</button>
+        <button id="gross"></button>
+      </div>
+    </div>
+    <div class="ledger">
+      <small>Northstar &nbsp; / &nbsp; Statement 01</small>
+      <div id="statement" tabindex="-1" role="group" aria-label="Lumen billing statement" aria-live="polite" aria-atomic="true"></div>
+      <button id="settle" hidden>Later · Record cleared payment →</button>
+    </div>
+  </section>
   <details><summary>Trace Kite’s receipt and the equipment quote</summary>
     <div id="trace"></div>
     <p>One fictional CEO run with no deposit on Hall 02. Equipment prices include the server media assumption. The sample lender’s minimum, reserve and advance are scenario terms. When Lumen’s transfer clears, we owe that much service against future invoices, even during a hold. The bank must release the funds by noon for us to spend them. The supplier accepts payment at exactly noon.</p>
@@ -68,6 +100,6 @@
 </main>
 <script src="../supply.js?v=kite53"></script>
 <script src="../lumen.js?v=5c1a0b7222"></script>
-<script src="model.js?v=55"></script>
-<script src="desk.js?v=55"></script>
+<script src="model.js?v=57"></script>
+<script src="desk.js?v=57"></script>
 </html>

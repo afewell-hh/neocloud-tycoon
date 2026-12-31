@@ -55,3 +55,7 @@ The [replay checks](../test/order-recovery.test.cjs) use the campaign's order an
 ## Lumen’s purchase deadline
 
 The [growth exercise](../docs/discovery/growth/index.html) uses a supplied Hall 01 settlement. It compares the bank balance with funds available for a specific supplier deadline. A cleared advance creates a service obligation even during a hold. Releasing the hold adds no second receipt. Keep this offer separate from the campaign’s post-funding advance. The [calculation checks](../test/growth.test.cjs) and [browser walkthrough](../docs/discovery/growth-ui.test.cjs) cover this case. Version the growth assets together when updating the HTML, script or styles.
+
+## First service bill
+
+The pilot moves from a funded advance to a hypothetical operating period. Keep the purchase decision, assumed delivery, accepted service, new receivable and collection visible separately. Only a new receipt increases cash. Changing the plan or accepted usage starts a new comparison. Rebuild and recheck the browser walkthrough when the terms change.

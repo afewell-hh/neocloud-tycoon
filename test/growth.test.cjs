@@ -55,3 +55,38 @@ test('A noon release changes spending power without changing receipt or service 
   }
   assert.throws(()=>run('advance','unknown'))
 })
+
+test('Only an affordable, approved advance can open the practice bill',()=>{
+  const start=(choice,transfer,fee=0,seek=true,hours=24000)=>assess.firstBill(run(choice,transfer,{fee}),seek,hours)
+  for(const state of ['held','pledged','late'])assert.throws(()=>start('advance',state))
+  for(const plan of ['cash','loan'])assert.throws(()=>start(plan,'paid'))
+  assert.throws(()=>start('advance','paid',0,false))
+  assert.throws(()=>start('advance','released',1087403))
+  for(const hours of [0,-1,30000.1,'24000',46081])assert.throws(()=>start('advance','paid',0,true,hours))
+  assert.equal(start('advance','released',1087402).bank,110000000)
+})
+test('Credit covers part or all of accepted service and never creates a second receipt',()=>{
+  for(const [hours,charge,applied,owed,due] of [
+    [24000,12000000,12000000,3000000,0],
+    [30000,15000000,15000000,0,0],
+    [36000,18000000,15000000,0,3000000]
+  ]){
+    const funding=run('advance','paid',{fee:505001})
+    const bill=assess.firstBill(funding,true,hours)
+    assert.deepEqual([bill.charge,bill.applied,bill.owed,bill.due],[charge,applied,owed,due])
+    assert.equal(bill.bank,110582401)
+    assert.throws(()=>bill.settle())
+    assert.equal(bill.issue(charge),false)
+    assert.throws(()=>bill.settle())
+    assert.equal(bill.issue(due),true)
+    assert.equal(bill.bank,110582401)
+    if(due){
+      bill.settle()
+      assert.equal(bill.received,3000000)
+      assert.throws(()=>bill.issue(due))
+    }
+    assert.throws(()=>bill.settle())
+    assert.equal(bill.bank,110582401+due)
+    assert.deepEqual(funding,run('advance','paid',{fee:505001}))
+  }
+})

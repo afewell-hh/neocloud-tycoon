@@ -52,3 +52,19 @@ footer{padding:18px 0 36px;color:var(--dim);font-size:14px}
 #fee{width:100%;accent-color:var(--mint);margin:0;min-height:44px}
 #feeValue{color:var(--mint);font-weight:750}
 #extra p{font-size:14px}
+
+#billing{border-top:1px solid #45677d;padding-top:22px;scroll-margin:12px}
+#billing .scene{grid-column:1/-1;background:linear-gradient(110deg,#19394e,#102231);border-color:#436778}
+#billTitle{font-size:clamp(28px,3.3vw,40px);margin:6px 0 12px}
+#billing p{margin-top:10px;max-width:88ch}
+#purchase,#statement strong{color:var(--mint)}
+h3{font-size:17px;margin:20px 0 8px}
+#amounts,#workload{display:flex;gap:6px;flex-wrap:wrap}
+#meter{margin-top:18px;background:#08141f;height:14px;border-radius:4px;position:relative}
+#meter div{height:100%;border-radius:4px;background:linear-gradient(to right,var(--mint) var(--prepaid),var(--accent) var(--prepaid))}
+#meter:after{content:"";position:absolute;top:-4px;bottom:-4px;width:2px;background:white;left:var(--threshold)}
+#statement{margin-top:12px}
+#statement .feedback{color:var(--accent)}
+#settle{margin-top:18px;color:var(--mint);border-color:var(--mint)}
+button:disabled{opacity:.85;cursor:default}
+@media(max-width:420px){#billing button{padding:8px 6px}}
