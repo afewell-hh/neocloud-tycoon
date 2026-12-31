@@ -15,4 +15,13 @@ function marketPreview(){
     dialog.showModal()
   }
   el('task').append(button)
+  if(el('readyRoute')){
+    const shift=document.createElement('a')
+    shift.href='turnover/index.html'
+    shift.target='_blank'
+    shift.rel='noopener'
+    shift.style.cssText='display:block;margin-top:14px;color:var(--ice);text-underline-offset:4px'
+    shift.textContent='CEO practice · Is a faster handover worth $3,000? ↗'
+    button.after(shift)
+  }
 }
