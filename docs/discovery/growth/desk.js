@@ -26,7 +26,81 @@
   const workloads=[...document.querySelectorAll('#workload button')]
   const amounts=[...document.querySelectorAll('#amounts button')]
   const billing=get('billing')
+  const agreements=[get('original'),get('amended')]
+  const forecasts=[get('carry'),get('refund')]
+  const outcome=get('outcome')
+  const clearRefund=get('clearRefund')
+  function clearComparison(){
+    get('unused').hidden=true
+    outcome.textContent=''
+    clearRefund.hidden=true
+    for(const b of [...agreements,...forecasts,clearRefund])b.onclick=null
+  }
+  function compareTerms(bill,drawStatement){
+    const unused=usd(bill.owed+bill.refundDue)
+    get('forecastOpening').textContent=usd(bill.bank)
+    get('unused').hidden=false
+    function showTerm(){
+      const carry=bill.term==='carry'
+      agreements.forEach(b=>b.setAttribute('aria-pressed',String((b.id==='original')===carry)))
+      get('agreement').textContent=carry?
+        'Lumen keeps '+unused+' of prepaid service for next period. No money leaves our bank.':
+        'In this version both sides agreed in writing to return '+unused+' instead of carrying the credit. Cash leaves the bank only when the refund clears.'
+      forecasts.forEach(b=>{
+        b.disabled=false
+        b.removeAttribute('aria-pressed')
+      })
+      outcome.textContent=''
+      clearRefund.hidden=true
+      drawStatement()
+    }
+    agreements.forEach(b=>{
+      const term=b.id==='original'?'carry':'return'
+      b.onclick=()=>{
+        if(term===bill.term)return
+        bill.switchTerm(term)
+        showTerm()
+      }
+    })
+    function result(){
+      const note=bill.refunded?'Refund cleared. The bank deducted '+unused+' once.':
+        bill.refundDue?'Correct. The refund is still in our bank balance. Set it aside before planning any spending.':
+        'Correct. We still owe future service. Its cost is outside this cash test.'
+      outcome.innerHTML='<p>'+note+'</p>'+row('Bank cash',bill.bank)+
+        row('Refund due',bill.refundDue)+(bill.refunded?row('Refund cleared',-bill.refunded):'')+
+        (bill.refundDue?row('Cash after refund',bill.projectedBank):'')+
+        row('Margin vs. $1.1M target',bill.projectedMargin)
+      clearRefund.hidden=!bill.refundDue
+      outcome.focus({preventScroll:true})
+      outcome.parentElement.scrollIntoView({block:'nearest'})
+    }
+    forecasts.forEach(b=>{
+      b.onclick=()=>{
+        if(!bill.forecast(b.id==='carry')){
+          const hint=bill.refundDue?'Subtract the pending refund from bank cash before comparing with the target.':
+            'The credit pays for future work. It triggers no cash transfer.'
+          outcome.innerHTML='<p class="feedback">'+hint+' Try again.</p>'
+          outcome.scrollIntoView({block:'nearest'})
+          return
+        }
+        forecasts.forEach(other=>{
+          other.disabled=true
+          other.setAttribute('aria-pressed',String(other===b))
+        })
+        result()
+      }
+    })
+    clearRefund.onclick=()=>{
+      if(!bill.refundDue)return
+      bill.clearRefund()
+      get('agreement').textContent='Under the signed amendment, the bank returned '+unused+' to Lumen. No credit carries forward.'
+      drawStatement()
+      result()
+    }
+    showTerm()
+  }
   function clearBill(){
+    clearComparison()
     billing.hidden=true
     get('statement').textContent=''
     get('settle').hidden=true
@@ -37,6 +111,7 @@
     get('purchase').textContent=usd(f.balance)+' in the bank − '+usd(quote)+' equipment − '+
       usd(fee)+' extra installation = '+usd(f.after)+' cash, including both reserves.'
     function select(hours){
+      clearComparison()
       const bill=fundingCheck.firstBill(f,seek,hours)
       const statement=get('statement')
       const settle=get('settle')
@@ -56,17 +131,25 @@
       const usage=row('Accepted service',bill.charge)
       const preview=usage+row('Prepaid credit',f.serviceOwed)+row('Bank after purchase',bill.bank)
       statement.innerHTML=preview+'<p>Choose a bill amount to close the period.</p>'
-      function showBill(){
+      function drawStatement(){
         const open=bill.due-bill.received
-        const title=open?' outstanding':bill.received?' collected':' due'
+        const title=open?' outstanding':bill.received?' collected':' due from Lumen'
         const note=open?'The invoice is open. Cash stays flat until the transfer clears.':
           bill.received?'Payment cleared once. The original advance was already in the bank.':
-          bill.owed?'Carry the remaining credit into next period. No new cash arrives.':
+          bill.refundDue?'We owe Lumen a refund. The bank has yet to deduct it.':
+          bill.refunded?'The refund cleared. No unused credit remains.':
+          bill.owed?'The credit carries forward. Compare that with an agreed refund below.':
                     'The advance covers this period exactly. No payment remains.'
         statement.innerHTML='<strong>'+usd(open||bill.received)+title+'</strong>'+
           usage+row('Advance applied',-bill.applied)+row('Service still owed',bill.owed)+
-          row('New cash received',bill.received)+row('Balance due',open)+row('Bank cash',bill.bank)+'<p>'+note+'</p>'
+          row('New cash received',bill.received)+row(bill.term==='return'?'Balance due from Lumen':'Balance due',open)+
+          (bill.term==='return'?row('Refund due',bill.refundDue)+row('Refund cleared',-bill.refunded):'')+
+          row('Bank cash',bill.bank)+'<p>'+note+'</p>'
         settle.hidden=!open
+      }
+      function showBill(){
+        if(bill.owed)compareTerms(bill,drawStatement)
+        else drawStatement()
         statement.focus({preventScroll:true})
       }
       amounts.forEach(b=>{
