@@ -46,6 +46,12 @@ try {
   assert.throws(run,/Unreviewed file changes: campaign\.js/)
   fs.copyFileSync(path.join(root,'app/site/campaign.js'),source)
   assert(fs.existsSync(path.join(site,'campaign.js')))
+  const desk = path.join(tmp,'app/modules/duty/desk.html')
+  fs.renameSync(desk,desk+'.held')
+  fs.symlinkSync(desk+'.held',desk)
+  assert.throws(run,/Link in app\/modules\/duty\/desk/)
+  fs.unlinkSync(desk)
+  fs.renameSync(desk+'.held',desk)
   const targets = {}
   for (const [output,input] of Object.entries(inputs.public)) (targets[input]??=[]).push(output)
   for (const [input,output] of Object.entries(generated)) targets[input]=[output]

@@ -43,8 +43,9 @@ function assemble(studioDist, companion) {
     files.set(name, Buffer.from(data))
   }
   for (const [name,source] of Object.entries(inputs.public)) add(name, read(root,source))
-  add('duty-desk/index.html',require('../app/modules/duty/render.cjs')())
-  add('supply.js',require('../app/modules/supply.cjs')())
+  const sourceText = name => read(root,name).toString('utf8')
+  add('duty-desk/index.html',require('../app/modules/duty/render.cjs')(sourceText))
+  add('supply.js',require('../app/modules/supply.cjs')(sourceText))
   for (const [name,source] of Object.entries(inputs.companion)) {
     let content = read(companion,source)
     if (name === 'turnover/engineer/index.html') {

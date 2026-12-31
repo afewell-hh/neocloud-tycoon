@@ -1,0 +1,49 @@
+# Build NeoCloud Tycoon
+
+Use Node 24. Starting in the Tycoon checkout, the commands below take Studio source from two commits in a sibling Learning repo. Both commits must be available locally. The Astro app and the earlier operator exercises currently live on separate branches. A normal fetch of the Learning repository supplies both. The Tycoon builder itself needs only source files. It never reads Git or a deployed site.
+
+```bash
+set -eu
+learning=../neocloud-tycoon-learning
+work=$(mktemp -d)
+mkdir "$work/astro" "$work/companion"
+astro=$(node -p "require('./app/release.json').astro")
+companion=$(node -p "require('./app/release.json').companion")
+git -C "$learning" archive "$astro" | tar -xf - -C "$work/astro"
+git -C "$learning" archive "$companion" | tar -xf - -C "$work/companion"
+(cd "$work/astro" && npm ci && npm run check)
+node --test test/*.test.cjs scenarios/001/*.test.js
+node scripts/check-source-build.cjs "$work/astro/dist" "$work/companion"
+site=$(node scripts/build-site.cjs "$work/astro/dist" "$work/companion")
+mkdir "$work/web"
+ln -s "$site" "$work/web/neocloud-tycoon"
+python3 -m http.server 4321 --bind 127.0.0.1 --directory "$work/web"
+```
+
+Open [the local game](http://127.0.0.1:4321/neocloud-tycoon/). Use a fresh temporary directory each time. For an offline rebuild, cache npm dependencies first and use `npm ci --offline`. To run browser verification in another Bash shell with playwright-core and Chrome available, set ROUTE_URL to the local game URL including the final slash, CHROME_BIN to Chrome and STUDIO_DIR to the Learning repository with both historical commits. The older offline comparison test requires that repository. The site build has no such dependency.
+
+```bash
+export ROUTE_URL=http://127.0.0.1:4321/neocloud-tycoon/
+node --test --test-concurrency=3 docs/discovery/{route,return,market,turnover,pool,kite-first,growth}-ui.test.cjs
+# From the extracted Astro directory
+npm run browser -- "${ROUTE_URL}engineering/"
+```
+
+## Where to edit
+
+- [inputs.json](inputs.json) maps ordinary files directly to output paths. Start with [the home page](site/index.html). Some inputs still come from the original, human-readable discovery exercises. The founder and historic practice paths intentionally share files. Do not update an old patch file to change the current game.
+- [Supply](modules/supply.cjs) composes the ready-hall rules, controls, financial handoff and campaign choices. The older standalone reservation page remains available in its own edition. [Duty desk](modules/duty/render.cjs) embeds an editable HTML report and the existing payment data for offline use.
+- Studio builds the engineering path. Its companion inputs supply the move and clearance exercises. The single game-specific return link on the move page is inserted during assembly.
+- [release.json](release.json) identifies the inputs and reviewed output fingerprint list. The separate files under releases contain hashes, never content. File checks bind the bytes used. Verify the source commits independently before packaging.
+
+## Making a change
+
+Change the owning source. Update asset version queries where necessary for browser caches. For new lessons update the Astro pin and build that checkout. Generate a **candidate** using `node scripts/build-site.cjs DIST COMPANION --manifest` and redirect stdout to a new JSON file outside this checkout. Review paths and actual content changes against the previous manifest and release. Keep old editions. Add the reviewed candidate to releases, select its basename without the extension in release.json and rerun the normal build plus checks. Tests currently protect the first engineering-only upgrade against accidental campaign differences. Revise that boundary deliberately when the next approved change alters campaign files.
+
+No command here deploys. Verify a clean staging tree and independent review before a separate authorized Pages update. For rollback, rebuild the previous source and pins or restore the verified previous tree with a forward commit. Never rewrite release history.
+
+## Origin of the parity edition
+
+Tycoon adae4a9 with Studio d666bea and companion 64f848e reproduces all 101 files of Pages f72c365. Keep that source revision available as an independent comparison. The static game consists of plain editable HTML, CSS, JS and SVG. Earlier work scattered these between base campaign 5c1a0b7, founder f010638, reservation 9c2182c, later patches, discovery sources and the integrated site. Recovered their effective source here, including the combined navigation and campaign changes. No old deployment, patch chain or unpushed revision is needed for the build.
+
+The [recovery test](../test/order-recovery.test.cjs) is a proposed boundary. Replay the original draw and legal actions through the first receipt. Never use a saved phase, supplied balance or practice comparison as proof of payment. Before adding opt-in persistence, handle unavailable storage, interrupted writes, competing tabs, incompatible editions, discard and retirement at the next slot decision. Existing saved invitations remain separate.

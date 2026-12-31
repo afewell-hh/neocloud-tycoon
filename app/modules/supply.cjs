@@ -1,11 +1,8 @@
 // The shadow-DOM ready hall shares its rules and interface with the source rehearsal.
-const fs=require('node:fs')
-const path=require('node:path')
 const assert=require('node:assert/strict')
-const read=filename=>fs.readFileSync(path.join(__dirname,filename),'utf8')
 
-module.exports=function render(){
-  const html=read('../../docs/discovery/reserve.html')
+module.exports=function render(read){
+  const html=read('docs/discovery/reserve.html')
   function section(tag){
     const parts=html.split('<'+tag+'>')
     assert.equal(parts.length,2,'Expected one '+tag)
@@ -24,7 +21,7 @@ module.exports=function render(){
     'root.innerHTML='+JSON.stringify(markup),'playHall(root,chapter)','}',
     'return {choose,result,books,market,strike,openReadyHall}})()',
     'const openReadyHall=hallRules.openReadyHall',
-    read('../../docs/discovery/route-finance.js'),
-    read('sourcing.js')
+    read('docs/discovery/route-finance.js'),
+    read('app/modules/sourcing.js')
   ].join('\n')
 }
