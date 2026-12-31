@@ -67,6 +67,7 @@
           usage+row('Advance applied',-bill.applied)+row('Service still owed',bill.owed)+
           row('New cash received',bill.received)+row('Balance due',open)+row('Bank cash',bill.bank)+'<p>'+note+'</p>'
         settle.hidden=!open
+        statement.focus({preventScroll:true})
       }
       amounts.forEach(b=>{
         b.disabled=false
