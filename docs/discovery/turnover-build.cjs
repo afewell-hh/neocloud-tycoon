@@ -3,7 +3,7 @@ const fs=require('node:fs')
 const path=require('node:path')
 const {execFileSync}=require('node:child_process')
 const assert=require('node:assert/strict')
-const studio='07be61821d584bb831a5f791035ded918bc3bc84'
+const studio='5d3cdb2f232af075d53cf24e20aa34b444eaf646'
 function build(){
   const cwd=process.env.STUDIO_DIR||path.resolve(__dirname,'../../../neocloud-tycoon-learning')
   const files=['index.html','shift.css','records.js','shift.js'].map(name=>[
