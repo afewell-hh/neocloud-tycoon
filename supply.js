@@ -426,36 +426,50 @@ const readyOrders=(()=>{
       return true
     })
   }
-  function list(){
-    const box=el('orderCard')
+  function list(box=el('orderCard'),onDiscard){
     let raw
     try{
       raw=availableSlot()
     }catch{
-      box.textContent=unavailable
+      if(!onDiscard || hasOrderSave())box.textContent='Kite order · '+unavailable
       return
     }
     if(raw===null)return
-    box.className='serviceWindow'
-    box.innerHTML='<div class="tag">Saved in this browser · Unranked</div><p></p>'+
-      '<div class="actions"><button id="discardOrder">Discard order</button></div><p role="status"></p>'
+    if(!onDiscard)box.className='serviceWindow'
+    box.innerHTML='<div class="tag">Hall 01 · Ready hall</div><h3>Kite order</h3>'+
+      '<div class="savedBank"></div><p></p><div class="actions"><button>Discard order</button></div><p role="status"></p>'
     const summary=box.querySelector('p')
     const status=box.querySelector('[role=status]')
-    const remove=el('discardOrder')
+    const remove=box.querySelector('button')
+    remove.id=onDiscard?'discardKite':'discardOrder'
     try{
       if(raw.length>512)throw Error()
       const save=JSON.parse(raw)
       const {order,phase,operator,book}=hallRules.replayOrder(save)
-      const stage={held:'Choose a crew',sample:'Review the checks',hold:'Find the missing record',
-        verified:'Awaiting signature',active:'Service started',loss:'Server 17 offline',
-        close:'Invoice issued',paid:'Payment received'}
-      summary.textContent='Kite · '+stage[phase]+' · '+dollars(book.bank)+' in the bank. '+
-        (order.action==='spot'?'Spot':'Reserved')+' purchase'+
-        (operator==='crew'?' · Field crew':operator==='read'?' · Your checks':'')+'.'
-      remove.insertAdjacentHTML('beforebegin','<button class="primary" id="resumeOrder">Resume ready hall →</button>')
-      el('resumeOrder').onclick=()=>{
+      const [stage,next]={
+        held:['32 servers purchased','Check tenant access yourself or delegate to the crew.'],
+        sample:['Checks underway','Decide if the timeout proves isolation.'],
+        hold:['Missing evidence','Get the policy record for request 82.'],
+        verified:['Checks complete','Hand over the hall for Kite’s signature.'],
+        active:['Service started','Advance an hour to see the first rent earned.'],
+        loss:['Server 17 offline','Review recovery and close the first bill.'],
+        close:['Invoice issued','Advance an hour to collect '+dollars(book.due)+'.'],
+        paid:['Payment received','Open Hall 02 to weigh a $2.4M slot against keeping cash. This clears the order.']
+      }[phase]
+      box.querySelector('h3').textContent='Kite · '+stage
+      box.querySelector('.savedBank').textContent=dollars(book.bank)+' in the bank'
+      summary.textContent=(order.action==='spot'?'Spot':'Reserved')+' purchase'+
+        (operator==='crew'?' · Field crew':operator==='read'?' · Your checks':'')+'. '+next
+      const resume=document.createElement('button')
+      resume.id=onDiscard?'resumeKite':'resumeOrder'
+      resume.className='primary'
+      resume.textContent='Resume Kite →'
+      remove.before(resume)
+      resume.onclick=()=>{
         try{if(read()!==raw){status.textContent=changed;return}}
         catch{status.textContent=unavailable;return}
+        lead='CEO'
+        el('opening').hidden=true
         readyRoute(raw,save)
       }
     }catch{
@@ -465,6 +479,7 @@ const readyOrders=(()=>{
       if(!confirm('Discard this ready-hall order? Engineering progress and saved invitations stay here.'))return
       try{
         if(!await replace(raw,null)){status.textContent=changed;return}
+        if(onDiscard){onDiscard();return}
         if(!box.isConnected || el('desk').hidden)return
         sourcing()
         el('orderCard').textContent='Order discarded.'
@@ -477,7 +492,7 @@ const readyOrders=(()=>{
       if(!get('orderStatus'))get('body').insertAdjacentHTML('afterend','<p class="note" role="status" id="orderStatus"></p>')
       get('orderStatus').textContent=message
     }
-    const savedNote='Saved in this browser · Resume under CEO. Opening Hall 02 clears this order.'
+    const savedNote='Saved in this browser · Resume on the homepage. Opening Hall 02 clears this order.'
     async function commit(next,done){
       const actions=get('actions')
       actions.replaceChildren()
@@ -514,7 +529,7 @@ const readyOrders=(()=>{
         }catch{notice(unavailable);return}
         body.insertAdjacentHTML('beforeend','<label class="policy"><input id="saveOrder" type="checkbox" autocomplete="off">'+
           '<span>Save my purchase and each decision through Kite’s first payment in this browser.</span></label>'+
-          '<p class="note">One unranked order. Saving starts when you buy servers and ends when you open Hall 02. Resume or discard under CEO.</p>')
+          '<p class="note">One unranked order. Saving starts when you buy servers and ends when you open Hall 02. Resume or discard on the homepage.</p>')
       },
       select(){
         this.enabled=!!get('saveOrder')?.checked
@@ -556,7 +571,7 @@ function sourcing(){
   readyOrders.list()
   el('readyRoute').onclick=()=>readyRoute()
   el('customRoute').onclick=bid
-  action('Return to role selection',()=>{el('desk').hidden=true;el('opening').hidden=false;el('kiteTitle').focus({preventScroll:true});window.scrollTo(0,0)})
+  action('Return to role selection',()=>{el('desk').hidden=true;el('opening').hidden=false;el('openKite').click()})
 }
 function readyRoute(raw=null,saved=null){
   const mount=el('supply')
