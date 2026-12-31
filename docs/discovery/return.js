@@ -97,14 +97,18 @@ const invitation=(()=>{
     const status=box.querySelector('[role=status]')
     button.onclick=async()=>{
       button.disabled=true
+      status.textContent='Saving… Keep this tab open until you see confirmation.'
       try{
         const raw=encode(f,full,Date.now())
         const restored=decode(raw)
         for(const field of ['closing','credit','floor','paidIn','month'])check(restored.f[field]===f[field])
         check(restored.b.collected===b.collected && restored.b.outstanding===b.outstanding)
-        status.textContent=await write(null,raw)
-          ? 'Saved. Return to the homepage to continue Northstar.'
-          : 'A save already exists. Keep playing here or delete the earlier invitation on the homepage in another tab first.'
+        if(await write(null,raw)){
+          status.textContent='Saved. Return to the homepage to continue Northstar.'
+          button.textContent='Invitation saved'
+          return
+        }
+        status.textContent='A save already exists. Keep playing here or delete the earlier invitation on the homepage in another tab first.'
       }catch{
         status.textContent='Could not save in this browser. You can keep playing in this tab.'
       }
@@ -125,7 +129,7 @@ const invitation=(()=>{
     try{
       const data=decode(raw)
       card.querySelector('h2').textContent='Northstar Compute · '+dollars(data.f.closing)+' in the bank'
-      card.querySelector('p').textContent='256 GPUs serving Kite · Lumen invited a '+data.nodes+'-server plan · '+new Date(data.s.at).toLocaleString()
+      card.querySelector('p').textContent='256 GPUs serving Kite · Lumen Weather · '+data.nodes+'-server invitation · '+new Date(data.s.at).toLocaleString()
       actions.innerHTML='<button id="resumeInvite">Continue Northstar →</button>'
       el('resumeInvite').onclick=()=>{
         try{if(read()!==raw){status.textContent=changed;return}}catch{status.textContent=unavailable;return}
