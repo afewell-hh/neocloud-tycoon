@@ -9,6 +9,7 @@
   function receipt(){
     const button=get('openKite')
     const underway=foundation()
+    const saved=typeof hasOrderSave==='function'&&hasOrderSave()
     intro.innerHTML=underway?(reviewed()?'Kite is connected.<br><em>Plan your growth.</em>':'32 servers installed.<br><em>Operate the fabric.</em>'):original[0]
     story.innerHTML=underway?(reviewed()?'All 256 GPUs in Hall 01 are committed to Kite. Explore what serving a second customer would take.':'Professional Services handed over Hall 01. Your next responsibility is Kite’s access and isolation. Continue the Hedgehog operations path.'):original[1]
     get('kiteTitle').textContent=underway?'Kite Robotics · Your first deal':'Can you deliver 32 servers?'
@@ -23,9 +24,19 @@
       'Both practice steps are recorded. Explore an expansion proposal or revisit your engineering path.':
       foundation()?'Your team installed 32 servers. Pick up the Hedgehog operations path and verify service for Kite.':
       'Follow a GPU to the switch as Professional Services builds the hall. Then operate the Hedgehog fabric and connect Kite.'
-    get('kiteBrief').querySelector('dt').textContent=underway?'At founding':'Installed'
-    get('kiteBrief').querySelectorAll('dt')[1].textContent=underway?'Starting cash':'In the bank'
-    get('kiteBrief').querySelectorAll('dt')[3].textContent=underway?'Opening rent':'Rent collected'
+    if(saved){
+      if(!underway){
+        intro.innerHTML='Back at Northstar.<br><em>Check the Kite deal.</em>'
+        story.textContent='This browser has a ready-hall order on file. Choose CEO to check it before starting another purchase.'
+        button.textContent='Review the Kite deal →'
+        get('kiteTitle').textContent='Kite Robotics · Your first deal'
+      }
+      get('startCEO').querySelector('small').textContent='CEO · Check saved order'
+    }
+    const founding=saved||underway
+    get('kiteBrief').querySelector('dt').textContent=founding?'At founding':'Installed'
+    get('kiteBrief').querySelectorAll('dt')[1].textContent=founding?'Starting cash':'In the bank'
+    get('kiteBrief').querySelectorAll('dt')[3].textContent=founding?'Opening rent':'Rent collected'
   }
   function brief(show){
     get('kitePitch').hidden=show
@@ -79,6 +90,7 @@
   function sync(){receipt();growth()}
   window.addEventListener('pageshow',sync)
   window.addEventListener('storage',sync)
+  window.addEventListener('ready-order-changed',receipt)
   window.addEventListener('hashchange',growth)
   sync()
   get('openKite').disabled=false

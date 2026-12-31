@@ -59,7 +59,11 @@ test('Missing, stale and extra content each fail closed',t=>{
 test('The parity edition has all 101 original release paths',()=>{
   const prior=require('../app/releases/f72c365.json')
   assert.equal(Object.keys(prior).length,101)
-  for(const [name,sha] of Object.entries(prior)){
-    if(!name.startsWith('engineering/')) assert.equal(manifest[name],sha,name)
-  }
+  const campaign=files=>Object.keys(files).filter(key=>!key.startsWith('engineering/')).sort()
+  assert.deepEqual(campaign(manifest),campaign(prior))
+  const changed=campaign(prior).filter(name=>manifest[name]!==prior[name])
+  assert.deepEqual(changed,['guide.html','index.html','kite-start.js','supply.js'])
+  const home=fs.readFileSync(path.join(__dirname,'../app/site/index.html'),'utf8')
+  assert.match(home,/supply\.js\?v=kite51/)
+  assert.match(home,/kite-start\.js\?v=51/)
 })
