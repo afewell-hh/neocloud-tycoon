@@ -65,6 +65,14 @@ for(const width of [320,390,1366]) test('from role choice through the second pit
     assert.match(await p.innerText('#heading'),reserveSlot?/32 nodes/:/8 nodes/)
     assert.equal(await p.textContent('#position .bank'),bank)
     assert.ok((await p.textContent('#funding')).includes(bank))
+    if(reserveSlot){
+      await p.locator('#links').selectOption('16')
+      await p.locator('#cages').selectOption('64')
+      assert.match(await p.textContent('#proposal'),/Needed incl. floor/)
+      const required=await p.locator('#assessment .row strong').first().innerText()
+      assert.ok((await p.textContent('#proposal')).includes(required))
+      await fits()
+    }
   }
   await start(.99)
   await hall(2)

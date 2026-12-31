@@ -48,7 +48,7 @@ index dc09fec..d003193 100644
 -el('startCEO').onclick=bid
 +el('startCEO').onclick=sourcing
 diff --git a/dashboard.js b/dashboard.js
-index 83638cb..76a1311 100644
+index 83638cb..a25529b 100644
 --- a/dashboard.js
 +++ b/dashboard.js
 @@ -10,2 +10,2 @@ function companyBoard({run,start,settlement,declined,field=false}){
@@ -59,6 +59,13 @@ index 83638cb..76a1311 100644
 @@ -27 +27 @@ function companyBoard({run,start,settlement,declined,field=false}){
 -    ${settlement?line('Above floor',dollars(cash-settlement.floor))+line('Kite owes',dollars(receipt.outstanding))+line('Supplier credit',dollars(settlement.credit)):''}
 +    ${settlement?line('Above floor',dollars(cash-settlement.floor))+line('Kite owes',dollars(receipt?.outstanding??settlement.delivery.outstanding))+line('Supplier credit',dollars(settlement.credit)):''}
+@@ -37 +37,2 @@ function draftBoard(nodes,status,stake=null,plan=null,runway=null){
+-  const cashLabel=plan?.cash<0?'Purchase shortfall':'Cash after purchase'
++  const short=plan && !runway && plan.margin<0
++  const cashLabel=short?'Needed incl. floor + startup':plan?.cash<0?'Equipment only · before reserves':'Cash after purchase'
+@@ -45 +46 @@ function draftBoard(nodes,status,stake=null,plan=null,runway=null){
+-    ${plan?line(cashLabel,dollars(Math.abs(plan.cash)))+line('Founder if funded',(100-stake)+'%')+
++    ${plan?line(cashLabel,dollars(Math.abs(short?plan.margin:plan.cash)))+line('Founder if funded',(100-stake)+'%')+
 diff --git a/guide.html b/guide.html
 index f83031e..e621f1a 100644
 --- a/guide.html
