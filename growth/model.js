@@ -17,7 +17,7 @@ function fundingCheck({bank,quote,floor,buffer,choice,transfer,fee=0}) {
   const usable=balance-restricted
   const after=usable-quote-fee
   const margin=after-floor-buffer
-  return {advance,balance,restricted,usable,serviceOwed,requested,eligible,after,margin,ready:margin>=0}
+  return {bank,quote,fee,advance,balance,restricted,usable,serviceOwed,requested,eligible,after,margin,ready:margin>=0}
 }
 
 // One hypothetical period per rehearsal. Funding already includes the advance
@@ -54,6 +54,23 @@ fundingCheck.firstBill=function(funding,seek,hours){
     get projectedMargin(){return projectedBank()-target},
     get bank(){return opening+received-refunded},
     get received(){return received},
+    // Rebuild the trail from this rehearsal. Credit changes obligations only.
+    get cashSummary(){
+      if(!issued)return null
+      const {bank,advance,balance,quote,fee}=funding
+      const events=[
+        {kind:'kite',change:null,bank},
+        {kind:'advance',change:advance,bank:balance},
+        {kind:'equipment',change:-quote,bank:balance-quote}
+      ]
+      if(fee)events.push({kind:'installation',change:-fee,bank:opening})
+      events.push({kind:'usage',change:0,bank:opening})
+      if(received)events.push({kind:'collection',change:received,bank:this.bank})
+      if(refunded)events.push({kind:'refund',change:-refunded,bank:this.bank})
+      const invoice=due-received
+      const projection=invoice?this.bank+invoice:this.refundDue?this.projectedBank:null
+      return {events,credit:this.owed,invoice,refund:this.refundDue,projection}
+    },
     issue(amount){
       if(issued)throw Error('Statement already issued')
       issued=amount===due
