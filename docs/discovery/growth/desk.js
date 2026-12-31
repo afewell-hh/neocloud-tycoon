@@ -78,6 +78,11 @@
         (seek?'Board review requested. Both reserves are covered with '+usd(f.margin)+' to spare. Test an installation overrun before committing.':
           'Order held. The quote fits with '+usd(f.margin)+' to spare, but waiting risks losing that price. Confirm installation costs and ask for an extension.'):
         (seek?'Approval blocked. Order held. ':'Order held. ')+short
+      // A different settlement time cannot pay for an overrun on its own.
+      if(!f.ready && f.usable===bank){
+        const released=fundingCheck({bank,fee,quote,buffer,floor:readyFloor,choice:'advance',transfer:'released'})
+        if(!released.ready)answer.textContent+=' Even with the full $150,000 available by noon, you still need to cut costs or raise another '+usd(-released.margin)+'.'
+      }
       if(f.serviceOwed)answer.textContent+=' You still owe Lumen '+usd(f.serviceOwed)+' in service.'
       answer.textContent+=' No order placed.'
       answer.hidden=false

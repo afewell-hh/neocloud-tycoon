@@ -67,6 +67,12 @@ for(const width of [320,390,1366]){
     await p.locator('#fee').press('End')
     assert.match(await p.innerText('#result'),/9,125.98 short/)
     assert.equal(await p.isVisible('#answer'),false)
+    await p.selectOption('#when','held')
+    for(const button of ['#hold','#decide']){
+      await p.locator(button).press('Enter')
+      assert.match(await p.innerText('#answer'),/159,125.98 short.*still.*9,125.98.*owe Lumen/s)
+    }
+    await p.selectOption('#when','paid')
     await p.click('main > details summary')
     assert.match(await p.innerText('main > details'),/includes the extra installation cost you select/)
     assert.match(await p.innerText('#bridge'),/Extra installation.*?20,000.00/s)
