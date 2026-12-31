@@ -23,6 +23,7 @@ for(const width of [320,390,1366]) test('from role choice through the second pit
   const start=async random=>{
     await p.goto(base)
     await p.evaluate(r=>Math.random=()=>r,random)
+    if(process.env.ROUTE_URL)await press('#openKite')
     await press('#startCEO')
     await press('#readyRoute')
   }

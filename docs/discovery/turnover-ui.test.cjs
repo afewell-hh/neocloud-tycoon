@@ -15,7 +15,7 @@ for(const width of [320,390,1366]){
     t.after(async()=>{await ctx.close();assert.deepEqual(errors,[])})
     ctx.setDefaultTimeout(6000)
     const p=await ctx.newPage()
-    await p.goto(home)
+    await p.goto(process.env.ROUTE_URL?new URL('practice.html',home).href:home)
     return p
   }
   const fit=async p=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
@@ -81,6 +81,7 @@ for(const width of [320,390,1366]){
     assert.equal(await p.innerText('#result'),before)
     await q.close()
     await p.click('a.brand')
+    if(process.env.ROUTE_URL)await p.click('#galleryLink')
     await p.click('a[href="turnover/engineer/index.html"]')
     await p.click('#ceo')
     await p.waitForSelector('#risk')
@@ -88,6 +89,13 @@ for(const width of [320,390,1366]){
     await p.waitForSelector('#average')
     assert.match(await p.getAttribute('a[href*="turnover"]','href'),/turnover/)
     await p.click('#exit')
+    if(process.env.ROUTE_URL){
+      await p.click('#openKite')
+      await p.click('#startCEO')
+      await p.waitForSelector('#readyRoute')
+      assert.equal(await p.locator('#task a[href*="turnover"]').count(),0)
+      return
+    }
     await p.click('#startCEO')
     assert.equal(await p.getAttribute('#task a[href*="turnover"]','href'),'turnover/index.html')
   })

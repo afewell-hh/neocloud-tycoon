@@ -67,6 +67,7 @@ for(const width of [320,1366])test('company card, Lumen isolation and reset '+wi
   const p=await player(t,width)
   await p.evaluate(()=>Math.random=()=>.1)
   const press=s=>p.locator(s).press('Enter')
+  if(process.env.ROUTE_URL)await press('#openKite')
   await press('#startCEO')
   assert.ok(await p.isHidden('#poolCard'))
   await press('#readyRoute')
@@ -98,8 +99,10 @@ for(const width of [320,1366])test('company card, Lumen isolation and reset '+wi
 })
 test('home and Lark desk open the same board',async t=>{
   const p=await player(t,390)
+  if(process.env.ROUTE_URL)await p.click('#galleryLink')
   await p.click('#poolHome')
   await p.click('#poolClose')
+  if(process.env.ROUTE_URL)await p.click('#galleryLink')
   await p.click('a[href="turnover/index.html"]')
   await p.click('a[href*="#operations"]')
   await p.waitForSelector('#opTeam')
@@ -112,9 +115,16 @@ test('returning from the leasing desk cannot lose an early CEO click',async t=>{
   await p.route('**/campaign.js*',async route=>{await gate;await route.continue()})
   const homeward=p.click('#exit')
   try{
-    await p.waitForSelector('#startCEO')
+    await p.waitForSelector('#startCEO',{state:'attached'})
     assert.ok(await p.isDisabled('#startCEO'))
   }finally{resume();await homeward}
+  if(process.env.ROUTE_URL){
+    await p.click('#openKite')
+    await p.click('#startCEO')
+    await p.waitForSelector('#readyRoute')
+    assert.equal(await p.locator('#tryMarket').count(),0)
+    return
+  }
   await p.click('#startCEO')
   await p.waitForSelector('#task a[href*="turnover"]')
 })

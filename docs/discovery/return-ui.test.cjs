@@ -37,6 +37,7 @@ async function player(t,width){
 async function reach(p,ready,full,fail=false){
   const click=s=>p.locator(s).press('Enter')
   const desk=n=>click('#next button:nth-child('+n+')')
+  if(process.env.ROUTE_URL)await click('#openKite')
   await click('#startCEO')
   if(ready){
     await click('#readyRoute')
@@ -98,7 +99,7 @@ test('declined pitch cannot save, damaged save is inert and deletion is scoped',
   await p.waitForSelector('#returnCard',{state:'hidden'})
   assert.equal(await saved(p),null)
   assert.equal(await p.evaluate(()=>localStorage.getItem('other')),'keep')
-  assert.ok(await p.isVisible('#startCEO'))
+  assert.ok(await p.isVisible(process.env.ROUTE_URL?'#openKite':'#startCEO'))
 })
 test('two open tabs cannot replace each other and stale resume is refused',async t=>{
   const p=await player(t,390)
