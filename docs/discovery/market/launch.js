@@ -7,6 +7,7 @@ function marketPreview(){
   button.onclick=()=>{
     if(dialog.open)return
     const frame=document.createElement('iframe')
+    frame.name='northstar-leasing'
     frame.title='Northstar leasing desk'
     frame.src='market/index.html'
     dialog.onclose=()=>frame.remove()

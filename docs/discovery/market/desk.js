@@ -95,11 +95,11 @@ for(const id of ['sell','wait'])$(id).onclick=()=>{
 }
 $('chance').oninput=preview
 for(const r of document.querySelectorAll('[name=start]'))r.onchange=preview
-if(window.parent!==window && window.frameElement?.closest('dialog')){
+if(window.parent!==window && window.name==='northstar-leasing'){
   $('exit').hidden=true
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape')
-      window.frameElement.closest('dialog')?.close()
+      window.frameElement?.closest('dialog')?.close()
   })
 }
 reset()
