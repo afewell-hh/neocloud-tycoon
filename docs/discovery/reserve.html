@@ -307,17 +307,19 @@ function books(order,stage){
 }
 </script>
 <script>
-const el=id=>document.getElementById(id)
+function playHall(root,chapter){
+const el=id=>root.getElementById(id)
 const usd=v=>(v<0?'−':'')+'$'+Math.abs(v).toLocaleString('en-US')
 const millions=v=>(v<0?'−':'')+'$'+(Math.abs(v)/1e6).toFixed(1)+'M'
 const names=['$19M spot','$21M spot','Sold out']
-let plan, index, auto, outcome, lastClick
+let plan, index, auto, outcome, lastClick, operator
 function screen({title,lead,stage,clock,stock,mode,ask,body,cash=opening,hosts=0},focus=true){
   for(const [id,value] of Object.entries({title,lead,stage,clock,stock,ask,hosts,
     spent:usd(opening-cash),cash:usd(cash)}))el(id).textContent=value
   el('hall').classList.remove('service')
   el('summary').hidden=false
-  el('phase').textContent='CEO practice · 32 hosts'
+  el('phase').textContent=chapter?'Northstar · Ready hall':'CEO practice · 32 hosts'
+  if(chapter)chapter.progress(plan,outcome,phase)
   el('meter').hidden=el('serviceLedger').hidden=true
   el('hall').dataset.mode=mode
   el('hall').classList.toggle('compact',!!plan)
@@ -355,9 +357,10 @@ function begin(focus=true){
     body:'<p>Pay <strong>$500,000 today</strong> for the right to buy at <strong>$20M tomorrow</strong>. The fee is nonrefundable and separate from the price. You can still shop for a cheaper block.</p>'+
       '<div class="odds"><div class="subtag">Tomorrow’s spot market · Fictional odds</div><div aria-hidden="true" class="rail"><span style="flex:6;background:var(--mint)"></span><span style="flex:3;background:var(--sky)"></span><span style="flex:1;background:var(--gold)"></span></div>'+
       '<div class="key"><span><b class="highlight">60%</b> $19M</span><span><b style="color:var(--sky)">30%</b> $21M</span><span><b class="gold">10%</b> Sold out</span></div></div>'+
-      '<p class="note">Spot prices appear at 08:00 UTC. Buy before noon tomorrow or lose Kite’s contract. Practice only. No campaign cash moves.</p>'},focus)
+      '<p class="note">Spot prices appear at 08:00 UTC. Buy before noon tomorrow or lose Kite’s contract. '+(chapter?'This order sets your company balance for the rest of this run.':'Practice only. No campaign cash moves.')+'</p>'},focus)
   action('Reserve for $500,000',()=>prepare(true))
   action('Wait for the spot market',()=>prepare(false))
+  if(chapter)action('Back to sourcing',chapter.back)
 }
 function prepare(held){
   plan=choose(held)
@@ -406,7 +409,8 @@ function finish(command){
     action('Delegate the checks to the crew',()=>service('crew'))
   }
   action('Compare both choices',()=>{box.focus();box.scrollIntoView({block:'start'})},!bought)
-  action('Play another round',()=>begin())
+  if(!chapter)action('Play another round',()=>begin())
+  else if(!bought)action('Start a new run',()=>location.reload())
   box.hidden=false
   box.innerHTML='<div class="tag">Decision review</div><h2>What if you had chosen differently?</h2><p>The table holds the original odds fixed. Compare both starting choices using the cheapest available purchase at 08:00. These are projected project gains, including the fee where applicable.</p>'+
     '<table><thead><tr><th>Spot market</th><th>Reserve</th><th>Wait</th></tr></thead><tbody>'+
@@ -437,6 +441,7 @@ const money=cents=>(cents/100).toLocaleString('en-US',{style:'currency',currency
 const line=(label,value)=>'<div class="row"><span>'+label+'</span><b>'+value+'</b></div>'
 function service(step){
   phase=move(outcome,phase,step)
+  if(step==='crew'||step==='read')operator=step
   const book=books(outcome,phase)
   const {frame,bank,rate,serving}=book
   const bill=snapshots[0]
@@ -466,7 +471,7 @@ function service(step){
   }else if(phase==='active'){
     title='All 256 GPUs are earning rent.'
     clock='Service begins · Hour 0'
-    lead='Kite signed. You own the same 32 servers you purchased, and the first rental period starts now.'
+    lead=chapter?'Kite signed at the end of month 2. Service starts in month 3 and runs through month 36.':'Kite signed. You own the same 32 servers you purchased, and the first rental period starts now.'
     ask='What will Kite owe?'
     body=line('Contract price','$8.50 / GPU-hour')+line('Billable share','85%')+line('One host · 8 GPUs',money(bill.hostRate)+'/h')+line('730 hours without credits',money(bill.gross))+
       '<p>The billing share is fixed by this fictional contract. Actual GPU activity can vary.</p><p class="note">At close, Northstar pays '+money(bill.expense)+' in operating costs even if Kite pays later.</p>'
@@ -490,7 +495,14 @@ function service(step){
     body=closed?invoice+'<p>Operating costs of '+money(frame.expense)+' left the bank. The invoice is still unpaid.</p><details><summary>Reconcile cash since purchase</summary>'+bridge+'</details>':
       bridge+'<details><summary>Trace the first invoice</summary>'+invoice+'</details>'
     body+='<p class="note">The $24M estimate covers the whole term after operations. Only money received or spent changes your balance.</p>'
-    if(closed){
+    if(chapter){
+      if(closed){
+        body+='<p>Kite pays one hour into month 4. Only then will the supplier open a new slot for Hall 02.</p>'
+        next('Advance one hour and collect payment','paid')
+      }else{
+        body+='<p>Lumen Weather needs another fleet. You can now reserve a production slot or keep your cash.</p>'
+      }
+    }else if(closed){
       body+='<p>Compare two possible bank reports one hour later.</p>'
       next('Payment clears','paid')
       next('Payment is still pending','pending',false)
@@ -504,7 +516,7 @@ function service(step){
   el('cash').textContent=money(bank)
   el('hall').classList.add('service')
   el('summary').hidden=true
-  el('phase').textContent='Northstar practice · '+(frame && phase!=='close'?'Next rental period':serving?'First rental period':'Tenant handover')
+  el('phase').textContent=(chapter?'Northstar · ':'Northstar practice · ')+(frame && phase!=='close'?'Next rental period':serving?'First rental period':'Tenant handover')
   el('meter').hidden=false
   el('meter').innerHTML='<div class="between"><span class="tag">Hall 01 · '+serving+' / 32 earning</span><b class="highlight">'+money(rate)+'/h</b></div>'+
     '<div class="bar" aria-hidden="true">'+Array.from({length:32},(_,i)=>{
@@ -514,10 +526,14 @@ function service(step){
   el('serviceLedger').hidden=false
   el('serviceLedger').innerHTML=line('Unbilled service',money(book.unbilled))+line('Invoice outstanding',money(book.due))
   for(const args of choices)follow(...args)
-  if(phase==='paid'||phase==='pending')action('Try another purchase',()=>begin())
+  if(chapter && phase==='paid'){
+    action('Plan Hall 02 with this balance',()=>chapter.continue({order:outcome,book,operator}),true)
+  }else if(!chapter && (phase==='paid'||phase==='pending'))action('Try another purchase',()=>begin())
 }
 
-el('reset').onclick=()=>begin()
-begin(false)
+if(!chapter)el('reset').onclick=()=>begin()
+begin(!!chapter)
+}
 </script>
+<script>playHall(document)</script>
 </html>
