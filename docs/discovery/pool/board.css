@@ -1,0 +1,61 @@
+#poolCard {background:#102b35}
+#poolCard small,#poolStatus {color:var(--ice)}
+#poolCard p {font-size:15px;margin:6px 0 12px}
+#poolOpen {font-size:15px;min-height:44px}
+#operations {
+  color:#ecf6ff;background:#0e1e2c;border:1px solid #40637c;border-radius:18px;
+  width:min(850px,96vw);max-width:96vw;max-height:94dvh;padding:0;
+  box-shadow:0 18px 80px #0009;overscroll-behavior:contain;overflow-wrap:anywhere;
+  --pad:clamp(14px,3vw,28px);font-variant-numeric:tabular-nums
+}
+#operations::backdrop {background:#030c16df}
+body:has(#operations[open]) {overflow:hidden}
+.op-nav,.op-line {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px}
+.op-nav {position:sticky;top:0;background:#102536;z-index:2;padding:8px var(--pad);border-bottom:1px solid var(--edge)}
+.op-nav small {color:var(--mint);flex:1;min-width:110px}
+#operations button {min-height:44px}
+#poolClose {padding:7px 12px;font-size:15px}
+#opContent {padding:var(--pad)}
+#operations h2 {font-size:clamp(24px,4vw,36px);outline:none}
+#operations h3 {font-size:clamp(19px,3vw,24px);line-height:1.15;margin:6px 0 10px;letter-spacing:-.02em}
+#operations p {margin:6px 0 12px}
+.op-stats,.op-pair {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.op-stats div {background:#152f42;padding:10px 12px;border-radius:10px}
+.op-stats b {display:block;font-size:clamp(19px,3vw,27px);letter-spacing:-.025em}
+.op-stats div:first-child b {color:var(--gold)}
+.op-stats div:last-child b {color:var(--mint)}
+.op-window {padding:8px 0 6px}
+.op-line span {color:var(--ice);font-size:15px}
+.op-hours {display:flex;gap:4px;margin:10px 0}
+.op-hours i {flex:1;text-align:center;padding:9px 0;background:#16423f;color:var(--mint);border-radius:5px;font:600 14px/1.4 ui-monospace,monospace}
+.op-hours i.pending {color:var(--ice);background:#16324a;border:1px dashed #517795}
+.op-hours i.lost {color:var(--gold);background:repeating-linear-gradient(125deg,#453227,#453227 5px,#382d2a 5px,#382d2a 10px)}
+.op-window p,.op-note {font-size:14px}
+.op-action {border-top:1px solid #385570;padding:16px 0 10px}
+.op-action small {color:var(--gold)}
+.op-pair {grid-template-columns:1fr 1fr;margin-bottom:0}
+.op-pair button {background:#173547;border-color:#438b91;color:var(--mint)}
+.op-pair span {display:block;color:#cae0ec;font-weight:400;font-size:14px;margin-top:4px}
+#opSign,#opAgain {background:var(--mint);color:#092323}
+#opEvidence:not(:empty){margin-top:16px;scroll-margin-top:85px}
+#opEvidence:focus {outline:0}
+#operations :focus-visible {scroll-margin-top:90px}
+@media(max-width:590px){
+  .op-pair {grid-template-columns:1fr}
+  .op-stats {gap:4px}
+  .op-stats div {padding:9px 5px}
+  .op-stats small {font-size:10px;letter-spacing:.2px}
+  .op-hours i {font-size:11px}
+  #operations {font-size:15px}
+  #operations .op-nav small {font-size:10px}
+}
+#poolBadge {display:block;font-size:14px;font-weight:450;color:var(--ice)}
+#companyBoard[open] #poolBadge {display:none}
+#opDecision:focus {outline:none}
+@media(max-width:590px){
+  .op-stats,.op-pair {margin:9px 0}
+  .op-window {padding:2px 0}
+  .op-action {padding-top:10px}
+  .op-pair button {padding:10px}
+  .op-pair span {margin-top:1px}
+}
