@@ -71,7 +71,8 @@
     if(!dialog.open)dialog.showModal()
   }
   get('growth').onclose=()=>{
-    if(location.hash==='#growth')history.replaceState(null,'',location.pathname+location.search)
+    // Back can queue a close event that arrives after Forward has reopened this dialog.
+    if(!get('growth').open&&location.hash==='#growth')history.replaceState(null,'',location.pathname+location.search)
   }
   function sync(){receipt();growth()}
   window.addEventListener('pageshow',sync)

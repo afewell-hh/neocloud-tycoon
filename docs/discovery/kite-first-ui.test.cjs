@@ -81,6 +81,10 @@ for(const width of [320,1280]){
     assert(await p.locator('#startEngineer').isVisible())
     await p.goForward()
     await p.locator('#share').waitFor()
+    // Reproduce a delayed close event from the previous history entry.
+    await p.locator('#growth').dispatchEvent('close')
+    assert.equal(p.url(),url+'#growth')
+    assert(await p.locator('#share').isVisible())
     assert.deepEqual(await data(p),before)
     assert.equal(before['company.cash'],'untouched')
   })
