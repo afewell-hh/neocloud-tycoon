@@ -1,33 +1,17 @@
-// Executable proposal for a future ready-hall save. No browser persistence or new game route.
+// Test the exact replay used by the campaign renderer.
 const {test} = require('node:test')
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const vm = require('node:vm')
 const html=fs.readFileSync(require.resolve('../docs/discovery/reserve.html'),'utf8')
 const terms=html.match(/<script id="terms">([\s\S]*?)<\/script>/)[1]
-const {choose,result,move,books}=vm.runInNewContext(terms+';({choose,result,move,books})')
-const version='ready-hall/1'
-
-function replay(save) {
-  assert.deepEqual(Object.keys(save).sort(),['command','edition','held','market','steps'])
-  assert.equal(save.edition,version)
-  assert(['auto','exercise','spot','expire'].includes(save.command))
-  const order=result(choose(save.held),save.market,save.command)
-  assert(Array.isArray(save.steps) && save.steps.length<=7)
-  if(!order.hosts) {
-    assert.equal(save.steps.length,0)
-    return {stage:'missed',bank:order.cash*100}
-  }
-  let stage='held'
-  for (const action of save.steps) {
-    assert(['crew','read','submit','match','sign','report','close','paid'].includes(action))
-    stage=move(order,stage,action)
-  }
-  const {bank,due,unbilled}=books(order,stage)
-  return {stage,bank,due,unbilled}
+const replayOrder=vm.runInNewContext(terms+';replayOrder')
+function replay(save){
+  const {phase,book:{bank,due,unbilled}}=replayOrder(save)
+  return {stage:phase,bank,due,unbilled}
 }
 
-const input={edition:version,held:true,market:0,command:'auto',steps:[]}
+const input={edition:'ready-hall/1',id:'a9b152cf-1c36-42fc-84f0-917bb8c35a1b',held:true,market:0,command:'auto',steps:[]}
 test('Replay original purchase and service decisions once, without a new price draw',()=>{
   const steps=['read','submit','match','sign','report','close','paid']
   assert.equal(replay(input).bank,550000000)
@@ -39,12 +23,18 @@ test('Replay original purchase and service decisions once, without a new price d
     for(let i=0;i<2;i++)assert.deepEqual(replay(JSON.parse(saved)),expected)
   }
   assert.equal(replay({...input,market:2}).bank,450000000)
-  assert.equal(replay({...input,market:2,held:false}).stage,'missed')
+  assert.throws(()=>replay({...input,market:2,held:false}))
+  for(const command of ['exercise','spot']){
+    const state=replayOrder({...input,command,steps:['read','submit']})
+    assert.equal(state.order.action,command)
+    assert.equal(state.operator,'read')
+    assert.equal(state.phase,'hold')
+  }
 })
 test('Reject a forged balance, unsupported edition, skipped signing or practice branch',()=>{
   const closed=['crew','sign','report','close']
   for(const invalid of [
-    {edition:'other'}, {market:3}, {command:'unknown'}, {bank:644887402},
+    {edition:'other'}, {id:null}, {steps:[['crew']]}, {phase:'paid'}, {held:1}, {market:3}, {command:'unknown'}, {bank:644887402},
     {steps:['paid']}, {steps:['crew','report']}, {steps:[...closed,'pending']},
     {steps:[...closed,'paid','paid']}, {steps:[...closed,'paid','comparePending']},
     {command:'expire',steps:['crew']}, {held:false,command:'exercise'}

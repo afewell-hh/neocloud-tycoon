@@ -305,6 +305,23 @@ function books(order,stage){
   return {bank:order.cash*100+(frame?.cash??0),rate:hostRate*serving,serving,
     due:frame?.due??0,unbilled:frame?.unbilled??(stage==='loss'?hostRate*hosts:0),frame}
 }
+// The campaign stores purchase inputs and decisions only. Classroom comparisons
+// branch off at close and cannot appear in a campaign history.
+function replayOrder(save){
+  if(!save || Object.keys(save).sort().join('|')!=='command|edition|held|id|market|steps' ||
+     save.edition!=='ready-hall/1' || typeof save.id!=='string' || !/^[a-f0-9-]{36}$/.test(save.id) ||
+     !['auto','exercise','spot'].includes(save.command) ||
+     !Array.isArray(save.steps) || save.steps.length>7)throw Error('Unsupported order')
+  const plan=choose(save.held)
+  const order=result(plan,save.market,save.command)
+  if(!order.hosts)throw Error('No purchase')
+  let phase='held'
+  for(const step of save.steps){
+    if(!['crew','read','submit','match','sign','report','close','paid'].includes(step))throw Error('Unknown decision')
+    phase=move(order,phase,step)
+  }
+  return {plan,order,phase,operator:save.steps[0],book:books(order,phase)}
+}
 </script>
 <script>
 function playHall(root,chapter){
@@ -361,8 +378,10 @@ function begin(focus=true){
   action('Reserve for $500,000',()=>prepare(true))
   action('Wait for the spot market',()=>prepare(false))
   if(chapter)action('Back to sourcing',chapter.back)
+  chapter?.slot?.offer(el('body'))
 }
 function prepare(held){
+  chapter?.slot?.select()
   plan=choose(held)
   screen({title:held?'Your block is held.':'You kept the cash.',
     lead:held?'You paid $500,000. You have the right to buy this hall for $20M. No servers have changed hands.':'You paid no fee and have no guaranteed capacity. Tomorrow’s second supplier is your only route to Kite.',
@@ -391,6 +410,12 @@ function reveal(standing){
 }
 function finish(command){
   outcome=result(plan,index,command)
+  if(outcome.hosts && chapter?.slot?.enabled){
+    return chapter.slot.purchase(plan.held,index,command,()=>showPurchase(command))
+  }
+  showPurchase(command)
+}
+function showPurchase(command){
   const bought=outcome.hosts>0
   const missed=command==='expire' && (plan.held||market[index]!==null)
   const why=bought?(outcome.action==='exercise'?'You bought the reserved hall.':'You bought from the spot supplier.'):(missed?'The buying window closed.':'There were no spot servers left.')
@@ -440,9 +465,23 @@ let phase
 const money=cents=>(cents/100).toLocaleString('en-US',{style:'currency',currency:'USD'})
 const line=(label,value)=>'<div class="row"><span>'+label+'</span><b>'+value+'</b></div>'
 function service(step){
+  if(chapter?.slot?.enabled)return chapter.slot.advance(step,restore)
   phase=move(outcome,phase,step)
   if(step==='crew'||step==='read')operator=step
-  const book=books(outcome,phase)
+  showService(books(outcome,phase))
+}
+function restore(save){
+  const state=replayOrder(save)
+  plan=state.plan
+  outcome=state.order
+  index=save.market
+  auto=save.command==='auto'
+  phase=state.phase
+  operator=state.operator
+  if(phase==='held')showPurchase(save.command)
+  else showService(state.book)
+}
+function showService(book){
   const {frame,bank,rate,serving}=book
   const bill=snapshots[0]
   const follow=(label,next,primary=true)=>action(label,()=>service(next),primary)
@@ -461,7 +500,7 @@ function service(step){
     next('Get the record for request 82','match')
     if(!hold)next('Submit the timeout as proof','submit',false)
   }else if(phase==='verified'){
-    const crew=step==='crew'
+    const crew=operator==='crew'
     title='Kite can review the handover.'
     clock=crew?'Operations · Delegated report':'Engineering · Evidence matched'
     lead=crew?'The installation crew completed the tenant checks under the original purchase. You owe no extra fee.':'The team found the matching policy record. It explains why the outside test timed out.'
@@ -532,7 +571,10 @@ function service(step){
 }
 
 if(!chapter)el('reset').onclick=()=>begin()
-begin(!!chapter)
+if(chapter?.slot?.saved){
+  restore(chapter.slot.saved)
+  chapter.slot.resumed()
+}else begin(!!chapter)
 }
 </script>
 <script>playHall(document)</script>

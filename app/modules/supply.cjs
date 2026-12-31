@@ -19,7 +19,7 @@ module.exports=function render(read){
     'const hallRules=(()=>{',section('script id="terms"'),runner[1],
     'function openReadyHall(root,chapter){',
     'root.innerHTML='+JSON.stringify(markup),'playHall(root,chapter)','}',
-    'return {choose,result,books,market,strike,openReadyHall}})()',
+    'return {choose,result,books,market,strike,replayOrder,openReadyHall}})()',
     'const openReadyHall=hallRules.openReadyHall',
     read('docs/discovery/route-finance.js'),
     read('app/modules/sourcing.js')
