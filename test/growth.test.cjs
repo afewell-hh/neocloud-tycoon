@@ -166,3 +166,50 @@ test('Forecast accounts for installation and treats equality as covered under ei
     assert.equal(bill.forecast(true),true)
   }
 })
+
+test('Cash trail starts with supplied Kite cash and counts only cleared transfers',()=>{
+  for(const hours of [24000,30000,36000]){
+    const funding=run('advance','released',{fee:1050000})
+    const bill=assess.firstBill(funding,true,hours)
+    assert.equal(bill.cashSummary,null)
+    assert.equal(bill.issue(bill.charge),false)
+    assert.equal(bill.cashSummary,null)
+    bill.issue(hours===36000?3000000:0)
+    const events=[
+      {kind:'kite',change:null,bank:644887402},
+      {kind:'advance',change:15000000,bank:659887402},
+      {kind:'equipment',change:-548800000,bank:111087402},
+      {kind:'installation',change:-1050000,bank:110037402},
+      {kind:'usage',change:0,bank:110037402}
+    ]
+    const summary=bill.cashSummary
+    assert.deepEqual(summary.events,events)
+    assert.equal(summary.credit,hours===24000?3000000:0)
+    assert.equal(summary.invoice,hours===36000?3000000:0)
+    assert.equal(summary.refund,0)
+    assert.equal(summary.projection,hours===36000?113037402:null)
+    if(hours===36000){
+      bill.settle()
+      events.push({kind:'collection',change:3000000,bank:113037402})
+      assert.deepEqual(bill.cashSummary,{events,credit:0,invoice:0,refund:0,projection:null})
+      assert.equal(summary.events.length,5)
+    }
+  }
+})
+
+test('A refund replaces credit, previews one debit, then disappears on replay',()=>{
+  const bill=assess.firstBill(run('advance','paid'),true,24000)
+  bill.issue(0)
+  const original=bill.cashSummary
+  assert.deepEqual(original.events.map(e=>e.kind),['kite','advance','equipment','usage'])
+  bill.switchTerm('return')
+  const pending={...original,credit:0,refund:3000000,projection:108087402}
+  assert.deepEqual(bill.cashSummary,pending)
+  bill.forecast(false)
+  assert.deepEqual(bill.cashSummary,pending)
+  bill.clearRefund()
+  assert.deepEqual(bill.cashSummary,{...original,credit:0,
+    events:[...original.events,{kind:'refund',change:-3000000,bank:108087402}]})
+  bill.switchTerm('carry')
+  assert.deepEqual(bill.cashSummary,original)
+})

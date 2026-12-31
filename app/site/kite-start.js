@@ -6,13 +6,20 @@
   const intro=get('kitePitch').querySelector('h1')
   const story=get('kitePitch').querySelector('p')
   const original=[intro.innerHTML,story.innerHTML]
+  const briefPanel=get('kiteBrief')
+  const terms=briefPanel.querySelector('dl')
+  const openingTerms=terms.innerHTML
+  const description=briefPanel.querySelector('p')
+  const offer=description.textContent
+  const question=briefPanel.querySelector('h2')
+  const openingQuestion=question.textContent
   function receipt(){
     const button=get('openKite')
     const underway=foundation()
     const saved=hasOrderSave()
     const returning=saved||!get('savedInvite').hidden
-    intro.innerHTML=underway?(reviewed()?'Kite is connected.<br><em>Plan your growth.</em>':'32 servers installed.<br><em>Operate the fabric.</em>'):original[0]
-    story.innerHTML=underway?(reviewed()?'All 256 GPUs in Hall 01 are committed to Kite. Explore what serving a second customer would take.':'Professional Services handed over Hall 01. Your next responsibility is Kite’s access and isolation. Continue the Hedgehog operations path.'):original[1]
+    intro.innerHTML=underway?(reviewed()?'Kite has Hall 01.<br><em>Plan your next move.</em>':'32 servers installed.<br><em>Operate the fabric.</em>'):original[0]
+    story.innerHTML=underway?(reviewed()?'All 256 GPUs are reserved. Take a maintenance ticket or explore what serving a second customer would take.':'Professional Services handed over Hall 01. Your next responsibility is Kite’s access and isolation. Continue the Hedgehog operations path.'):original[1]
     get('kiteTitle').textContent=underway?'Kite Robotics · Your first deal':'Can you deliver 32 servers?'
     get('startEngineer').querySelector('small').textContent=underway?'Engineer · Continue learning':'Engineer · Guided learning'
     get('startCEO').querySelector('small').textContent=underway?'CEO · Start a separate run':'CEO · Business simulation'
@@ -22,7 +29,7 @@
     if(reviewed())get('startEngineer').href='#growth'
     else get('startEngineer').href='engineering/'
     get('startEngineer').querySelector('span').textContent=reviewed()?
-      'Both practice steps are recorded. Explore an expansion proposal or revisit your engineering path.':
+      'Kite confirmed training resumed. Check a new maintenance ticket or explore expansion plans.':
       foundation()?'Your team installed 32 servers. Pick up the Hedgehog operations path and verify service for Kite.':
       'Follow a GPU to the switch as Professional Services builds the hall. Then operate the Hedgehog fabric and connect Kite.'
     if(returning && !underway){
@@ -34,10 +41,28 @@
       get('kiteTitle').textContent='Kite Robotics · Your first deal'
     }
     if(saved)get('startCEO').querySelector('small').textContent='CEO · Check saved order'
-    const founding=returning||underway
-    get('kiteBrief').querySelector('dt').textContent=founding?'At founding':'Installed'
-    get('kiteBrief').querySelectorAll('dt')[1].textContent=founding?'Starting cash':'In the bank'
-    get('kiteBrief').querySelectorAll('dt')[3].textContent=founding?'Opening rent':'Rent collected'
+    if(underway){
+      const confirmed=reviewed()
+      const practiced=read('practice.v1.shift')
+      const status=confirmed?'Confirmed':practiced?'Awaiting Kite':'Access pending'
+      get('kiteTitle').textContent='Hall 01 · Engineering progress'
+      description.textContent=confirmed?
+        'Kite confirmed training resumed on all 32 servers. Review a maintenance ticket or plan what Northstar could build next.':
+        practiced?'You completed the operations practice. Ask Kite whether training has resumed.':
+        'The installation team handed over the servers. Connect Kite and verify service before asking for confirmation.'
+      terms.innerHTML=`<div><dt>Installed</dt><dd>256 GPUs</dd></div><div><dt>B300 servers</dt><dd>32</dd></div><div><dt>Customer</dt><dd>Kite Robotics</dd></div><div><dt>Training</dt><dd>${status}</dd></div>`
+      question.textContent='Continue engineering or open a separate CEO run'
+    }else{
+      description.textContent=offer
+      question.textContent=openingQuestion
+      terms.innerHTML=openingTerms
+      if(returning){
+        const labels=terms.querySelectorAll('dt')
+        labels[0].textContent='At founding'
+        labels[1].textContent='Starting cash'
+        labels[3].textContent='Opening rent'
+      }
+    }
   }
   function brief(show){
     get('kitePitch').hidden=show
@@ -62,9 +87,15 @@
     }else{
       const cost=lumen.size({credit:0,closing:0,floor:0},false,32,4,0).equipment
       const usd=c=>'$'+(c/100).toLocaleString('en-US')
-      box.innerHTML=`<small>Engineering · Next chapter preview</small>
-        <h2 id="growthTitle">Kite has all 256 GPUs. Where can Northstar grow?</h2>
-        <p>Your handover and service restoration are recorded here. Kite needs every server in this hall. You can’t rent the same capacity twice.</p>
+      box.innerHTML=`<small>Northstar Compute · After handover</small>
+        <h2 id="growthTitle">Kite has all 256 GPUs. What’s next?</h2>
+        <p>Kite confirmed that training resumed. Every server in Hall 01 is reserved. You can keep the hall running or explore a second site.</p>
+        <section class="hallTicket">
+          <small>Hall 01 · Optional maintenance</small>
+          <h3>Kite moved its image processing job</h3>
+          <p>The maintenance ticket still names the old server. Help the technician find the new server’s switch port and compare the readings at both ends.</p>
+          <a id="kiteMaintenance" href="engineering/trace/?case=3&from=growth">Review ticket →</a>
+        </section>
         <h3>A second hall for Lumen Weather</h3>
         <p>Eight more servers and a separate fabric cost ${usd(cost)} in the CEO scenario. Test how much Northstar would need to contribute before startup reserves and fees.</p>
         <label for="share">If financing were approved</label>
