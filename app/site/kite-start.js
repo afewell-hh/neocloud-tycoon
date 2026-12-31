@@ -6,6 +6,13 @@
   const intro=get('kitePitch').querySelector('h1')
   const story=get('kitePitch').querySelector('p')
   const original=[intro.innerHTML,story.innerHTML]
+  const briefPanel=get('kiteBrief')
+  const terms=briefPanel.querySelector('dl')
+  const openingTerms=terms.innerHTML
+  const description=briefPanel.querySelector('p')
+  const offer=description.textContent
+  const question=briefPanel.querySelector('h2')
+  const openingQuestion=question.textContent
   function receipt(){
     const button=get('openKite')
     const underway=foundation()
@@ -34,10 +41,28 @@
       get('kiteTitle').textContent='Kite Robotics · Your first deal'
     }
     if(saved)get('startCEO').querySelector('small').textContent='CEO · Check saved order'
-    const founding=returning||underway
-    get('kiteBrief').querySelector('dt').textContent=founding?'At founding':'Installed'
-    get('kiteBrief').querySelectorAll('dt')[1].textContent=founding?'Starting cash':'In the bank'
-    get('kiteBrief').querySelectorAll('dt')[3].textContent=founding?'Opening rent':'Rent collected'
+    if(underway){
+      const confirmed=reviewed()
+      const practiced=read('practice.v1.shift')
+      const status=confirmed?'Confirmed':practiced?'Awaiting Kite':'Access pending'
+      get('kiteTitle').textContent='Hall 01 · Engineering progress'
+      description.textContent=confirmed?
+        'Kite confirmed training resumed on all 32 servers. Review a maintenance ticket or plan what Northstar could build next.':
+        practiced?'You completed the operations practice. Ask Kite whether training has resumed.':
+        'The installation team handed over the servers. Connect Kite and verify service before asking for confirmation.'
+      terms.innerHTML=`<div><dt>Installed</dt><dd>256 GPUs</dd></div><div><dt>B300 servers</dt><dd>32</dd></div><div><dt>Customer</dt><dd>Kite Robotics</dd></div><div><dt>Training</dt><dd>${status}</dd></div>`
+      question.textContent='Continue engineering or open a separate CEO run'
+    }else{
+      description.textContent=offer
+      question.textContent=openingQuestion
+      terms.innerHTML=openingTerms
+      if(returning){
+        const labels=terms.querySelectorAll('dt')
+        labels[0].textContent='At founding'
+        labels[1].textContent='Starting cash'
+        labels[3].textContent='Opening rent'
+      }
+    }
   }
   function brief(show){
     get('kitePitch').hidden=show
