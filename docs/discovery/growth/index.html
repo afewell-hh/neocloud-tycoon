@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fund Hall 02 · NeoCloud Tycoon</title>
-<link rel="stylesheet" href="desk.css?v=57">
+<link rel="stylesheet" href="desk.css?v=59">
 <header><a id="back" href="../practice.html">← Development gallery</a><span>Northstar Compute · CEO practice</span></header>
 <main>
   <div class="tag">Lumen Weather &nbsp; / &nbsp; Hall 02</div>
@@ -68,7 +68,7 @@
     </div>
     <div>
       <small>Period 01 &nbsp; / &nbsp; Usage report</small>
-      <p>64 GPUs × 720 hours = 46,080 GPU-hours available. Lumen pays $5 per <b>accepted</b> GPU-hour. Apply the $150,000 advance first. Unused credit carries forward. Any balance is payable later.</p>
+      <p>64 GPUs × 720 hours = 46,080 GPU-hours available. Lumen pays $5 per <b>accepted</b> GPU-hour. Apply the $150,000 advance first. Under the original agreement, unused credit carries forward. Any balance is payable later.</p>
       <h3>Accepted GPU-hours</h3>
       <p class="caption">Changing usage starts a fresh rehearsal.</p>
       <div id="workload" role="group" aria-label="Accepted GPU-hours">
@@ -90,6 +90,29 @@
       <div id="statement" tabindex="-1" role="group" aria-label="Lumen billing statement" aria-live="polite" aria-atomic="true"></div>
       <button id="settle" hidden>Later · Record cleared payment →</button>
     </div>
+    <div id="unused" hidden>
+      <div>
+        <small>Same invoice &nbsp; / &nbsp; Two agreements</small>
+        <h2>What happens to the unused $30,000?</h2>
+        <div role="group" aria-label="Agreement to rehearse">
+          <button id="original">Original credit</button>
+          <button id="amended">Agreed refund</button>
+        </div>
+        <p id="agreement" aria-live="polite"></p>
+        <p class="caption">Switching agreements replays the same bill before any refund clears.</p>
+      </div>
+      <div>
+        <small>Board forecast &nbsp; / &nbsp; What if?</small>
+        <p>We start with <b id="forecastOpening"></b>. Suppose the board wants to keep the same $1.1M it set aside at noon. Assume no other cash flows.</p>
+        <h3 id="forecastQuestion">Will we meet that target after any refund clears?</h3>
+        <div role="group" aria-labelledby="forecastQuestion">
+          <button id="carry">Yes · covered</button>
+          <button id="refund">No · shortfall</button>
+        </div>
+        <div id="outcome" tabindex="-1" role="status" aria-atomic="true"></div>
+        <button id="clearRefund" hidden>Later · Record cleared refund →</button>
+      </div>
+    </div>
   </section>
   <details><summary>Trace Kite’s receipt and the equipment quote</summary>
     <div id="trace"></div>
@@ -100,6 +123,6 @@
 </main>
 <script src="../supply.js?v=kite53"></script>
 <script src="../lumen.js?v=5c1a0b7222"></script>
-<script src="model.js?v=57"></script>
-<script src="desk.js?v=57"></script>
+<script src="model.js?v=59"></script>
+<script src="desk.js?v=59"></script>
 </html>

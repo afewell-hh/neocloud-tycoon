@@ -90,3 +90,79 @@ test('Credit covers part or all of accepted service and never creates a second r
     assert.deepEqual(funding,run('advance','paid',{fee:505001}))
   }
 })
+
+test('A board forecast needs an issued bill with unused credit and an explicit term',()=>{
+  for(const hours of [24000,30000,36000]){
+    const bill=assess.firstBill(run('advance','released'),true,hours)
+    function blocked(){
+      assert.throws(()=>bill.switchTerm('return'))
+      assert.throws(()=>bill.forecast(true))
+      assert.throws(()=>bill.clearRefund())
+    }
+    blocked()
+    assert.equal(bill.issue(bill.charge),false)
+    blocked()
+    assert.equal(bill.issue(bill.due),true)
+    if(hours===24000){
+      assert.throws(()=>bill.switchTerm('cancel'))
+      assert.throws(()=>bill.forecast(1))
+      assert.equal(bill.term,'carry')
+    }else{
+      blocked()
+      assert.equal(bill.refundDue,0)
+      if(hours===36000){
+        bill.settle()
+        blocked()
+        assert.equal(bill.bank,114087402)
+      }
+    }
+  }
+})
+
+test('Returning the unused advance changes the forecast before the bank moves, exactly once',()=>{
+  const funds=run('advance','paid')
+  const bill=assess.firstBill(funds,true,24000)
+  bill.issue(0)
+  const balances=()=>[bill.owed,bill.refundDue,bill.refunded,bill.bank,bill.projectedBank,bill.projectedMargin]
+  const carry=[3000000,0,0,111087402,111087402,1087402]
+  const pending=[0,3000000,0,111087402,108087402,-1912598]
+  const cleared=[0,0,3000000,108087402,108087402,-1912598]
+  assert.deepEqual(balances(),carry)
+  assert.equal(bill.forecast(false),false)
+  assert.equal(bill.forecast(true),true)
+  assert.throws(()=>bill.clearRefund())
+  assert.deepEqual(balances(),carry)
+  bill.switchTerm('return')
+  assert.deepEqual(balances(),pending)
+  assert.equal(bill.forecast(true),false)
+  assert.throws(()=>bill.clearRefund())
+  assert.throws(()=>bill.settle())
+  assert.deepEqual(balances(),pending)
+  assert.equal(bill.forecast(false),true)
+  assert.throws(()=>bill.forecast(false))
+  assert.deepEqual(balances(),pending)
+  bill.clearRefund()
+  assert.throws(()=>bill.clearRefund())
+  bill.switchTerm('return')
+  assert.throws(()=>bill.clearRefund())
+  assert.deepEqual(balances(),cleared)
+  assert.deepEqual([bill.charge,bill.applied,bill.due,bill.received],[12000000,12000000,0,0])
+  bill.switchTerm('carry')
+  assert.deepEqual(balances(),carry)
+  assert.equal(bill.forecast(true),true)
+  bill.switchTerm('return')
+  assert.deepEqual(balances(),pending)
+  assert.throws(()=>bill.clearRefund())
+  assert.deepEqual(funds,run('advance','paid'))
+})
+
+test('Forecast accounts for installation and treats equality as covered under either term',()=>{
+  for(const [term,bank,fee] of [['carry',644887402,1087402],['return',647887402,1087402]]){
+    const bill=assess.firstBill(run('advance','released',{bank,fee}),true,24000)
+    bill.issue(0)
+    bill.switchTerm(term)
+    assert.equal(bill.projectedBank,110000000)
+    assert.equal(bill.projectedMargin,0)
+    assert.equal(bill.forecast(true),true)
+  }
+})

@@ -24,19 +24,35 @@ function fundingCheck({bank,quote,floor,buffer,choice,transfer,fee=0}) {
 // and deducts both equipment and installation. Reserves stay in the bank.
 fundingCheck.firstBill=function(funding,seek,hours){
   if(seek!==true||!funding.ready||funding.restricted||funding.serviceOwed!==15000000||
-     !Number.isSafeInteger(funding.after)||![24000,30000,36000].includes(hours)){
+     !Number.isSafeInteger(funding.after)||!Number.isSafeInteger(funding.margin)||
+     ![24000,30000,36000].includes(hours)){
     throw Error('Request approval on a funded advance and select an accepted workload')
   }
   const opening=funding.after
   const charge=hours*500
   const applied=Math.min(funding.serviceOwed,charge)
-  const owed=funding.serviceOwed-applied
+  const unused=funding.serviceOwed-applied
   const due=charge-applied
   let issued=false
   let received=0
+  let term='carry'
+  let refunded=0
+  let forecastAccepted=false
+  const target=opening-funding.margin // Compare with noon only as a hypothetical board target.
+  const refund=()=>term==='return'?unused:0
+  const projectedBank=()=>opening+received-refund()
+  function requireUnused(){
+    if(!issued||!unused)throw Error('No unused credit on an issued statement')
+  }
   return {
-    charge,applied,owed,due,
-    get bank(){return opening+received},
+    charge,applied,due,
+    get term(){return term},
+    get owed(){return unused-refund()},
+    get refundDue(){return refund()-refunded},
+    get refunded(){return refunded},
+    get projectedBank(){return projectedBank()},
+    get projectedMargin(){return projectedBank()-target},
+    get bank(){return opening+received-refunded},
     get received(){return received},
     issue(amount){
       if(issued)throw Error('Statement already issued')
@@ -46,6 +62,25 @@ fundingCheck.firstBill=function(funding,seek,hours){
     settle(){
       if(!issued||!due||received)throw Error('No open invoice')
       received=due
+    },
+    // A different agreement replays the same invoice from before clearance.
+    switchTerm(next){
+      requireUnused()
+      if(!['carry','return'].includes(next))throw Error('Unknown agreement')
+      if(next===term)return
+      term=next
+      refunded=0
+      forecastAccepted=false
+    },
+    forecast(covered){
+      requireUnused()
+      if(forecastAccepted||typeof covered!=='boolean')throw Error('Invalid forecast')
+      forecastAccepted=covered===(projectedBank()>=target)
+      return forecastAccepted
+    },
+    clearRefund(){
+      if(!forecastAccepted||!refund()||refunded)throw Error('No pending refund to clear')
+      refunded=refund()
     }
   }
 }
