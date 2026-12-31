@@ -38,7 +38,11 @@
   get('backToHall').onclick=()=>brief(false)
   function growth(){
     const dialog=get('growth')
-    if(location.hash!=='#growth'||document.querySelector('dialog[open]:not(#growth)'))return
+    if(location.hash!=='#growth'){
+      if(dialog.open)dialog.close()
+      return
+    }
+    if(document.querySelector('dialog[open]:not(#growth)'))return
     const box=get('growthBody')
     if(!reviewed()){
       box.innerHTML='<h2 id="growthTitle">Kite comes first.</h2><p>Review the installation handover and the operations shift before planning growth. Standalone study can count when you reach the matching step. This preview needs browser storage to remember your path.</p><a href="engineering/">Go to Kite’s engineering path →</a>'
