@@ -116,7 +116,7 @@
     panel.scrollTop=0
   }
   id('poolOpen').onclick=show
-  id('poolHome').onclick=e=>{e.preventDefault();show()}
+
   draw()
   function shortcut(){
     if(location.hash==='#operations'&&!document.querySelector('dialog[open]'))show()

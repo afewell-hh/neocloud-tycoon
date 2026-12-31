@@ -368,7 +368,7 @@ function sourcing(){
     '<p>Kite wants all 256 GPUs. Your first customer pays only after acceptance. Your first receipt can help you pursue Lumen Weather in Hall 02.</p>'+
     '<div class="supplyCards">'+
     '<button id="readyRoute"><small>01 · Prebuilt fleet</small><strong>Buy a ready hall →</strong>'+
-    '<span>Pay $500,000 for the right to buy at $20M or wait for tomorrow’s price.</span>'+
+    '<span>Jump to the eve of month 3. Pay $500,000 for the right to buy at $20M or wait for tomorrow’s price.</span>'+
     '<em>Buy → verify service → collect rent</em></button>'+
     '<button id="customRoute"><small>02 · Design and build</small><strong>Commission a build →</strong>'+
     '<span>Check a $21.26M estimate, qualify the fabric and decide how to fund service.</span>'+
@@ -376,7 +376,7 @@ function sourcing(){
     '<p class="note">Choose one plan for this run. Both start with $25M. Collect rent to unlock Lumen’s proposal. Reload to start over.</p>')
   el('readyRoute').onclick=readyRoute
   el('customRoute').onclick=bid
-  action('Return to role selection',()=>location.reload())
+  action('Return to role selection',()=>{el('desk').hidden=true;el('opening').hidden=false;el('kiteTitle').focus({preventScroll:true});window.scrollTo(0,0)})
 }
 function readyRoute(){
   const mount=el('supply')

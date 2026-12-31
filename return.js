@@ -150,7 +150,7 @@ const invitation=(()=>{
         if(!await write(raw,null)){status.textContent=changed;return}
         card.replaceChildren()
         card.hidden=true
-        el('startCEO').focus()
+        el('openKite').focus()
       }catch{status.textContent=unavailable}
     }
   }

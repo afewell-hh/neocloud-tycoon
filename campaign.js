@@ -36,7 +36,6 @@ function scene(index,role,title,content) {
   el('heading').textContent=title
   el('role').textContent=role
   el('task').innerHTML=content
-  if(el('readyRoute'))marketPreview()
   el('next').replaceChildren()
   el('message').textContent=''
   refreshBoard()
