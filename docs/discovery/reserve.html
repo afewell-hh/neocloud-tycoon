@@ -96,13 +96,43 @@ th,td{font-size:13px;padding:9px 2px}
 .readout .between{gap:6px;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.cash strong{white-space:nowrap}
+#meter{padding:20px;background:linear-gradient(145deg,#102739,#0c1929)}
+#meter .between{flex-wrap:wrap;gap:5px}
+#meter b{font-size:22px;letter-spacing:-.5px}
+#meter .bar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:16px 0}
+.bar span{border:1px solid #405371;color:#b1c6dd;background:#14263b;text-align:center;border-radius:5px;padding:7px 0;font:600 13px/1.25 ui-monospace,monospace}
+.bar .up{color:var(--mint);border-color:#28635f;background:#103936}
+.bar .down{color:var(--gold);border-color:var(--gold);background:#563719}
+#meter p{font-size:14px;margin:2px 0}
+#hall.service .scene{display:none}
+.service .readout{margin-top:auto}
+.service dd{font-size:clamp(16px,2vw,21px)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px;color:#c8daee}
+.row b{white-space:nowrap;color:var(--ink)}
+.row:last-child{border:none}
+.trace{padding:12px 14px;border-left:3px solid var(--sky);background:#0a1525;border-radius:4px;margin:13px 0}
+.trace strong{color:var(--sky)}
+pre{font:13px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#c7e6fd;margin:5px 0}
+.panel details{padding:9px 0}
+.panel summary{color:var(--mint)}
+@media(max-width:840px){
+ #meter{padding:12px 15px}
+ #meter .bar{gap:3px;margin:8px 0}
+ .bar span{font-size:11px;padding:2px 0}
+ #meter b{font-size:18px}
+ .service .readout{padding:10px 15px}
+ .service .readout strong{font-size:15px}
+ .service dl{margin-top:6px}
+ .row{font-size:14px;flex-wrap:wrap;gap:2px 8px}
+}
 </style>
 <header>
 <a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 24 16 40 20 24 24 20 40 16 24 0 20 16 16Z" fill="#73f1cf"/><path d="M35 5 24 18 28 19ZM5 35 16 22 12 21ZM5 5 18 16 19 12ZM35 35 22 24 21 28Z" fill="#97c4ff"/></svg>Northstar Compute</a>
 <button id="reset">Restart</button></header>
 <main>
 <section class="between intro">
-<div><span class="tag">CEO practice &nbsp; / &nbsp; 32 hosts</span>
+<div><span id="phase" class="tag">CEO practice &nbsp; / &nbsp; 32 hosts</span>
 <h1 id="title" tabindex="-1">Hold the hall?</h1>
 <p id="lead">Kite Robotics needs 256 GPUs tomorrow. Pay to guarantee the servers now or risk shopping when the price changes.</p></div>
 <div class="cash"><span class="subtag">Practice cash</span><strong id="cash">$25,000,000</strong></div>
@@ -152,9 +182,11 @@ th,td{font-size:13px;padding:9px 2px}
 </svg>
 <span class="chip" id="stage"></span>
 </div>
+<div id="meter" hidden></div>
 <div class="readout">
 <div class="between"><strong id="stock"></strong><span class="subtag">32 × 8 GPUs</span></div>
-<dl><div><dt>Paid so far</dt><dd id="spent"></dd></div><div><dt>Hosts owned</dt><dd id="hosts"></dd></div></dl>
+<div id="serviceLedger" hidden></div>
+<dl id="summary"><div><dt>Paid so far</dt><dd id="spent"></dd></div><div><dt>Hosts owned</dt><dd id="hosts"></dd></div></dl>
 </div>
 </section>
 <section class="card panel">
@@ -166,11 +198,11 @@ th,td{font-size:13px;padding:9px 2px}
 <details class="details"><summary>How the deal works</summary>
 <p>Both offers cover the same 32 ready B300 servers. The first supplier charges $500,000 today to hold its block until noon tomorrow. The $20 million purchase price is additional. You may use another supplier instead, but you lose the fee.</p>
 <p>The second supplier reveals its price at 08:00 UTC tomorrow. Either purchase must complete before noon. A standing order automatically buys the cheapest available block at 08:00. If you choose manual approval and miss noon, the chance to buy expires.</p>
-<p>Deliver on time and assume Kite pays enough to leave $24 million after operating costs over the contract. Subtract equipment and any reservation fee to estimate the project gain. No residual value, financing, tax or advance payment. Odds and amounts are fictional.</p>
+<p>Secure the servers before noon, provision Kite and obtain a signature. Assume Kite then pays enough to leave $24 million after operating costs over the contract. Subtract equipment and any reservation fee to estimate the project gain. No residual value, financing, tax or advance payment. Odds and amounts are fictional.</p>
 </details>
 </main>
-<footer><p>Independent practice rounds · No campaign cash, ranking or saved progress. Times advance only in this preview.</p>
-<a href="../handover/">Try the handover →</a><a href="../">Back to Tycoon</a></footer>
+<footer><p>Fictional practice · No campaign cash, ranking or saved progress. Times advance only in this preview.</p>
+<a href="../handover/">Separate installation rehearsal →</a><a href="../">Back to Tycoon</a></footer>
 <noscript>This practice needs JavaScript.</noscript>
 <script id="terms">
 const premium=500000, strike=20000000, opening=25000000, contribution=24000000
@@ -197,6 +229,82 @@ function result(plan,index,action){
 function average(held){
   return [6,3,1].reduce((v,w,i)=>v+w*result(choose(held),i,'auto').delta,0)/10
 }
+// Reproduce with require('./scenarios/company-time/reconnect.cjs').frames() from the repo root.
+// Cents in one fictional account. Close, paid one hour later, still pending one hour later.
+const snapshots=[
+  {
+    "campaign": 3,
+    "selling": 1,
+    "hours": 730,
+    "host": 17,
+    "hosts": 32,
+    "hostRate": 5780,
+    "minutes": 15,
+    "lossHour": 1,
+    "gross": 135020800,
+    "credit": 1445,
+    "invoice": 135019355,
+    "expense": 40131953,
+    "collected": 0,
+    "due": 135019355,
+    "cash": -40131953,
+    "unbilled": 0
+  },
+  {
+    "campaign": 4,
+    "selling": 2,
+    "hours": 1,
+    "host": 17,
+    "hosts": 32,
+    "hostRate": 5780,
+    "minutes": 15,
+    "lossHour": 1,
+    "gross": 135020800,
+    "credit": 1445,
+    "invoice": 135019355,
+    "expense": 40131953,
+    "collected": 135019355,
+    "due": 0,
+    "cash": 94887402,
+    "unbilled": 184960
+  },
+  {
+    "campaign": 4,
+    "selling": 2,
+    "hours": 1,
+    "host": 17,
+    "hosts": 32,
+    "hostRate": 5780,
+    "minutes": 15,
+    "lossHour": 1,
+    "gross": 135020800,
+    "credit": 1445,
+    "invoice": 135019355,
+    "expense": 40131953,
+    "collected": 0,
+    "due": 135019355,
+    "cash": -40131953,
+    "unbilled": 184960
+  }
+]
+const stages={
+  held:{read:'sample',crew:'verified'}, sample:{submit:'hold',match:'verified'},
+  hold:{match:'verified'},verified:{sign:'active'},active:{report:'loss'},
+  loss:{close:'close'},close:{pending:'pending',paid:'paid'},pending:{comparePaid:'paid'},paid:{comparePending:'pending'}
+}
+function move(order,stage,step){
+  if(!order?.closed || order.hosts!==32 || !Object.hasOwn(stages,stage) ||
+     !Object.hasOwn(stages[stage],step))throw Error('Action unavailable')
+  return stages[stage][step]
+}
+function books(order,stage){
+  if(!order?.closed || order.hosts!==32 || !Object.hasOwn(stages,stage))throw Error('No delivery')
+  const frame=snapshots[['close','paid','pending'].indexOf(stage)]
+  const {hostRate,hosts}=snapshots[0]
+  const serving=stage==='loss'?hosts-1:frame||stage==='active'?hosts:0
+  return {bank:order.cash*100+(frame?.cash??0),rate:hostRate*serving,serving,
+    due:frame?.due??0,unbilled:frame?.unbilled??(stage==='loss'?hostRate*hosts:0),frame}
+}
 </script>
 <script>
 const el=id=>document.getElementById(id)
@@ -207,6 +315,10 @@ let plan, index, auto, outcome, lastClick
 function screen({title,lead,stage,clock,stock,mode,ask,body,cash=opening,hosts=0},focus=true){
   for(const [id,value] of Object.entries({title,lead,stage,clock,stock,ask,hosts,
     spent:usd(opening-cash),cash:usd(cash)}))el(id).textContent=value
+  el('hall').classList.remove('service')
+  el('summary').hidden=false
+  el('phase').textContent='CEO practice · 32 hosts'
+  el('meter').hidden=el('serviceLedger').hidden=true
   el('hall').dataset.mode=mode
   el('hall').classList.toggle('compact',!!plan)
   el('body').innerHTML=body
@@ -224,7 +336,7 @@ function action(label,fn,primary=false){
   if(primary)btn.className='primary'
 
   btn.onclick=e=>{
-    if(e.detail>1)return
+    if(!btn.isConnected || e.detail>1)return
     if(e.detail>0){
       const hit=[e.clientX,e.clientY,e.timeStamp]
       if(lastClick && hit[2]-lastClick[2]<400 && Math.hypot(hit[0]-lastClick[0],hit[1]-lastClick[1])<12)return
@@ -235,9 +347,9 @@ function action(label,fn,primary=false){
   el('actions').append(btn)
 }
 function begin(focus=true){
-  plan=outcome=index=null
+  phase=plan=outcome=index=null
   auto=false
-  screen({title:'Hold the hall?',lead:'Kite Robotics needs 256 GPUs tomorrow. Deliver all 32 servers on time and the contract could yield $24M after running costs, before equipment and fees.',
+  screen({title:'Hold the hall?',lead:'Kite Robotics needs 256 GPUs tomorrow. Secure 32 servers before noon and win acceptance. The contract could yield $24M after running costs, before equipment and fees.',
     stage:'Ready stock',clock:'Today · 12:00 UTC',stock:'One hall available',mode:'stock',
     ask:'Is certainty worth $500,000?',
     body:'<p>Pay <strong>$500,000 today</strong> for the right to buy at <strong>$20M tomorrow</strong>. The fee is nonrefundable and separate from the price. You can still shop for a cheaper block.</p>'+
@@ -279,16 +391,21 @@ function finish(command){
   const bought=outcome.hosts>0
   const missed=command==='expire' && (plan.held||market[index]!==null)
   const why=bought?(outcome.action==='exercise'?'You bought the reserved hall.':'You bought from the spot supplier.'):(missed?'The buying window closed.':'There were no spot servers left.')
-  screen({title:bought?'Kite has its 32 hosts.':'Kite went elsewhere.',
+  screen({title:bought?'You own 32 servers.':'Kite went elsewhere.',
     lead:(auto?'Standing order · ':'Manual decision · ')+names[index]+'. '+why+(plan.held?' The $500,000 fee stays paid.':''),
     stage:bought?'Delivered':missed?'Window closed':'Spot sold out',mode:bought?'owned':'gone',clock:'Tomorrow · '+(missed?'12:00':'08:00')+' UTC',
-    stock:bought?'Allocated to Kite':'No equipment acquired',cash:outcome.cash,hosts:outcome.hosts,
+    stock:bought?'Awaiting handover · $0/h':'No equipment acquired',cash:outcome.cash,hosts:outcome.hosts,
     ask:'Projected gain · '+usd(outcome.delta),
     body:'<p>'+(bought?'$24M projected over the term − '+usd(outcome.payment)+' equipment'+(plan.held?' − $500,000 fee':'')+'.':'No contract proceeds. '+(plan.held?'The fee is your only loss.':'You kept the opening cash.'))+'</p>'+
       '<p class="note">Only equipment and fees affect cash today. No service payment has arrived.</p>'})
   const box=el('compare')
   box.tabIndex=-1
-  action('Compare both choices',()=>{box.focus();box.scrollIntoView({block:'start'})},true)
+  if(bought){
+    phase='held'
+    action('Check Kite’s network as engineer',()=>service('read'),true)
+    action('Delegate the checks to the crew',()=>service('crew'))
+  }
+  action('Compare both choices',()=>{box.focus();box.scrollIntoView({block:'start'})},!bought)
   action('Play another round',()=>begin())
   box.hidden=false
   box.innerHTML='<div class="tag">Decision review</div><h2>What if you had chosen differently?</h2><p>The table holds the original odds fixed. Compare both starting choices using the cheapest available purchase at 08:00. These are projected project gains, including the fee where applicable.</p>'+
@@ -313,6 +430,93 @@ function finish(command){
     if(pct===10)b.click()
   }
 }
+// The supplier decision and the first service period share one purchase.
+// The whole-term projection is never a posting. The two bank outcomes are alternatives.
+let phase
+const money=cents=>(cents/100).toLocaleString('en-US',{style:'currency',currency:'USD'})
+const line=(label,value)=>'<div class="row"><span>'+label+'</span><b>'+value+'</b></div>'
+function service(step){
+  phase=move(outcome,phase,step)
+  const book=books(outcome,phase)
+  const {frame,bank,rate,serving}=book
+  const bill=snapshots[0]
+  const follow=(label,next,primary=true)=>action(label,()=>service(next),primary)
+  const choices=[]
+  const next=(...args)=>choices.push(args)
+  let title,lead,ask,body,clock
+  if(phase==='sample'||phase==='hold'){
+    const hold=phase==='hold'
+    title=hold?'One check is still missing.':'Can another tenant reach Kite?'
+    lead='Kite’s worker needs its model service. Other tenants must be blocked. The team has attached both hosts to Kite’s private network.'
+    clock='Engineering · Simulated readback'
+    ask=hold?'A timeout has several causes.':'Read the handover report.'
+    body='<details><summary>Trace the worker in YAML</summary><p class="note">A VPCAttachment links a server connection to a subnet. Here server 04 joins the workers subnet.</p><pre>kubectl get vpcattachments -o yaml\n# Selected fields · simulated\nkind: VPCAttachment\nmetadata:\n  name: worker-04\nspec:\n  connection: server-04--unbundled--leaf-02\n  subnet: kite-practice/workers</pre></details>'+
+      '<div class="trace"><strong>Model service · Server 03</strong><p>Worker 04 received the expected reply.</p><p>Outside test client · Request 82 timed out.</p><p>Policy log · Request <b>81</b> denied.</p></div>'+
+      (hold?'<p>The client might never have sent request 82. A denial for 81 cannot explain it. Ask for the policy record for the exact test.</p>':'<p>Look for a denial tied to the same request, client, service and time. Is the timeout explained?</p>')
+    next('Get the record for request 82','match')
+    if(!hold)next('Submit the timeout as proof','submit',false)
+  }else if(phase==='verified'){
+    const crew=step==='crew'
+    title='Kite can review the handover.'
+    clock=crew?'Operations · Delegated report':'Engineering · Evidence matched'
+    lead=crew?'The installation crew completed the tenant checks under the original purchase. You owe no extra fee.':'The team found the matching policy record. It explains why the outside test timed out.'
+    ask='Ready for Kite’s signature'
+    body='<div class="trace"><strong>Simulated acceptance report</strong><p>Worker 04 reached the model service on server 03.</p><p>Request 82 from the assigned outside client to that same service was denied at the test time.</p></div><p>These checks cover two requests. The crew reports that the remaining cluster checks passed separately in this story.</p><p class="note">Rent starts when Kite signs. No deposit is due.</p>'
+    next('Hand over and receive Kite’s signature','sign')
+  }else if(phase==='active'){
+    title='All 256 GPUs are earning rent.'
+    clock='Service begins · Hour 0'
+    lead='Kite signed. You own the same 32 servers you purchased, and the first rental period starts now.'
+    ask='What will Kite owe?'
+    body=line('Contract price','$8.50 / GPU-hour')+line('Billable share','85%')+line('One host · 8 GPUs',money(bill.hostRate)+'/h')+line('730 hours without credits',money(bill.gross))+
+      '<p>The billing share is fixed by this fictional contract. Actual GPU activity can vary.</p><p class="note">At close, Northstar pays '+money(bill.expense)+' in operating costs even if Kite pays later.</p>'
+    next('Advance one hour','report')
+  }else if(phase==='loss'){
+    title='Server 17 stopped serving Kite.'
+    clock='Service hour 1 · Incident opened'
+    lead='Monitoring confirms a customer interruption on one host. The other 31 keep earning. The service team is restoring access.'
+    ask='What does the outage cost?'
+    body=line('Full hourly rent',money(bill.hostRate*32))+line('One host offline','−'+money(bill.hostRate)+'/h')+line('Current hourly rent',money(rate))+
+      '<p>Kite gets a credit for the time that one host is out. The credit ends when recovery is verified.</p><p class="note">The crew’s simulated repair takes 15 minutes, regardless of how long you spend here.</p>'
+    next('See recovery and close the first bill','close')
+  }else{
+    const closed=phase==='close',paid=phase==='paid'
+    clock=closed?'Hour 730 · First invoice':'Hour 731 · Next billing period'
+    title=closed?'The bill is out. Cash is down.':paid?'Kite’s payment cleared.':'The bank still shows no payment.'
+    lead=closed?'Server 17 recovered after 15 minutes. Northstar paid its operating costs. Kite owes the adjusted rent.':paid?'The bank received the first invoice amount once. Another hour of service is already accruing.':'Invoice outstanding the first invoice. Another hour of service is already accruing separately.'
+    ask=closed?'Why did the bank balance fall?':'From opening funds to cash now'
+    const bridge=line('Opening funds',money(opening*100))+line('Reservation fee',(outcome.fee?'−':'')+money(outcome.fee*100))+line('32 servers','−'+money(outcome.payment*100))+line('Operations','−'+money(frame.expense))+line('Payment received',(frame.collected?'+':'')+money(frame.collected))+line('Spendable cash',money(bank))
+    const invoice=line('Gross rent · 730 hours',money(frame.gross))+line('Host 17 · 15 min × $57.80/h','−'+money(frame.credit))+line('First invoice',money(frame.invoice))
+    body=closed?invoice+'<p>Operating costs of '+money(frame.expense)+' left the bank. The invoice is still unpaid.</p><details><summary>Reconcile cash since purchase</summary>'+bridge+'</details>':
+      bridge+'<details><summary>Trace the first invoice</summary>'+invoice+'</details>'
+    body+='<p class="note">The $24M estimate covers the whole term after operations. Only money received or spent changes your balance.</p>'
+    if(closed){
+      body+='<p>Compare two possible bank reports one hour later.</p>'
+      next('Payment clears','paid')
+      next('Payment is still pending','pending',false)
+    }else{
+      body+='<p>Could you cover a $5M deposit today? <strong class="highlight">'+(bank>=500000000?'Yes, with '+money(bank-500000000)+' left.':'You’re '+money(500000000-bank)+' short.')+'</strong> This is a cash check only.</p>'
+      next(paid?'Compare with a late payment':'Compare with a cleared payment',paid?'comparePending':'comparePaid')
+    }
+  }
+  screen({title,lead,clock,ask,body,mode:'owned',hosts:32,cash:bank/100,
+    stage:'',stock:frame?'Billing summary':'Hall 01 · 32 servers owned'})
+  el('cash').textContent=money(bank)
+  el('hall').classList.add('service')
+  el('summary').hidden=true
+  el('phase').textContent='Northstar practice · '+(frame && phase!=='close'?'Next rental period':serving?'First rental period':'Tenant handover')
+  el('meter').hidden=false
+  el('meter').innerHTML='<div class="between"><span class="tag">Hall 01 · '+serving+' / 32 earning</span><b class="highlight">'+money(rate)+'/h</b></div>'+
+    '<div class="bar" aria-hidden="true">'+Array.from({length:32},(_,i)=>{
+      const status=serving===0?'':serving===31&&i===16?'down':'up'
+      return '<span class="'+status+'">'+String(i+1).padStart(2,'0')+'</span>'
+    }).join('')+'</div><p>'+(serving===31?'Server 17 offline · Credit running':serving?'All hosts in service':'Awaiting customer signature · No rent yet')+'</p>'
+  el('serviceLedger').hidden=false
+  el('serviceLedger').innerHTML=line('Unbilled service',money(book.unbilled))+line('Invoice outstanding',money(book.due))
+  for(const args of choices)follow(...args)
+  if(phase==='paid'||phase==='pending')action('Try another purchase',()=>begin())
+}
+
 el('reset').onclick=()=>begin()
 begin(false)
 </script>
