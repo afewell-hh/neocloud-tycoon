@@ -24,6 +24,7 @@ function readyRoute(){
   chapters.splice(0,5,'Source','Buy','Verify','Accept','Earn')
   let released=false
   openReadyHall(root,{
+    floor:readyFloor,
     progress(plan,order,phase){
       const step=!plan?0:!order||!order.hosts?1:phase==='verified'?3:
         ['active','loss','close','paid'].includes(phase)?4:2

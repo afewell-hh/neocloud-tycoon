@@ -29,6 +29,7 @@ for(const width of [320,390,1366]) test('from role choice through the second pit
   for(const reserveSlot of [false,true]){
     await start(reserveSlot ? 0.1 : 0.99)
     await hall(1)
+    assert.match(await p.innerText('#supply #actions'),/Advance to tomorrow/)
     await hall(2)
     await hall(reserveSlot?1:2)
     if(reserveSlot){
@@ -42,6 +43,8 @@ for(const width of [320,390,1366]) test('from role choice through the second pit
     assert.match(await p.innerText('#supply #serviceLedger'),/1,350,193.55/)
     assert.equal(await p.locator('#supply #actions button').count(),1)
     await hall(1)
+    assert.match(await p.innerText('#supply #body'),/Above the \$1M cash floor/)
+    assert.ok((await p.innerText('#supply #body')).includes(reserveSlot?'$5,448,874.02':'$4,448,874.02'))
     await hall(1)
     assert.match(await p.textContent('#record'),/1,350,193.55/)
     assert.equal(await p.textContent('#position .bank'),reserveSlot?'$6,448,874.02':'$5,448,874.02')

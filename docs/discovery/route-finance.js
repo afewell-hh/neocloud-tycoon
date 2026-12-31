@@ -1,5 +1,6 @@
 // All prices enter the campaign in cents. Only the shared runner can produce
 // the cleared frame. These checks protect the in-memory handoff from drift.
+const readyFloor=100000000
 function hallDecision({order,book,operator},slot) {
   const frame=book.frame
   if(typeof slot!=='boolean' || !order.closed || order.hosts!==32 ||
@@ -11,7 +12,7 @@ function hallDecision({order,book,operator},slot) {
      order.payment<=0 || order.fee!==(order.held?500000:0) ||
      order.cash!==25000000-order.fee-order.payment)throw Error('No cleared first receipt')
   const choice=capitalStudy.options.find(o=>o.key===(slot?'full':'wait'))
-  const floor=100000000
+  const floor=readyFloor
   const closing=book.bank-choice.now
   if(!Number.isSafeInteger(closing)||closing<floor)throw Error('Insufficient reserves')
   const delivery=Object.freeze({hosts:order.hosts,equipment:order.payment*100,fee:order.fee*100,
