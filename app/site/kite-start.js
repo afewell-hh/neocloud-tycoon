@@ -9,7 +9,8 @@
   function receipt(){
     const button=get('openKite')
     const underway=foundation()
-    const saved=typeof hasOrderSave==='function'&&hasOrderSave()
+    const saved=hasOrderSave()
+    const returning=saved||!get('savedInvite').hidden
     intro.innerHTML=underway?(reviewed()?'Kite is connected.<br><em>Plan your growth.</em>':'32 servers installed.<br><em>Operate the fabric.</em>'):original[0]
     story.innerHTML=underway?(reviewed()?'All 256 GPUs in Hall 01 are committed to Kite. Explore what serving a second customer would take.':'Professional Services handed over Hall 01. Your next responsibility is Kite’s access and isolation. Continue the Hedgehog operations path.'):original[1]
     get('kiteTitle').textContent=underway?'Kite Robotics · Your first deal':'Can you deliver 32 servers?'
@@ -24,16 +25,16 @@
       'Both practice steps are recorded. Explore an expansion proposal or revisit your engineering path.':
       foundation()?'Your team installed 32 servers. Pick up the Hedgehog operations path and verify service for Kite.':
       'Follow a GPU to the switch as Professional Services builds the hall. Then operate the Hedgehog fabric and connect Kite.'
-    if(saved){
-      if(!underway){
-        intro.innerHTML='Back at Northstar.<br><em>Check the Kite deal.</em>'
-        story.textContent='This browser has a ready-hall order on file. Choose CEO to check it before starting another purchase.'
-        button.textContent='Review the Kite deal →'
-        get('kiteTitle').textContent='Kite Robotics · Your first deal'
-      }
-      get('startCEO').querySelector('small').textContent='CEO · Check saved order'
+    if(returning && !underway){
+      intro.textContent='Start another run'
+      const keep=saved && !get('savedInvite').hidden?'ready-hall order and Lumen invitation stay':
+        saved?'ready-hall order stays':'Lumen invitation stays'
+      story.textContent='Try a new Kite deal or explore engineering. Your '+keep+' saved.'
+      button.textContent='Review Kite’s offer →'
+      get('kiteTitle').textContent='Kite Robotics · Your first deal'
     }
-    const founding=saved||underway
+    if(saved)get('startCEO').querySelector('small').textContent='CEO · Check saved order'
+    const founding=returning||underway
     get('kiteBrief').querySelector('dt').textContent=founding?'At founding':'Installed'
     get('kiteBrief').querySelectorAll('dt')[1].textContent=founding?'Starting cash':'In the bank'
     get('kiteBrief').querySelectorAll('dt')[3].textContent=founding?'Opening rent':'Rent collected'
@@ -41,7 +42,8 @@
   function brief(show){
     get('kitePitch').hidden=show
     get('kiteBrief').hidden=!show
-    get('returnCard').hidden=show||!get('returnCard').hasChildNodes()
+    if(show)get('returnCard').hidden=true
+    else{invitation.home();receipt()}
     get(show?'kiteTitle':'openKite').focus({preventScroll:true})
     window.scrollTo(0,0)
   }
@@ -87,10 +89,15 @@
     // Back can queue a close event that arrives after Forward has reopened this dialog.
     if(!get('growth').open&&location.hash==='#growth')history.replaceState(null,'',location.pathname+location.search)
   }
-  function sync(){receipt();growth()}
+  function sync(){
+    if(!get('opening').hidden && get('kiteBrief').hidden)invitation.home(true)
+    receipt()
+    growth()
+  }
   window.addEventListener('pageshow',sync)
   window.addEventListener('storage',sync)
   window.addEventListener('ready-order-changed',receipt)
+  window.addEventListener('ceo-save-removed',receipt)
   window.addEventListener('hashchange',growth)
   sync()
   get('openKite').disabled=false
