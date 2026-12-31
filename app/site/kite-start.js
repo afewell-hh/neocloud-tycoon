@@ -89,7 +89,11 @@
     // Back can queue a close event that arrives after Forward has reopened this dialog.
     if(!get('growth').open&&location.hash==='#growth')history.replaceState(null,'',location.pathname+location.search)
   }
-  function sync(){receipt();growth()}
+  function sync(){
+    if(!get('opening').hidden && get('kiteBrief').hidden)invitation.home(true)
+    receipt()
+    growth()
+  }
   window.addEventListener('pageshow',sync)
   window.addEventListener('storage',sync)
   window.addEventListener('ready-order-changed',receipt)

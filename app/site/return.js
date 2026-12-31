@@ -117,13 +117,19 @@ const invitation=(()=>{
       button.disabled=false
     }
   }
-  function home(){
+  function home(onlyMissing=false){
     const order=el('savedOrder')
     const invite=el('savedInvite')
-    order.replaceChildren()
-    invite.replaceChildren()
-    readyOrders.list(order,removed)
-    listInvitation(invite,removed)
+    // Another tab may fill an empty slot. Never replace a visible choice
+    // under the player's pointer. Existing actions compare their saved bytes.
+    if(!onlyMissing || !order.hasChildNodes()){
+      order.replaceChildren()
+      readyOrders.list(order,removed)
+    }
+    if(!onlyMissing || !invite.hasChildNodes()){
+      invite.replaceChildren()
+      listInvitation(invite,removed)
+    }
     order.hidden=!order.hasChildNodes()
     invite.hidden=!invite.hasChildNodes()
     el('separateRuns').hidden=order.hidden || invite.hidden
