@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fund Hall 02 · NeoCloud Tycoon</title>
+<link rel="stylesheet" href="desk.css">
+<header><a id="back" href="../practice.html">← Development gallery</a><span>Northstar Compute · CEO practice</span></header>
+<main>
+  <div class="tag">Lumen Weather &nbsp; / &nbsp; Hall 02</div>
+  <h1>Kite paid. <em>Can we grow?</em></h1>
+  <p>Kite has all 256 GPUs. Lumen wants another 64 for weather forecasts. Your supplier holds the price until noon. Find a way to fund eight servers without spending Northstar’s reserves.</p>
+  <noscript>Enable JavaScript to try this simulated decision.</noscript>
+  <section id="desk" hidden>
+    <div class="brief">
+      <small>New equipment &nbsp; · &nbsp; Separate fabric</small>
+      <strong id="cost"></strong>
+      <div id="racks" aria-hidden="true"></div>
+      <div class="caption"><span>8 × B300 servers</span><span>12 switches</span></div>
+      <h2>How will you pay?</h2>
+      <div class="choices" role="group" aria-label="Funding plan">
+        <button id="cash" aria-pressed="true">Pay cash</button>
+        <button id="loan" aria-pressed="false">Borrow 80%</button>
+        <button id="advance" aria-pressed="false">Ask Lumen</button>
+      </div>
+      <div id="transfer" hidden>
+        <label for="when">Lumen’s $150,000 advance</label>
+        <select id="when">
+          <option value="pledged">11:00 · Agreement signed</option>
+          <option value="paid">11:50 · Transfer cleared</option>
+          <option value="late">12:10 · Transfer cleared</option>
+        </select>
+      </div>
+      <p id="terms"></p>
+      <details id="extra">
+        <summary>Test an extra installation cost</summary>
+        <label for="fee">What if the crew needs additional work paid at order time?</label>
+        <input id="fee" type="range" min="0" max="20000" step="500" value="0">
+        <div class="caption"><span>$0</span><output for="fee" id="feeValue"></output><span>$20,000</span></div>
+        <p>Illustrative overrun beyond the startup reserve. This applies to every plan you compare.</p>
+      </details>
+    </div>
+    <div class="ledger" aria-live="polite" aria-atomic="true">
+      <small>Cash test &nbsp; / &nbsp; At the order deadline</small>
+      <h2 id="result"></h2>
+      <div id="coverage"></div>
+      <div id="bridge"></div>
+      <p id="explain"></p>
+      <button id="decide">Send for approval →</button>
+      <p id="answer" hidden></p>
+    </div>
+  </section>
+  <details><summary>Trace Kite’s receipt and the equipment quote</summary>
+    <div id="trace"></div>
+    <p>One fictional CEO run with no deposit on Hall 02. Equipment prices include the server media assumption. The sample lender’s minimum, reserve and advance are scenario terms. A cleared advance can fund equipment here and reduces future customer payments by the same amount.</p>
+    <p>The cash test includes the extra installation cost you select. It excludes taxes, service margins and future loan payments. A real investment decision needs a full cash forecast.</p>
+  </details>
+  <footer>Practice only · A supplied company · No purchase or change to your game balance</footer>
+</main>
+<script src="../supply.js?v=kite45"></script>
+<script src="../lumen.js?v=5c1a0b7222"></script>
+<script src="model.js"></script>
+<script src="desk.js"></script>
+</html>
