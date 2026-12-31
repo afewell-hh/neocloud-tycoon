@@ -20,10 +20,10 @@ strong,#result{display:block;font-size:clamp(25px,2.5vw,33px);font-weight:680;le
 i{display:block;background:#0c1b26;box-shadow:0 6px #081620;border:1px solid #6992a8;border-radius:3px;padding:5px 3px;transform:skewY(-6deg)}
 u{display:block;background:repeating-linear-gradient(to right,#385267 0 2px,#21374b 2px 4px);border-left:3px solid #90dafa;height:10px;margin:3px 0}
 .caption{font-size:14px;color:var(--dim);margin-top:6px}
-.choices{display:flex;flex-wrap:wrap;gap:6px}
+.choices,#decision{display:flex;flex-wrap:wrap;gap:6px}
 button,select{min-height:46px;background:#162f43;color:white;font:inherit;font-weight:600;border:1px solid #49657b;border-radius:9px;cursor:pointer;padding:10px;max-width:100%}
 button{flex:auto}
-button[aria-pressed=true],#decide{background:var(--mint);color:#09242b;border-color:var(--mint)}
+button[aria-pressed=true]{background:var(--mint);color:#09242b;border-color:var(--mint)}
 button:hover{border-color:white}
 :focus-visible{outline:3px solid #ffd491;outline-offset:3px}
 #transfer,#terms,#explain,#answer,details p,#trace{margin-top:14px}
@@ -34,7 +34,12 @@ select{width:100%}
 #coverage{font-size:14px;font-weight:600;color:var(--accent);margin:8px 0 12px;padding-left:10px;border-left:3px solid var(--accent)}
 .row{padding:6px 0;border-bottom:1px solid #293e51;color:var(--dim);font-size:15px}
 .row b{color:white;font-variant-numeric:tabular-nums}
-#decide{margin-top:14px;width:100%}
+#decision{margin-top:14px}
+#decision button{flex:1 1 140px}
+#compare,#service{margin-top:12px;padding:6px 12px 12px;background:#142d42;border-radius:10px;font-size:14px;color:var(--dim)}
+#service .row{border:0}
+#bridge .row:nth-child(5){color:var(--mint);font-weight:650}
+#bridge .row:nth-child(5) b{color:inherit}
 details{padding:15px 20px}
 summary{cursor:pointer;color:#bbe0ff;font-weight:650}
 footer{padding:18px 0 36px;color:var(--dim);font-size:14px}

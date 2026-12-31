@@ -27,36 +27,64 @@
     const fee=Number(get('fee').value)*100
     get('feeValue').textContent='Extra '+usd(fee)
     get('fee').setAttribute('aria-valuetext',usd(fee))
-    const f=fundingCheck({bank,fee,quote,buffer,floor:readyFloor,choice,transfer:get('when').value})
+    const transfer=get('when').value
+    const assess=transfer=>fundingCheck({bank,fee,quote,buffer,floor:readyFloor,choice,transfer})
+    const f=assess(transfer)
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.id===choice)))
     get('transfer').hidden=choice!=='advance'
-    const text={
+    const terms={
       cash:'Kite’s first payment is already in the bank. The next invoice won’t clear by noon.',
       loan:'The requested '+usd(f.requested)+' falls below this fictional lender’s $5M minimum loan. The lender declines. No loan proceeds are available.',
-      advance:f.advance?'The unrestricted funds cleared in time. Lumen gets a $150,000 credit against future service. This is cash with an obligation.':
-        get('when').value==='late'?'The transfer arrives after the quote expires. Ask the supplier to renew the price before reconsidering.':'Lumen has signed. Check the bank before counting the advance. You can change the transfer time above.'
+      paid:'The bank clears the transfer at 11:50 with no restrictions. You can spend it immediately.',
+      pledged:'Lumen signed at 11:00. No money has arrived by noon.',
+      late:'The transfer clears at 12:10, ten minutes after the quote expires.',
+      released:'The transfer clears at 11:50. The bank completes its review at noon, just in time. What if it takes one more minute?',
+      held:'The transfer clears at 11:50. The bank blocks all $150,000 pending review until 12:01. What if it releases the funds at noon?'
     }
-    get('terms').textContent=text[choice]
-    get('bridge').innerHTML=row('Cash after Kite paid',bank)+row('New cash by noon',f.advance)+
+    const plan=choice==='advance'?transfer:choice
+    get('terms').textContent=terms[plan]
+    get('compare').hidden=plan!=='released'&&plan!=='held'
+    if(!get('compare').hidden){
+      get('margins').innerHTML=row('Noon release',assess('released').margin)+row('12:01 release',assess('held').margin)
+    }
+    get('bridge').innerHTML=row('Cash after Kite paid',bank)+row('Cleared by noon',f.advance)+
+      row('Bank balance',f.balance)+row('On hold at noon',-f.restricted)+row('Usable funds',f.usable)+
       row('New equipment',-quote)+(fee?row('Extra installation',-fee):'')+row('Left after purchase',f.after)+
       row('Minimum cash',-readyFloor)+row('Startup reserve',-buffer)
+    get('service').hidden=choice!=='advance'
+    get('service').innerHTML=row('Service owed at noon',f.serviceOwed)+
+      (f.serviceOwed?'Lumen gets this credit on future invoices even if you delay the order.':
+        plan==='late'?'The $150,000 service credit starts at 12:10.':'The service credit starts when the money clears.')
     get('result').textContent=usd(Math.abs(f.margin))+(f.ready?' above reserves':' short')
     const threshold=readyFloor+buffer
     get('coverage').textContent=(f.ready?'Reserves covered':'Below minimum')+' · '+
       (100*f.after/threshold).toFixed(2)+'% of '+usd(threshold)
     get('desk').classList.toggle('pass',f.ready)
-    get('explain').textContent=f.ready?'Both reserves are covered. Would you take the proposal to the board?':
-      'You need $1,100,000 left after buying. Try another plan or hold the order.'
-    const btn=get('decide')
-    btn.textContent=f.ready?'Send for approval →':'Hold the order →'
+    get('explain').textContent='What would you tell the board? Explain whether the funds available at noon protect both reserves.'
     get('answer').hidden=true
-    btn.onclick=()=>{
-      get('answer').textContent=f.ready?
-        'Board review requested in this example. Only '+usd(f.margin)+' remains above reserves. Use “Test an extra installation cost” to see what would reverse this decision. No order placed.':
-        'Order held. At noon you have '+usd(bank+f.advance)+' in cash. Negotiate more upfront or seek a new quote. You can still compare the options.'
-      get('answer').hidden=false
-      get('answer').scrollIntoView({block:'nearest'})
+    function decide(seek){
+      const next={
+        cash:'Ask Lumen for an advance that you can use by noon.',
+        loan:'The loan was declined. Try a customer advance.',
+        pledged:'Confirm receipt and release before counting the advance.',
+        late:'Request a new quote for after the transfer clears.',
+        held:'Ask the supplier for an extension past 12:01 or secure a noon release.',
+        released:'Reduce installation costs or negotiate more upfront.',
+        paid:'Reduce installation costs or negotiate more upfront.'
+      }
+      const answer=get('answer')
+      const short='Only '+usd(f.usable)+' is usable at noon. Buying leaves you '+usd(-f.margin)+' short. '+next[plan]
+      answer.textContent=f.ready?
+        (seek?'Board review requested. Both reserves are covered with '+usd(f.margin)+' to spare. Test an installation overrun before committing.':
+          'Order held. The quote fits with '+usd(f.margin)+' to spare, but waiting risks losing that price. Confirm installation costs and ask for an extension.'):
+        (seek?'Approval blocked. Order held. ':'Order held. ')+short
+      if(f.serviceOwed)answer.textContent+=' You still owe Lumen '+usd(f.serviceOwed)+' in service.'
+      answer.textContent+=' No order placed.'
+      answer.hidden=false
+      answer.scrollIntoView({block:'nearest'})
     }
+    get('hold').onclick=()=>decide(false)
+    get('decide').onclick=()=>decide(true)
   }
   buttons.forEach(b=>b.onclick=()=>{choice=b.id; render()})
   get('when').onchange=render
