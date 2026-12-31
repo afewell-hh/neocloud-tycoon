@@ -37,7 +37,13 @@ async function fits(p){
 for(const width of [320,390,1366]){
   test('compare identical demand draws and delayed starts at '+width,async t=>{
     const p=await player(t,width)
+    // A navigation can commit before the deferred forecast script runs.
+    if(width===320)await p.route('**/market/desk.js*',async route=>{
+      await new Promise(done=>setTimeout(done,600))
+      await route.continue()
+    })
     await p.click('a[href="market/index.html"]')
+    await p.waitForLoadState('domcontentloaded')
     await fits(p)
     assert.equal(await p.innerText('#average'),'$7,372.80')
     await p.click('#math summary')
