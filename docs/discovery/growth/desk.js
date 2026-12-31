@@ -23,7 +23,81 @@
     row('New servers · 8 × $650,000',8*65000000)+row('Switches · 12 × $24,000',12*2400000)
   let choice='cash'
   const buttons=[...document.querySelectorAll('.choices button')]
+  const workloads=[...document.querySelectorAll('#workload button')]
+  const amounts=[...document.querySelectorAll('#amounts button')]
+  const billing=get('billing')
+  function clearBill(){
+    billing.hidden=true
+    get('statement').textContent=''
+    get('settle').hidden=true
+    for(const b of [...workloads,...amounts,get('settle')])b.onclick=null
+  }
+  function rehearse(f,fee,seek){
+    billing.hidden=false
+    get('purchase').textContent=usd(f.balance)+' in the bank − '+usd(quote)+' equipment − '+
+      usd(fee)+' extra installation = '+usd(f.after)+' cash, including both reserves.'
+    function select(hours){
+      const bill=fundingCheck.firstBill(f,seek,hours)
+      const statement=get('statement')
+      const settle=get('settle')
+      settle.hidden=true
+      settle.onclick=null
+      workloads.forEach(b=>{
+        b.setAttribute('aria-pressed',String(Number(b.dataset.hours)===hours))
+        b.onclick=()=>{if(Number(b.dataset.hours)!==hours)select(Number(b.dataset.hours))}
+      })
+      const meter=get('meter').firstElementChild
+      const utilization=100*hours/(64*720)
+      meter.style.width=utilization+'%'
+      meter.style.setProperty('--prepaid',100*f.serviceOwed/bill.charge+'%')
+      get('meter').style.setProperty('--threshold',100*(30000/(64*720))+'%')
+      get('usage').textContent=utilization.toFixed(1)+'% of capacity'
+      get('gross').textContent='$'+(bill.charge/100).toLocaleString('en-US')
+      const usage=row('Accepted service',bill.charge)
+      const preview=usage+row('Prepaid credit',f.serviceOwed)+row('Bank after purchase',bill.bank)
+      statement.innerHTML=preview+'<p>Choose a bill amount to close the period.</p>'
+      function showBill(){
+        const open=bill.due-bill.received
+        const title=open?' outstanding':bill.received?' collected':' due'
+        const note=open?'The invoice is open. Cash stays flat until the transfer clears.':
+          bill.received?'Payment cleared once. The original advance was already in the bank.':
+          bill.owed?'Carry the remaining credit into next period. No new cash arrives.':
+                    'The advance covers this period exactly. No payment remains.'
+        statement.innerHTML='<strong>'+usd(open||bill.received)+title+'</strong>'+
+          usage+row('Advance applied',-bill.applied)+row('Service still owed',bill.owed)+
+          row('New cash received',bill.received)+row('Balance due',open)+row('Bank cash',bill.bank)+'<p>'+note+'</p>'
+        settle.hidden=!open
+      }
+      amounts.forEach(b=>{
+        b.disabled=false
+        b.removeAttribute('aria-pressed')
+        const amount={zero:0,partial:3000000,gross:bill.charge}[b.id]
+        b.onclick=()=>{
+          if(!bill.issue(amount)){
+            const delta=amount-bill.due
+            const hint=delta>0?' too high. Deduct prepaid service before billing.':' too low. The advance covers only 30,000 GPU-hours.'
+            statement.innerHTML=preview+
+              '<p class="feedback">'+usd(Math.abs(delta))+hint+' Try again. No bill issued.</p>'
+          }else{
+            amounts.forEach(other=>{
+              other.disabled=true
+              other.setAttribute('aria-pressed',String(other===b))
+            })
+            showBill()
+          }
+          statement.parentElement.scrollIntoView({block:'nearest'})
+        }
+      })
+      settle.onclick=()=>{
+        bill.settle()
+        settle.onclick=null
+        showBill()
+      }
+    }
+    select(24000)
+  }
   function render(){
+    clearBill()
     const fee=Number(get('fee').value)*100
     get('feeValue').textContent='Extra '+usd(fee)
     get('fee').setAttribute('aria-valuetext',usd(fee))
@@ -86,12 +160,19 @@
       if(f.serviceOwed)answer.textContent+=' You still owe Lumen '+usd(f.serviceOwed)+' in service.'
       answer.textContent+=' No order placed.'
       answer.hidden=false
-      answer.scrollIntoView({block:'nearest'})
+      if(seek&&f.ready&&f.serviceOwed){
+        if(billing.hidden)rehearse(f,fee,seek)
+        get('billTitle').focus({preventScroll:true})
+        billing.scrollIntoView({block:'start'})
+      }else{
+        clearBill()
+        answer.scrollIntoView({block:'nearest'})
+      }
     }
     get('hold').onclick=()=>decide(false)
     get('decide').onclick=()=>decide(true)
   }
-  buttons.forEach(b=>b.onclick=()=>{choice=b.id; render()})
+  buttons.forEach(b=>b.onclick=()=>{if(choice!==b.id){choice=b.id; render()}})
   get('when').onchange=render
   get('fee').oninput=render
   render()
