@@ -31,8 +31,7 @@ button:hover{border-color:white}
 select{width:100%}
 #result,#answer{color:var(--accent)}
 .pass{--accent:var(--mint)}
-#meter{height:7px;background:#395369;border-radius:6px;overflow:hidden;margin:14px 0}
-#meter div{height:100%;background:var(--accent)}
+#coverage{font-size:14px;font-weight:600;color:var(--accent);margin:8px 0 12px;padding-left:10px;border-left:3px solid var(--accent)}
 .row{padding:6px 0;border-bottom:1px solid #293e51;color:var(--dim);font-size:15px}
 .row b{color:white;font-variant-numeric:tabular-nums}
 #decide{margin-top:14px;width:100%}

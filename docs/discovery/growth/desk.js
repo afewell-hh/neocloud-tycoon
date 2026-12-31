@@ -41,7 +41,9 @@
       row('New equipment',-quote)+(fee?row('Extra installation',-fee):'')+row('Left after purchase',f.after)+
       row('Minimum cash',-readyFloor)+row('Startup reserve',-buffer)
     get('result').textContent=usd(Math.abs(f.margin))+(f.ready?' above reserves':' short')
-    get('meter').firstChild.style.width=Math.max(0,Math.min(100,f.after/(readyFloor+buffer)*100))+'%'
+    const threshold=readyFloor+buffer
+    get('coverage').textContent=(f.ready?'Reserves covered':'Below minimum')+' · '+
+      (100*f.after/threshold).toFixed(2)+'% of '+usd(threshold)
     get('desk').classList.toggle('pass',f.ready)
     get('explain').textContent=f.ready?'Both reserves are covered. Would you take the proposal to the board?':
       'You need $1,100,000 left after buying. Try another plan or hold the order.'
@@ -51,7 +53,7 @@
     btn.onclick=()=>{
       get('answer').textContent=f.ready?
         'Board review requested in this example. Only '+usd(f.margin)+' remains above reserves. Use “Test an extra installation cost” to see what would reverse this decision. No order placed.':
-        'Order held. You keep '+usd(bank+f.advance)+' in cash. Negotiate more upfront or seek a new quote. You can still compare the options.'
+        'Order held. At noon you have '+usd(bank+f.advance)+' in cash. Negotiate more upfront or seek a new quote. You can still compare the options.'
       get('answer').hidden=false
       get('answer').scrollIntoView({block:'nearest'})
     }
