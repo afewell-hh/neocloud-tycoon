@@ -33,6 +33,22 @@ for(const width of [320,390,1366]){
       await p.click('#decide')
       assert.match(await p.innerText('#answer'),option==='paid'?/10,874.02/:/held/i)
     }
+    for(const option of ['held','released']){
+      await p.selectOption('#when',option)
+      const blocked=option==='held'
+      assert.match(await p.innerText('#compare'),/Noon release\s+\$10,874.02.*12:01 release\s+−\$139,125.98/s)
+      const bridge=await p.innerText('#bridge')
+      assert.match(bridge,/Bank balance\s+\$6,598,874.02/)
+      assert.match(bridge,blocked?/On hold at noon\s+−\$150,000.00/:/On hold at noon\s+\$0.00/)
+      assert.match(bridge,blocked?/Usable funds\s+\$6,448,874.02/:/Usable funds\s+\$6,598,874.02/)
+      assert.match(await p.innerText('#service'),/Service owed at noon\s+\$150,000.00/)
+      await p.locator('#hold').press('Enter')
+      assert.match(await p.innerText('#answer'),/^Order held.*owe Lumen/)
+      await p.locator('#decide').press('Enter')
+      assert.match(await p.innerText('#answer'),blocked?/Approval blocked.*139,125.98.*12:01/:/Board review requested.*10,874.02/)
+      await fits()
+    }
+    await p.selectOption('#when','paid')
     await p.click('#extra summary')
     const setFee=value=>p.locator('#fee').evaluate((el,n)=>{
       el.value=String(n)
@@ -42,11 +58,21 @@ for(const width of [320,390,1366]){
     assert.match(await p.innerText('#result'),/374.02 above/)
     assert.match(await p.innerText('#coverage'),/Reserves covered/)
     await setFee(11000)
+    await p.selectOption('#when','released')
+    assert.match(await p.innerText('#compare'),/−\$125.98.*−\$150,125.98/s)
+    await p.selectOption('#when','paid')
+    assert.equal(await p.isVisible('#compare'),false)
     assert.match(await p.innerText('#result'),/125.98 short/)
     assert.match(await p.innerText('#coverage'),/Below minimum .*99.99%/)
     await p.locator('#fee').press('End')
     assert.match(await p.innerText('#result'),/9,125.98 short/)
     assert.equal(await p.isVisible('#answer'),false)
+    await p.selectOption('#when','held')
+    for(const button of ['#hold','#decide']){
+      await p.locator(button).press('Enter')
+      assert.match(await p.innerText('#answer'),/159,125.98 short.*still.*9,125.98.*owe Lumen/s)
+    }
+    await p.selectOption('#when','paid')
     await p.click('main > details summary')
     assert.match(await p.innerText('main > details'),/includes the extra installation cost you select/)
     assert.match(await p.innerText('#bridge'),/Extra installation.*?20,000.00/s)

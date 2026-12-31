@@ -31,3 +31,27 @@ test('One cent of installation overrun reverses a fully funded quote at equality
   assert.equal(run('advance','paid',{fee:1087403}).ready,false)
   assert.throws(()=>run('advance','paid',{fee:-1}))
 })
+test('A noon release changes spending power without changing receipt or service owed',()=>{
+  const released=run('advance','released')
+  const held=run('advance','held')
+  assert.deepEqual(released,run('advance','paid'))
+  for(const f of [released,held]){
+    assert.equal(f.balance,659887402)
+    assert.equal(f.serviceOwed,15000000)
+    assert.equal(f.usable,f.balance-f.restricted)
+  }
+  assert.equal(held.restricted,15000000)
+  assert.equal(held.usable,644887402)
+  assert.equal(held.margin,-13912598)
+  assert.equal(held.ready,false)
+  assert.equal(released.restricted,0)
+  assert.equal(released.usable,659887402)
+  assert.equal(run('advance','released',{fee:1087402}).ready,true)
+  assert.equal(run('advance','released',{fee:1087403}).ready,false)
+  for(const f of [run('advance','pledged'),run('advance','late'),run('cash','held'),run('loan','released')]){
+    assert.equal(f.serviceOwed,0)
+    assert.equal(f.balance,644887402)
+    assert.equal(f.restricted,0)
+  }
+  assert.throws(()=>run('advance','unknown'))
+})

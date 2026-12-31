@@ -62,7 +62,12 @@ test('The parity edition has all 101 original release paths',()=>{
   const campaign=files=>Object.keys(files).filter(key=>!key.startsWith('engineering/')).sort()
   assert.deepEqual(campaign(manifest),campaign(prior))
   const changed=campaign(prior).filter(name=>manifest[name]!==prior[name])
-  assert.deepEqual(changed,['campaign.css','guide.html','index.html','kite-start.js','return.js','supply.js'])
+  assert.deepEqual(changed,['campaign.css','growth/desk.css','growth/desk.js','growth/index.html','growth/model.js','guide.html','index.html','kite-start.js','return.js','supply.js'])
+  const pilot=fs.readFileSync(path.join(__dirname,'../docs/discovery/growth/index.html'),'utf8')
+  for(const name of ['desk.css','desk.js','model.js']){
+    assert.ok(pilot.includes('"'+name+'?v=55"'),name)
+  }
+  assert.ok(pilot.includes('"../supply.js?v=kite53"'))
   const home=fs.readFileSync(path.join(__dirname,'../app/site/index.html'),'utf8')
   assert.match(home,/campaign\.css\?v=return53/)
   assert.match(home,/return\.js\?v=kite53/)
