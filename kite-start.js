@@ -54,10 +54,12 @@
         <p>Your handover and service restoration are recorded here. Kite needs every server in this hall. You can’t rent the same capacity twice.</p>
         <h3>A second hall for Lumen Weather</h3>
         <p>Eight more servers and a separate fabric cost ${usd(cost)} in the CEO scenario. Test how much Northstar would need to contribute before startup reserves and fees.</p>
-        <label for="share">Illustrative equipment financing</label>
+        <label for="share">If financing were approved</label>
         <select id="share"><option value="0">0% · Self-funded</option><option value="60">60% financed</option><option value="80">80% financed</option></select>
         <div role="status" id="gap"></div>
         <p class="note">What-if only. No lender offer or purchase. A loan this size may fall below a lender’s minimum. Budget separately for repayments, installation and operating reserves.</p>
+        <a href="growth/?from=kite">Can you fund eight servers by noon? →</a>
+        <p class="note">Try a supplied CEO balance after Kite pays. Nothing carries over to your company.</p>
         <h3>Another route · Improve service for Kite</h3>
         <p>A managed service could raise revenue on existing hardware. First find out what Kite would pay, what software and support cost, and whether the contract allows it.</p>
         <a href="engineering/">Return to your engineering path →</a>`
