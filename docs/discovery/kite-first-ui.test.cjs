@@ -101,3 +101,21 @@ test('Blocked storage still permits study without unlocking growth',{skip:!url},
   await p.click('[data-return][href="../study/"]')
   await p.waitForURL(url+'engineering/study/')
 })
+
+test('Returning CEO sees where to check a saved order without accepting its contents', {skip:!url}, async t=>{
+  const p=await visit(t,320)
+  const key='neocloud-tycoon:ready-order'
+  await p.evaluate(k=>localStorage.setItem(k,'<span id="unknown">unusable</span>'),key)
+  const before=await data(p)
+  await p.reload()
+  await fits(p)
+  assert.match(await p.innerText('#kitePitch'),/ready.hall order/i)
+  await p.click('#openKite')
+  await fits(p)
+  assert.match(await p.innerText('#startCEO'),/saved order/i)
+  assert.match(await p.innerText('#kiteBrief'),/At founding/i)
+  await p.click('#startCEO')
+  await p.locator('#discardOrder').waitFor()
+  assert.equal(await p.locator('#resumeOrder,#unknown').count(),0)
+  assert.deepEqual(await data(p),before)
+})

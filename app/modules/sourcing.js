@@ -57,6 +57,7 @@ const readyOrders=(()=>{
       if(!confirm('Discard this ready-hall order? Engineering progress and saved invitations stay here.'))return
       try{
         if(!await replace(raw,null)){status.textContent=changed;return}
+        window.dispatchEvent(new Event('ready-order-discarded'))
         if(!box.isConnected || el('desk').hidden)return
         sourcing()
         el('orderCard').textContent='Order discarded.'
