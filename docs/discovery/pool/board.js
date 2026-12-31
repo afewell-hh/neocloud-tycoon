@@ -118,5 +118,9 @@
   id('poolOpen').onclick=show
   id('poolHome').onclick=e=>{e.preventDefault();show()}
   draw()
-  if(location.hash==='#operations')show()
+  function shortcut(){
+    if(location.hash==='#operations'&&!document.querySelector('dialog[open]'))show()
+  }
+  window.addEventListener('hashchange',shortcut)
+  shortcut()
 })()

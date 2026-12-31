@@ -105,3 +105,16 @@ test('home and Lark desk open the same board',async t=>{
   await p.waitForSelector('#opTeam')
   assert.match(await p.innerText('#poolTitle'),/held/)
 })
+test('returning from the leasing desk cannot lose an early CEO click',async t=>{
+  const p=await player(t,320,'market/index.html')
+  let resume
+  const gate=new Promise(resolve=>{resume=resolve})
+  await p.route('**/campaign.js*',async route=>{await gate;await route.continue()})
+  const homeward=p.click('#exit')
+  try{
+    await p.waitForSelector('#startCEO')
+    assert.ok(await p.isDisabled('#startCEO'))
+  }finally{resume();await homeward}
+  await p.click('#startCEO')
+  await p.waitForSelector('#task a[href*="turnover"]')
+})

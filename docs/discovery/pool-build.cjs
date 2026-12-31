@@ -18,6 +18,8 @@ function build(){
     assert.equal(parts.length,2,match)
     fs.writeFileSync(target,parts.join(match+extra))
   }
+  insert('index.html','<button id="startCEO"', ' disabled')
+  insert('campaign.js',"el('startCEO').onclick=sourcing", "\nel('startCEO').disabled=false")
   insert('index.html','<div id="position"></div>',`
     <div id="poolCard" hidden><small>Practice · Later shift</small>
       <h3 id="poolStatus"></h3><p id="poolHint"></p>
@@ -39,7 +41,8 @@ function build(){
   insert('index.html','<span id="boardAlert" role="status"></span>','<span id="poolBadge" hidden>Operations practice available</span>')
   insert('dashboard.js',"  el('proposal').hidden=!settlement","\n  if(el('poolCard')) el('poolCard').hidden=!settlement\n  if(el('poolBadge')) el('poolBadge').hidden=!settlement")
   const html=path.join(out,'index.html')
-  fs.writeFileSync(html,fs.readFileSync(html,'utf8').replace('dashboard.js?v=return37','dashboard.js?v=pool43'))
+  fs.writeFileSync(html,fs.readFileSync(html,'utf8').replace('dashboard.js?v=return37','dashboard.js?v=pool43')
+    .replace('campaign.js?v=market39','campaign.js?v=pool43'))
   insert('turnover/index.html','</footer>',`
 <p><a href="../index.html#operations">Next shift · Can you rent out the old worker? →</a></p>`)
   insert('turnover/engineer/index.html','</main>',`
