@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lark’s deadline · Northstar Compute | NeoCloud Tycoon</title>
+<link rel="stylesheet" href="desk.css?v=41">
+<script defer src="model.js?v=41"></script>
+<script defer src="desk.js?v=41"></script>
+</head>
+<body>
+<main>
+<header><a class="brand" href="../index.html"><span aria-hidden="true">◈</span> Northstar Compute</a>
+<nav aria-label="Practice navigation"><a href="../market/index.html">Leasing desk</a><a href="../index.html">Tycoon home</a></nav></header>
+<div class="topline"><span>CEO practice &nbsp; / &nbsp; Lark AI</span><span id="time">Hour 0 of 36</span></div>
+<h1 id="title" tabindex="-1">Is six hours worth $3,000?</h1>
+<p id="intro">Lark wants eight B300 servers for a training run. One worker needs replacing. You can pay for a faster handover, but a failed check could still cost you the booking.</p>
+<div class="brief"><strong>64 GPUs</strong><span>×</span><strong>$7 per GPU-hour</strong><span>=</span><strong>$448 per hour</strong></div>
+<noscript>Enable JavaScript to compare both crews.</noscript>
+<div id="app" hidden>
+<div class="layout">
+<section id="contract">
+  <div class="eyebrow">01 &nbsp; / &nbsp; Customer terms</div>
+  <h2>When does Lark walk away?</h2>
+  <p>The job must finish by hour 36. If you meet the minimum, Lark rents every remaining hour. Miss it and they book elsewhere.</p>
+  <fieldset>
+    <legend>Try a contract</legend>
+    <div class="terms">
+      <label><input type="radio" name="term" value="full" checked><span><b>Full run</b>Needs 24 hours</span></label>
+      <label><input type="radio" name="term" value="short"><span><b>Short run OK</b>Needs at least 18h</span></label>
+    </div>
+  </fieldset>
+  <div class="pair"><label for="risk">Chance of a retest</label><strong id="odds">25%</strong></div>
+  <input type="range" id="risk" min="0" max="100" step="1" value="25">
+  <p class="hint">A retest adds six hours to either crew’s schedule. Change this fictional assumption to see how much speed is worth.</p>
+  <div class="signal" id="signal" aria-live="polite"></div>
+</section>
+<section id="result" hidden></section>
+<section id="window">
+  <div class="eyebrow">02 &nbsp; / &nbsp; Handover window</div>
+  <h2 id="deadline"></h2>
+  <p class="hint" id="previewNote">Preview a schedule. Your retest probability determines the draw when you book.</p>
+  <div id="inspect" class="tabs" aria-label="Compare schedules" role="group">
+    <button id="clear" aria-pressed="true">First check passes</button>
+    <button id="retest" aria-pressed="false">Retest needed</button>
+  </div>
+  <div id="schedule"></div>
+  <div class="axis" aria-hidden="true"><span>0h</span><span>6</span><span>12</span><span>18</span><span>24</span><span>30</span><span>36h</span></div>
+  <p class="hint" id="timelineNote"></p>
+  <div id="decision">
+    <p>The priority fee is paid now, even if Lark leaves. Choose once to see how this shift turns out.</p>
+    <div class="book"><button id="standard">Book standard <small>No extra fee</small></button>
+      <button id="priority">Book priority <small>Pay $3,000</small></button></div>
+  </div>
+  <div id="comparison" hidden></div>
+</section>
+</div>
+<details id="details"><summary>How much should I pay to get ahead?</summary><div id="math"></div></details>
+<aside>
+  <div><div class="eyebrow">The engineer’s shift &nbsp; / &nbsp; Same order</div>
+    <h2>Server 09 passed. Can server 17 take its place?</h2>
+    <p>Read the change ticket and check Lark’s access after the move. The exercise opens in a new tab with the same crew and contract. Come back to this tab to keep your forecast.</p>
+  </div>
+  <a id="handoff" href="engineer/index.html" target="_blank" rel="noopener">Take the shift ↗</a>
+</aside>
+</div>
+<footer>Fictional practice · No account changes. Rent is earned after simulated delivery and collected later. Other costs are assumed equal. Reload to start a new rehearsal.</footer>
+<p><a href="../index.html#operations">Next shift · Can you rent out the old worker? →</a></p>
+</main>
+</body>
+</html>
