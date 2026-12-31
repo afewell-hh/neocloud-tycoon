@@ -483,7 +483,7 @@ function service(step){
     const closed=phase==='close',paid=phase==='paid'
     clock=closed?'Hour 730 · First invoice':'Hour 731 · Next billing period'
     title=closed?'The bill is out. Cash is down.':paid?'Kite’s payment cleared.':'The bank still shows no payment.'
-    lead=closed?'Server 17 recovered after 15 minutes. Northstar paid its operating costs. Kite owes the adjusted rent.':paid?'The bank received the first invoice amount once. Another hour of service is already accruing.':'Invoice outstanding the first invoice. Another hour of service is already accruing separately.'
+    lead=closed?'Server 17 recovered after 15 minutes. Northstar paid its operating costs. Kite owes the adjusted rent.':paid?'The bank received the first invoice amount once. One more hour of rent is unbilled.':'Kite still owes the first invoice. One more hour of rent is unbilled.'
     ask=closed?'Why did the bank balance fall?':'From opening funds to cash now'
     const bridge=line('Opening funds',money(opening*100))+line('Reservation fee',(outcome.fee?'−':'')+money(outcome.fee*100))+line('32 servers','−'+money(outcome.payment*100))+line('Operations','−'+money(frame.expense))+line('Payment received',(frame.collected?'+':'')+money(frame.collected))+line('Spendable cash',money(bank))
     const invoice=line('Gross rent · 730 hours',money(frame.gross))+line('Host 17 · 15 min × $57.80/h','−'+money(frame.credit))+line('First invoice',money(frame.invoice))

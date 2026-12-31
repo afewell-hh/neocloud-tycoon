@@ -53,6 +53,7 @@ for(const width of [320,390,1366]) test('Reserve or wait, then compare at '+widt
   await act(1)
   assert.equal(await p.innerText('#cash'),'$5,098,680.47')
   assert.match(await p.innerText('#serviceLedger'),/1,350,193.55/)
+  assert.match(await p.innerText('#lead'),/Kite still owes the first invoice/)
   await act(0)
   assert.equal(await p.innerText('#cash'),'$6,448,874.02')
   assert.match(await p.innerText('#serviceLedger'),/1,849.60/)
