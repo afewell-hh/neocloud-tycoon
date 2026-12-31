@@ -103,3 +103,5 @@ if(window.parent!==window && window.name==='northstar-leasing'){
   })
 }
 reset()
+if($('loading'))$('loading').hidden=true
+document.querySelector('.layout').removeAttribute('inert')
