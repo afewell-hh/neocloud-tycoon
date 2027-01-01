@@ -1,0 +1,23 @@
+// Rebuild the older market edition from Tycoon Git history, regardless of ROUTE_URL.
+const {test}=require('node:test')
+const assert=require('node:assert/strict')
+const {chromium}=require('playwright-core')
+
+test('historical market · opening the offline exercise from CEO offers only the enclosing exit',async t=>{
+  const {pathToFileURL}=require('node:url')
+  const dir=require('./market-build.cjs')()
+  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN})
+  t.after(()=>browser.close())
+  const p=await browser.newPage({viewport:{width:360,height:800}})
+  t.after(()=>p.close())
+  p.setDefaultTimeout(3000)
+  await p.goto(pathToFileURL(dir+'/index.html').href)
+  await p.click('#startCEO')
+  await p.click('#tryMarket')
+  const frame=p.frameLocator('#marketDesk iframe')
+  await frame.locator('#sell').click()
+  assert.equal(await frame.locator('#exit').isVisible(),false)
+  await p.click('#marketDesk form button')
+  await p.click('#readyRoute')
+  assert.match(await p.innerText('#supply #body'),/500,000/)
+})
