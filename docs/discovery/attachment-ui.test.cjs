@@ -157,6 +157,10 @@ for(const width of [320,390,1366]){
       assert.equal(await p.isVisible('#evidence'),false)
       assert.match(await p.innerText('#error'),/default namespace/)
       for(const id of ['context','vpc','connection','attachments'])await read(id)
+      if(!index){
+        assert.equal(await p.getAttribute(width<=420?'#compact':'#yaml','aria-pressed'),'true')
+        assert.ok(await p.locator('#output').evaluate(el=>el.scrollHeight<=el.clientHeight+1 && el.scrollWidth<=el.clientWidth+1))
+      }
       for(const mode of ['compact','yaml']){
         await key('#'+mode)
         const list=await p.innerText('#output')
@@ -171,6 +175,12 @@ for(const width of [320,390,1366]){
         await decide(correct)
         assert.equal(await p.isVisible('#handoff'),false)
         assert.ok(await p.innerText('#hint'))
+        assert.ok(await p.evaluate(()=>{
+          const hint=document.querySelector('#hint')
+          const rows=document.querySelector('#rows')
+          return document.activeElement===hint && hint.getBoundingClientRect().top>=0 &&
+            rows.getBoundingClientRect().bottom<=innerHeight
+        }))
       }
       await cite('kite-slot-57')
       if(!conflict){
