@@ -63,7 +63,7 @@ test('The parity edition has all 101 original release paths',()=>{
   const extra=['principal/desk.css','principal/desk.js','principal/index.html','principal/model.js','turnaround/index.html','turnaround/offer.css','turnaround/offer.js','turnaround/service.js']
   assert.deepEqual(campaign(manifest),[...campaign(prior),...extra].sort())
   const changed=campaign(prior).filter(name=>manifest[name]!==prior[name])
-  assert.deepEqual(changed,['campaign.css','growth/desk.css','growth/desk.js','growth/index.html','growth/model.js','guide.html','index.html','kite-opening.css','kite-start.js','return.js','supply.js'])
+  assert.deepEqual(changed,['campaign.css','growth/desk.css','growth/desk.js','growth/index.html','growth/model.js','guide.html','index.html','kite-opening.css','kite-start.js','practice.html','return.js','supply.js'])
   const pilot=fs.readFileSync(path.join(__dirname,'../docs/discovery/growth/index.html'),'utf8')
   const principal=fs.readFileSync(path.join(__dirname,'../docs/discovery/principal/index.html'),'utf8')
   for(const name of ['desk.css','desk.js','model.js']){
