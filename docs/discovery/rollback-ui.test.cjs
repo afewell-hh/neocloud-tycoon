@@ -47,6 +47,11 @@ for(const width of [320,390,1366])test('Rehearsal cleanup, separate service tick
   await press(root+'.query')
   await fits()
   const text=await p.innerText(root+'.result')
+  const summary=await p.innerText(root+'.original')
+  assert.match(summary,/Revert.*Synced/s)
+  assert.match(text,/--ignore-not-found -o yaml/)
+  assert.equal(await p.locator(root+'.result .flag').evaluate(el=>el.getClientRects().length),1)
+  if(!i)assert.match(summary,/ea847c4.*b891ff4/s)
   assert.match(text,i===2?/Exit code: 1/:/Exit code: 0/)
   if(i===3){
    assert.match(text,/d2ad-77/)
