@@ -36,13 +36,11 @@
     get('startEngineer').querySelector('small').textContent=underway?'Engineer · Continue learning':'Engineer · Guided learning'
     get('startCEO').querySelector('small').textContent=underway?'CEO · Start a separate run':'CEO · Business simulation'
     button.textContent=confirmed?'Hall 01 · Next move →':underway?'Continue the Kite deal →':'Review Kite’s offer →'
-    get('engineeringAction').textContent=confirmed?'Review your next move →':
+    get('engineeringAction').textContent=confirmed?'Return to operations →':
       awaiting?'Read Kite’s reply →':
       foundation()?'Operate the fabric →':'Check the installation →'
-    if(reviewed())get('startEngineer').href='#growth'
-    else get('startEngineer').href='engineering/'
     get('startEngineer').querySelector('span').textContent=reviewed()?
-      'Kite confirmed training resumed. Review the camera ticket or explore expansion plans.':
+      'Pick up your next task in Hall 01 or continue the topic you chose in Learn.':
       awaiting?'Only the customer can confirm that the training job is running again.':
       foundation()?'Your team installed 32 servers. Pick up the Hedgehog operations path and verify service for Kite.':
       'Follow a GPU to the switch as Professional Services builds the hall. Then operate the Hedgehog fabric and connect Kite.'
@@ -62,7 +60,7 @@
       const status=confirmed?'Confirmed':awaiting?'Awaiting Kite':'Access pending'
       get('kiteTitle').textContent='Hall 01 · Engineering progress'
       description.textContent=confirmed?
-        'Kite confirmed training resumed on all 32 servers. Review a maintenance ticket or plan what Northstar could build next.':
+        'Kite confirmed training resumed on all 32 servers. Your next job is to keep the service running.':
         awaiting?'You checked access after the move. Read Kite’s reply to find out if training resumed.':
         'The installation team handed over the servers. Connect Kite and verify service before asking for confirmation.'
       terms.innerHTML=`<div><dt>Installed</dt><dd>256 GPUs</dd></div><div><dt>B300 servers</dt><dd>32</dd></div><div><dt>Customer</dt><dd>Kite Robotics</dd></div><div><dt>Training</dt><dd>${status}</dd></div>`
