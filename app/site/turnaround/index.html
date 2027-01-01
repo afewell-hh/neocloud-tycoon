@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aster’s offer · Hall 02 | NeoCloud Tycoon</title>
+<link rel="stylesheet" href="../growth/desk.css?v=73">
+<link rel="stylesheet" href="offer.css?v=75">
+<script defer src="offer.js?v=75"></script>
+</head>
+<body>
+<header><a href="../growth/">← Fund Hall 02</a><a href="../">NeoCloud Tycoon</a></header>
+<main id="report" hidden>
+  <div class="tag">Hall 02 · CEO debrief · 12:30 UTC</div>
+  <h1>One missing receipt. <em>Eight servers waiting.</em></h1>
+  <p>At noon, host 29’s receipt covered an earlier software installation. The crew confirmed the current job at 12:30. Aster can start now, but the contract still ends at the original time.</p>
+  <section>
+    <div>
+      <small>Half an hour on hold</small>
+      <h2>Could seven hosts have started?</h2>
+      <p>Aster’s training run needs all eight. Compare that with another buyer who can run eight independent jobs and accepts each host separately.</p>
+      <div class="choices" role="group" aria-label="Acceptance terms">
+        <button id="together" aria-pressed="true">Aster · All together</button>
+        <button id="partial" aria-pressed="false">What if · Separately</button>
+      </div>
+      <div class="units" aria-hidden="true"></div>
+      <p id="held"></p>
+    </div>
+    <div class="ledger" aria-live="polite">
+      <small>Full window · Potential service</small>
+      <strong id="volume"></strong>
+      <p id="math"></p>
+      <h2>What can Northstar bill?</h2>
+      <p>These figures assume immediate acceptance and uninterrupted use. To calculate the invoice, confirm service records, rates and any agreed credits. A booking alone pays nothing here.</p>
+    </div>
+  </section>
+  <a href="?case=forward">Replay the CEO decision →</a>
+  <footer>Fictional practice · No service or cash posted</footer>
+</main>
+<main id="offer">
+  <div class="tag">Northstar Compute &nbsp; / &nbsp; CEO practice &nbsp; / &nbsp; Hall 02</div>
+  <h1>Can we promise <em>all eight by noon?</em></h1>
+  <p>Imagine you funded Hall 02 and served its first customer, Lumen Weather. Their lease just ended. Aster wants all eight servers together for one AI training run. You have one hour to secure the booking.</p>
+  <section>
+    <div>
+      <small>Operations log &nbsp; · &nbsp; 10:00 UTC</small>
+      <h2>The servers need fresh software</h2>
+      <p>Lumen released all eight servers at 10:00. The crew needs two hours to reinstall the software for Aster. This is called reimaging.</p>
+      <figure aria-label="Reimaging takes two hours. The offer expires halfway through.">
+        <div class="label"><span>10:00</span><b>11:00</b><span>12:00</span></div>
+        <div class="track"><span>Reimaging · 8 hosts</span></div>
+        <div class="label"><span>Released</span><b>Offer ends</b><span>Target</span></div>
+      </figure>
+      <p>The crew expects to finish by noon. Only a fresh check on each server can confirm that it’s ready.</p>
+      <details><summary>What is at stake?</summary>
+        <p>Eight servers with eight GPUs each give Aster 64 GPUs. The fixed service window starts at noon and lasts 730 hours. The full window gives you 46,720 potential GPU-hours.</p>
+        <p>A reservation holds that entire window for Aster. You lose the option to rent those servers to someone else. Handing over the servers and collecting cash come later.</p>
+      </details>
+    </div>
+    <div class="ledger">
+      <small>Aster &nbsp; / &nbsp; 64 GPUs &nbsp; / &nbsp; 730 hours</small>
+      <h2>Which deadline must you meet?</h2>
+      <p>Aster needs all eight together from noon. A late start shortens the run. The end stays fixed. Compare two booking rules.</p>
+      <noscript>Enable JavaScript to compare the two offers.</noscript>
+      <div class="choices" role="group" aria-label="Booking rule">
+        <button id="strict" aria-pressed="true">Ready first</button>
+        <button id="forward" aria-pressed="false">Book ahead</button>
+      </div>
+      <blockquote id="terms"></blockquote>
+      <h3>It’s 10:00. What do you do?</h3>
+      <div class="choices">
+        <button id="reserve">Accept the offer</button>
+        <button id="pass">Pass on it</button>
+      </div>
+      <div id="outcome" tabindex="-1" hidden>
+        <h2 id="decisionTitle"></h2>
+        <p id="reason"></p>
+        <a id="inspect" href="../engineering/clearance/" hidden>Take the noon shift as engineer →</a>
+        <button id="compare"></button>
+      </div>
+    </div>
+  </section>
+  <footer>Fictional practice · No real clock, account changes or game earnings</footer>
+</main>
+</body>
+</html>
