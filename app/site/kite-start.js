@@ -16,20 +16,25 @@
   function receipt(){
     const button=get('openKite')
     const underway=foundation()
+    const confirmed=reviewed()
+    get('chooseRole').hidden=!confirmed
+    get('offerNote').hidden=confirmed
+    get('kitePitch').querySelector('.k-label').textContent=confirmed?
+      'Northstar Compute · Engineering · Hall 01':'Northstar Compute · Your first customer'
     const saved=hasOrderSave()
     const returning=saved||!get('savedInvite').hidden
     intro.innerHTML=underway?(reviewed()?'Kite has Hall 01.<br><em>Plan your next move.</em>':'32 servers installed.<br><em>Operate the fabric.</em>'):original[0]
-    story.innerHTML=underway?(reviewed()?'All 256 GPUs are reserved. Take a maintenance ticket or explore what serving a second customer would take.':'Professional Services handed over Hall 01. Your next responsibility is Kite’s access and isolation. Continue the Hedgehog operations path.'):original[1]
+    story.innerHTML=underway?(reviewed()?'Kite confirmed training on all 256 GPUs. Review the camera ticket or try a loan decision in CEO practice. Your saved CEO runs stay separate.':'Professional Services handed over Hall 01. Your next responsibility is Kite’s access and isolation. Continue the Hedgehog operations path.'):original[1]
     get('kiteTitle').textContent=underway?'Kite Robotics · Your first deal':'Can you deliver 32 servers?'
     get('startEngineer').querySelector('small').textContent=underway?'Engineer · Continue learning':'Engineer · Guided learning'
     get('startCEO').querySelector('small').textContent=underway?'CEO · Start a separate run':'CEO · Business simulation'
-    button.textContent=reviewed()?'Plan your next move →':underway?'Continue the Kite deal →':'Review Kite’s offer →'
+    button.textContent=confirmed?'Hall 01 · Next move →':underway?'Continue the Kite deal →':'Review Kite’s offer →'
     get('engineeringAction').textContent=reviewed()?'Review your next move →':
       foundation()?'Operate the fabric →':'Check the installation →'
     if(reviewed())get('startEngineer').href='#growth'
     else get('startEngineer').href='engineering/'
     get('startEngineer').querySelector('span').textContent=reviewed()?
-      'Kite confirmed training resumed. Check a new maintenance ticket or explore expansion plans.':
+      'Kite confirmed training resumed. Review the camera ticket or explore expansion plans.':
       foundation()?'Your team installed 32 servers. Pick up the Hedgehog operations path and verify service for Kite.':
       'Follow a GPU to the switch as Professional Services builds the hall. Then operate the Hedgehog fabric and connect Kite.'
     if(returning && !underway){
@@ -42,7 +47,6 @@
     }
     if(saved)get('startCEO').querySelector('small').textContent='CEO · Check saved order'
     if(underway){
-      const confirmed=reviewed()
       const practiced=read('practice.v1.shift')
       const status=confirmed?'Confirmed':practiced?'Awaiting Kite':'Access pending'
       get('kiteTitle').textContent='Hall 01 · Engineering progress'
@@ -72,7 +76,11 @@
     get(show?'kiteTitle':'openKite').focus({preventScroll:true})
     window.scrollTo(0,0)
   }
-  get('openKite').onclick=()=>brief(true)
+  get('openKite').onclick=()=>{
+    if(reviewed())location.hash='growth'
+    else brief(true)
+  }
+  get('chooseRole').onclick=()=>brief(true)
   get('backToHall').onclick=()=>brief(false)
   function growth(){
     const dialog=get('growth')
@@ -93,7 +101,7 @@
         <section class="hallTicket">
           <small>Hall 01 · Optional maintenance</small>
           <h3>Kite moved its image processing job</h3>
-          <p>The maintenance ticket still names the old server. Help the technician find the new server’s switch port and compare the readings at both ends.</p>
+          <p>The ticket lists the old server. Find the new worker’s switch port and check whether Kite’s service replied after a link alert. This practice ticket starts over each time.</p>
           <a id="kiteMaintenance" href="engineering/trace/?case=3&from=growth">Review ticket →</a>
         </section>
         <section class="hallTicket">

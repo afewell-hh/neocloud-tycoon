@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="compare.css?v=5c1a0b7222">
 <link rel="stylesheet" href="topology.css?v=5c1a0b7222">
 <link rel="stylesheet" href="inspection.css?v=5c1a0b7222">
-<link rel="stylesheet" href="kite-opening.css?v=45">
+<link rel="stylesheet" href="kite-opening.css?v=67">
 <header><strong>◈ NeoCloud <em>Tycoon</em></strong><small id="chapter">Chapter 01 / First rent</small>
 <a href="https://github.com/afewell-hh/neocloud-tycoon/issues/1" target="_blank" rel="noopener noreferrer">Public feedback ↗</a></header>
 <main>
@@ -34,7 +34,8 @@
       <small class="k-label">Northstar Compute &nbsp; / &nbsp; Your first customer</small>
       <h1>One empty hall.<br><em>Build a neocloud empire.</em></h1>
       <p>You have <strong>$25 million</strong> and no servers. Kite Robotics needs <strong>256 GPUs</strong> to train its next model. Win the deal, bring the cluster online and collect your first rent.</p>
-      <div class="k-start"><button id="openKite" disabled>Review Kite’s offer &nbsp; →</button><span>No purchase or commitment</span></div>
+      <div class="k-start"><button id="openKite" disabled>Review Kite’s offer &nbsp; →</button><span id="offerNote">No purchase or commitment</span>
+        <button id="chooseRole" hidden>Choose a role</button></div>
     </div>
     <img src="campus.svg?v=5c1a0b7222" alt="Northstar’s first hall and two future expansion sites">
   </div>
@@ -136,5 +137,5 @@
 <script src="inspection-sim.js?v=5c1a0b7222"></script>
 <script src="inspection-ui.js?v=5c1a0b7222"></script>
 <dialog id="growth" aria-labelledby="growthTitle"><form method="dialog"><button>Close ×</button></form><div id="growthBody"></div></dialog>
-<script src="kite-start.js?v=65"></script>
+<script src="kite-start.js?v=67"></script>
 </html>
