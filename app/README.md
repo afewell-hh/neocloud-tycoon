@@ -33,7 +33,7 @@ export NODE_PATH="${work:?Set work to the build directory}/astro/node_modules"
 export CHROME_PATH="${CHROME_BIN:?Set CHROME_BIN to the Chrome executable}"
 export CHROME_BIN
 export ROUTE_URL=http://127.0.0.1:4321/neocloud-tycoon/
-node --test --test-concurrency=2 docs/discovery/{route,return,market,turnover,pool,kite-first,growth,order,turnaround,attachment,telemetry}-ui.test.cjs
+node --test --test-concurrency=2 docs/discovery/{route,return,market,turnover,pool,kite-first,growth,order,turnaround,attachment,telemetry,panel}-ui.test.cjs
 (cd "$work/astro" && npm run browser -- "${ROUTE_URL}engineering/")
 ```
 
