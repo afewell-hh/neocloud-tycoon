@@ -17,17 +17,38 @@ node scripts/check-source-build.cjs "$work/astro/dist" "$work/companion"
 site=$(node scripts/build-site.cjs "$work/astro/dist" "$work/companion")
 mkdir "$work/web"
 ln -s "$site" "$work/web/neocloud-tycoon"
+printf 'Build directory for browser checks: %s\n' "$work"
 python3 -m http.server 4321 --bind 127.0.0.1 --directory "$work/web"
 ```
 
-Open [the local game](http://127.0.0.1:4321/neocloud-tycoon/). Use a fresh temporary directory each time. For an offline rebuild, cache npm dependencies first and use `npm ci --offline`. To run browser verification in another Bash shell with playwright-core and Chrome available, set ROUTE_URL to the local game URL including the final slash, CHROME_BIN to Chrome and STUDIO_DIR to the Learning repository with both historical commits. The older offline comparison test requires that repository. The site build has no such dependency.
+Open [the local game](http://127.0.0.1:4321/neocloud-tycoon/). Use a fresh temporary directory each time. For an offline rebuild, cache npm dependencies first and use `npm ci --offline`.
+
+## Check the current game
+
+Keep the server running. In a second Bash shell at the Tycoon source root, set `work` to the build directory created above and `CHROME_BIN` to your Chrome executable. Reuse the locked Playwright dependency installed during the Astro build.
 
 ```bash
+set -eu
+export NODE_PATH="${work:?Set work to the build directory}/astro/node_modules"
+export CHROME_PATH="${CHROME_BIN:?Set CHROME_BIN to the Chrome executable}"
+export CHROME_BIN
 export ROUTE_URL=http://127.0.0.1:4321/neocloud-tycoon/
-node --test --test-concurrency=3 docs/discovery/{route,return,market,turnover,pool,kite-first,growth,order}-ui.test.cjs
-# From the extracted Astro directory
-npm run browser -- "${ROUTE_URL}engineering/"
+node --test --test-concurrency=2 docs/discovery/{route,return,market,turnover,pool,kite-first,growth,order}-ui.test.cjs
+(cd "$work/astro" && npm run browser -- "${ROUTE_URL}engineering/")
 ```
+
+These checks can run from a Tycoon source archive. Keep `ROUTE_URL` set, including the trailing slash. To verify a deployment, substitute its full project URL. Without this variable, several tests select older local builds. Report the URL and results separately from historical checks on [the release plan](https://github.com/afewell-hh/neocloud-tycoon/issues/14).
+
+## Compare the historical market exercise
+
+Use the same browser setup in a full Tycoon checkout with the old `gh-pages` history available. This separate test rebuilds the earlier CEO market from a pinned Pages commit and local patches. It opens a local file even when `ROUTE_URL` is set. No Learning Git history is needed.
+
+```bash
+git cat-file -e 'f6a3b8f23cfae4eacf4d6341e6d475024ce4bef0^{commit}' &&
+  node --test docs/discovery/market-history.test.cjs
+```
+
+If the commit is missing, use a full clone that includes the Pages branch. A source archive alone cannot run this comparison. Keep a missing historical result explicit in the review record.
 
 ## Where to edit
 
