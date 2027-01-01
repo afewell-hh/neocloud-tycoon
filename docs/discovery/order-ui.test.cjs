@@ -317,3 +317,29 @@ test('confirmed engineering opens Hall 01 without selecting either CEO save',{sk
   for(const id of ['resumeKite','resumeInvite','chooseRole'])assert.ok(await p.isVisible('#'+id))
   assert.deepEqual(await snapshot(p),confirmed)
 })
+
+for(const width of [320,1280])test('Learn preserves both CEO runs and the unfinished shift at '+width,{skip:!url},async t=>{
+  const p=await player(t,width)
+  await savedPair(p)
+  await p.evaluate(()=>{
+    for(const step of ['practice.v1.connection','path.v1.handover'])
+      localStorage.setItem('nct.studio.'+step,'yes')
+  })
+  const topic=url+'engineering/?topic=isolation'
+  const partial=await snapshot(p)
+  assert.ok(partial[key]&&partial[lumenKey])
+  await p.goto(topic)
+  assert.equal(await p.isVisible('#topic-goal'),true)
+  assert.equal(await p.isVisible('[data-step="shift"]'),true)
+  await fits(p)
+  assert.deepEqual(await snapshot(p),partial)
+  await p.evaluate(()=>{
+    for(const step of ['practice.v1.shift','path.v1.kite'])
+      localStorage.setItem('nct.studio.'+step,'yes')
+  })
+  const confirmed=await snapshot(p)
+  await p.goto(topic)
+  await p.waitForURL(url+'engineering/isolation/')
+  await fits(p)
+  assert.deepEqual(await snapshot(p),confirmed)
+})
