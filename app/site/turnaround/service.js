@@ -15,7 +15,7 @@ const asterReview = (() => {
     return {service,value:rate*service,decision:service===0?'exclude':'count'}
   }
   function open(id){
-    if(!Object.hasOwn(cases,id))return
+    if(!Object.hasOwn(cases,id))return false
     const get=name=>document.getElementById(name)
     get('offer').hidden=true
     get('evidence').hidden=false
@@ -71,6 +71,7 @@ const asterReview = (() => {
     get('atReport').onclick=()=>show(30)
     get('advanceReport').onclick=()=>{show(30);get('atReport').focus()}
     show(30)
+    return true
   }
   return {open,review}
 })()

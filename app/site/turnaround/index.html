@@ -81,11 +81,13 @@
         <div class="row"><span>Payment received</span><b>Unverified</b></div>
         <button id="advanceReport">Read the 12:30 report →</button>
         <div id="recap" hidden>
-          <h3>First half hour · All three histories</h3>
+          <details>
+            <summary>Compare answers for all three histories</summary>
           <div class="row"><span>1 · Service from 12:30</span><b>$0</b></div>
           <div class="row"><span>2 · Service from noon</span><b>$160</b></div>
           <div class="row"><span>3 · Ready at noon only</span><b>Pending</b></div>
-          <a id="finish" href="../growth/">Finish and return to Hall 02 →</a>
+          </details>
+          <a id="finish" href="?report=noon">Finish and return to Aster’s original handover →</a>
         </div>
         <a id="nextReport" href="../engineering/start-time/">Try another version of the handover →</a>
       </div>

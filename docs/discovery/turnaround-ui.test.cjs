@@ -124,9 +124,12 @@ for(const width of [320,390,1366]){
       assert.equal(await p.isVisible('#finish'),id==='unknown')
       if(id==='unknown'){
         assert.match(await p.innerText('#nextReport'),/Replay History 1/)
+        assert.equal(await p.isVisible('#recap .row:first-of-type'),false)
+        await enter('#recap summary')
         assert.match(await p.innerText('#recap'),/\$160/)
         await enter('#finish')
-        await p.waitForURL(base+'growth/')
+        await p.waitForURL(base+'turnaround/?report=noon')
+        assert.equal(await p.isVisible('#reviewStart'),true)
         await p.goto(base+'turnaround/?evidence=unknown')
         await enter('#hold')
       }
@@ -135,6 +138,9 @@ for(const width of [320,390,1366]){
     }
     await p.goto(base+'turnaround/?evidence=constructor')
     assert.equal(await p.isVisible('#offer'),true)
+    await enter('#reserve')
+    assert.equal(await p.isVisible('#outcome'),true)
+    assert.match(await p.innerText('#outcome'),/cannot accept/)
     assert.equal(await p.isVisible('#reconciled'),false)
   })
 }
