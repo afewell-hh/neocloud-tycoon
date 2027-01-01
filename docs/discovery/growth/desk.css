@@ -102,3 +102,6 @@ button:disabled{opacity:.85;cursor:default}
   #cashEvents b{text-align:left}
   .return{flex-direction:column;align-items:stretch;gap:12px}
 }
+.practiceMore{grid-column:1/-1;border-block:1px solid var(--edge);padding-block:14px}
+#cashSummary .practiceMore p{margin:5px 0 2px}
+.practiceMore a{display:inline-block;padding:10px 0;font-weight:650}
