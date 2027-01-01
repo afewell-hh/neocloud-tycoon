@@ -16,11 +16,18 @@ for(const width of [320,390,1366]){
     const submit=async command=>{await p.fill('#command',command);await enter('#command')}
     const saved=()=>p.evaluate(()=>JSON.stringify(Object.entries(localStorage)))
     const decide=value=>enter('[data-action="'+value+'"]')
+    const offset=selector=>p.locator(selector).evaluate(node=>node.getBoundingClientRect().top)
+    let menuTop,actionOffset
     const read=async id=>{
       await enter('[data-read="'+id+'"]')
       assert.equal(await p.isVisible('#record'),false)
       await enter('#run')
       assert.equal(await p.isVisible('#record'),true)
+      if(width<=390){
+        const top=await offset('#menu')
+        menuTop??=top
+        assert.ok(top>=0 && Math.abs(top-menuTop)<2,'Keep lookup controls visible at a fixed position across reads')
+      }
       assert.ok((await p.innerText('#target')).includes(await p.innerText('#host')))
       await fits()
     }
@@ -76,10 +83,20 @@ for(const width of [320,390,1366]){
         }
       }
       if(i===1||i===2)assert.ok((await p.innerText('#sample')).includes(i===1?'12:06:59':'12:07:00'))
+      if(width<=390 && i<3){
+        const relative=await offset('.options')-await offset('#reviewTitle')
+        actionOffset??=relative
+        assert.ok(Math.abs(relative-actionOffset)<2,'A switch reading should not displace the action buttons')
+      }
       await decide(answer)
       assert.equal(await p.isVisible('#handoff'),false)
       assert.match(await p.innerText('#hint'),/evidence/)
       await cite(['kite-worker','kite-worker','kite-worker-26','absent'][i])
+      if(width<=390 && i<3){
+        const relative=await offset('.options')-await offset('#reviewTitle')
+        actionOffset??=relative
+        assert.ok(Math.abs(relative-actionOffset)<2,'A switch reading should not displace the action buttons')
+      }
       await decide(answer)
       assert.equal(await p.isVisible('#handoff'),false)
       assert.match(await p.innerText('#hint'),i===3?/timed out/:/Connection/)
