@@ -63,7 +63,7 @@ test('The parity edition has all 101 original release paths',()=>{
   const extra=['principal/desk.css','principal/desk.js','principal/index.html','principal/model.js']
   assert.deepEqual(campaign(manifest),[...campaign(prior),...extra].sort())
   const changed=campaign(prior).filter(name=>manifest[name]!==prior[name])
-  assert.deepEqual(changed,['campaign.css','growth/desk.css','growth/desk.js','growth/index.html','growth/model.js','guide.html','index.html','kite-start.js','return.js','supply.js'])
+  assert.deepEqual(changed,['campaign.css','growth/desk.css','growth/desk.js','growth/index.html','growth/model.js','guide.html','index.html','kite-opening.css','kite-start.js','return.js','supply.js'])
   const pilot=fs.readFileSync(path.join(__dirname,'../docs/discovery/growth/index.html'),'utf8')
   const principal=fs.readFileSync(path.join(__dirname,'../docs/discovery/principal/index.html'),'utf8')
   for(const name of ['desk.css','desk.js','model.js']){
@@ -76,5 +76,6 @@ test('The parity edition has all 101 original release paths',()=>{
   assert.match(home,/campaign\.css\?v=return61/)
   assert.match(home,/return\.js\?v=kite53/)
   assert.match(home,/supply\.js\?v=kite53/)
-  assert.match(home,/kite-start\.js\?v=65/)
+  assert.match(home,/kite-opening\.css\?v=67/)
+  assert.match(home,/kite-start\.js\?v=67/)
 })
