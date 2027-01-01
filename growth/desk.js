@@ -18,11 +18,14 @@
     get('desk').outerHTML='<p>The underlying quote or terms changed. This case needs review.</p>'
     return
   }
+  get('sampleBank').textContent=usd(bank)
+  get('sampleFunds').hidden=false
   get('cost').textContent=usd(quote)
   get('trace').innerHTML=row('Opening funds',order.cash*100+(order.payment+order.fee)*100)+
     row('First hall reservation',-order.fee*100)+row('First hall purchase',-order.payment*100)+
     row('Kite gross rent',frame.gross)+row('Service credit',-frame.credit)+
     row('Operating expense',-frame.expense)+row('Available after collection',bank)+
+    '<h2>Hall 02 quote · Still unpaid</h2>'+
     row('New servers · 8 × $650,000',8*65000000)+row('Switches · 12 × $24,000',12*2400000)
   let choice='cash'
   const buttons=[...document.querySelectorAll('.choices button')]
