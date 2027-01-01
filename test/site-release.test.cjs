@@ -77,5 +77,5 @@ test('The parity edition has all 101 original release paths',()=>{
   assert.match(home,/return\.js\?v=kite53/)
   assert.match(home,/supply\.js\?v=kite73/)
   assert.match(home,/kite-opening\.css\?v=67/)
-  assert.match(home,/kite-start\.js\?v=73/)
+  assert.match(home,/kite-start\.js\?v=91/)
 })

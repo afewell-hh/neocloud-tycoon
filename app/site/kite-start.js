@@ -36,13 +36,11 @@
     get('startEngineer').querySelector('small').textContent=underway?'Engineer · Continue learning':'Engineer · Guided learning'
     get('startCEO').querySelector('small').textContent=underway?'CEO · Start a separate run':'CEO · Business simulation'
     button.textContent=confirmed?'Hall 01 · Next move →':underway?'Continue the Kite deal →':'Review Kite’s offer →'
-    get('engineeringAction').textContent=confirmed?'Review your next move →':
+    get('engineeringAction').textContent=confirmed?'Return to operations →':
       awaiting?'Read Kite’s reply →':
       foundation()?'Operate the fabric →':'Check the installation →'
-    if(reviewed())get('startEngineer').href='#growth'
-    else get('startEngineer').href='engineering/'
     get('startEngineer').querySelector('span').textContent=reviewed()?
-      'Kite confirmed training resumed. Review the camera ticket or explore expansion plans.':
+      'Training is running. A technician needs the switch port for Kite’s new camera worker.':
       awaiting?'Only the customer can confirm that the training job is running again.':
       foundation()?'Your team installed 32 servers. Pick up the Hedgehog operations path and verify service for Kite.':
       'Follow a GPU to the switch as Professional Services builds the hall. Then operate the Hedgehog fabric and connect Kite.'
