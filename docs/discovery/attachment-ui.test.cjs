@@ -116,11 +116,86 @@ for(const width of [320,390,1366]){
       if(i<3){await enter('#compact');await enter('#next')}
     }
     assert.equal(await saved(),before)
+    assert.equal(await p.getAttribute('#tryMove','href'),'?case=move')
+    assert.equal(await p.isVisible('#tryMove'),true)
     await enter('#finish')
     await p.waitForURL(base+'engineering/study/')
     await enter('a[href="../attachment/"]')
     await p.waitForURL(base+'engineering/attachment/')
     assert.equal(await p.textContent('#count'),'0 of 5 attempted')
     assert.equal(await saved(),before)
+  })
+}
+
+for(const width of [320,390,1366]){
+  test('Kite · same Connection, separate requested subnet snapshots at '+width,{skip:!base},async t=>{
+    const p=await browser.newPage({viewport:{width,height:780},reducedMotion:'reduce'})
+    const errors=[]
+    t.after(async()=>{await p.close();assert.deepEqual(errors,[])})
+    p.on('pageerror',error=>errors.push(error.message))
+    p.setDefaultTimeout(6500)
+    const key=id=>p.locator(id).press('Enter')
+    const cite=name=>p.locator('input[value="'+name+'"]').press('Space')
+    const decide=id=>key('[data-action='+id+']')
+    const read=async id=>{await key('[data-read='+id+']');await key('#run')}
+    const saved=()=>p.evaluate(()=>JSON.stringify(Object.entries(localStorage)))
+    const fits=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+    const reverse=width===1366
+    await p.goto(base+'engineering/attachment/?case=move'+(reverse?'&first=2':''))
+    await p.evaluate(()=>localStorage.setItem('company.cash','unchanged'))
+    const initial=await saved()
+    assert.match(await p.innerText('#moveIntro'),/server-17.*staging.*workers/s)
+    await fits()
+    await key('#beginMove')
+    for(const index of [0,1]){
+      const conflict=!!index===reverse
+      const correct=conflict?'conflict':'test'
+      assert.match(await p.innerText('#number'),new RegExp('Snapshot '+(index+1)+' of 2','i'))
+      assert.equal(await p.locator('#rows input,input:checked,#snapshot:visible,#handoff:visible').count(),0)
+      await p.fill('#command','kubectl get vpcattachment -n other -o yaml')
+      await key('#command')
+      assert.equal(await p.isVisible('#evidence'),false)
+      assert.match(await p.innerText('#error'),/default namespace/)
+      for(const id of ['context','vpc','connection','attachments'])await read(id)
+      for(const mode of ['compact','yaml']){
+        await key('#'+mode)
+        const list=await p.innerText('#output')
+        assert.match(list,/server-26--unbundled--leaf-04.*kite-practice\/workers/s)
+        assert.match(list,new RegExp('server-17--unbundled--leaf-03.*kite-practice/'+(conflict?'staging':'workers'),'s'))
+      }
+      await key('#review')
+      assert.equal(await p.locator('#rows input').first().inputValue(),index?'kite-slot-57':'kite-slot-41')
+      await fits()
+      for(const wrong of ['kite-slot-41','absent','unknown']){
+        await cite(wrong)
+        await decide(correct)
+        assert.equal(await p.isVisible('#handoff'),false)
+        assert.ok(await p.innerText('#hint'))
+      }
+      await cite('kite-slot-57')
+      if(!conflict){
+        await decide(correct)
+        assert.match(await p.innerText('#hint'),/Agent/)
+      }
+      await read('agent')
+      assert.match(await p.innerText('#sample'),/12:07:00.*up.*up/s)
+      for(const id of ['test','conflict','missing','retry','stale'].filter(id=>id!==correct)){
+        await decide(id)
+        assert.equal(await p.isVisible('#handoff'),false)
+      }
+      await decide(correct)
+      assert.ok(await p.isVisible('#handoff'))
+      const note=await p.innerText('#note')
+      assert.match(note,conflict?/kite-slot-57.*staging.*workers.*configuration team/s:/kite-slot-57.*workers.*no staging.*test team/s)
+      assert.match(note,/isolation remain unverified/)
+      assert.equal(await p.isVisible('#serviceTest'),!conflict)
+      assert.equal(await p.isVisible('#tryMove'),false)
+      await fits()
+      assert.equal(await saved(),initial)
+      if(!index)await key('#next')
+    }
+    await key('#finish')
+    await p.waitForURL(base+'engineering/study/')
+    assert.equal(await saved(),initial)
   })
 }
