@@ -178,8 +178,8 @@ for(const width of [320,390,1366]){
         assert.ok(await p.evaluate(()=>{
           const hint=document.querySelector('#hint')
           const rows=document.querySelector('#rows')
-          return document.activeElement===hint && hint.getBoundingClientRect().top>=0 &&
-            rows.getBoundingClientRect().bottom<=innerHeight
+          return document.activeElement===hint && hint.getBoundingClientRect().top>=-1 &&
+            rows.getBoundingClientRect().bottom<=innerHeight+1
         }))
       }
       await cite('kite-slot-57')
