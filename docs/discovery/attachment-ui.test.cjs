@@ -34,10 +34,14 @@ for(const width of [320,390,1366]){
     await submit('kubectl get vpcattachment -n other -o yaml')
     assert.equal(await p.isVisible('#record'),false)
     assert.match(await p.innerText('#error'),/namespace|scope/)
+    const cite=id=>p.locator('input[name=cite][value="'+id+'"]').press('Space')
     const steps=['missing','stale','test','retry']
     for(const [i,answer] of steps.entries()){
       assert.equal(await p.isVisible('#handoff'),false)
       assert.equal(await p.textContent('#count'),'0 of 5 attempted')
+      assert.equal(await p.locator('#evidence:visible,#snapshot:visible,#rows input,input:checked').count(),0)
+      assert.equal(await p.textContent('#sample'),'')
+      assert.equal(await p.innerText('#requestedName'),await p.innerText('#connection'))
       await decide(answer)
       assert.equal(await p.isVisible('#handoff'),false)
       assert.ok(await p.innerText('#hint'))
@@ -46,7 +50,20 @@ for(const width of [320,390,1366]){
       if(i>0)assert.equal(await p.getAttribute('#compact','aria-pressed'),'true')
       await enter('#again')
       assert.equal(await p.getAttribute(':focus','data-read'),'context')
+      assert.equal(await p.isVisible('#evidence'),false)
       await read('attachments')
+      await enter('#review')
+      assert.equal(await p.getAttribute(':focus','id'),'reviewTitle')
+      assert.equal(await p.locator('#rows input').count(),i===3?0:2)
+      assert.equal(await p.isVisible('#snapshot'),false)
+      assert.ok(await p.locator('#rows label').evaluateAll(labels=>labels.every(label=>{
+        const [name,connection,subnet]=label.querySelectorAll('b,code')
+        const box=el=>el.getBoundingClientRect()
+        return box(label).height>=44 && box(connection).top>=box(name).bottom &&
+          box(subnet).top>=box(connection).bottom && label.scrollWidth<=label.clientWidth
+      })), 'An attachment needs its own touch target and separate name, Connection and subnet lines')
+      await enter('#lookups')
+      assert.equal(await p.getAttribute(':focus','data-read'),'context')
       await enter('#compact')
       await fits()
       await enter('#yaml')
@@ -58,11 +75,25 @@ for(const width of [320,390,1366]){
           assert.match(await p.innerText('#record'),/lastHeartbeat/)
         }
       }
+      if(i===1||i===2)assert.ok((await p.innerText('#sample')).includes(i===1?'12:06:59':'12:07:00'))
+      await decide(answer)
+      assert.equal(await p.isVisible('#handoff'),false)
+      assert.match(await p.innerText('#hint'),/evidence/)
+      await cite(['kite-worker','kite-worker','kite-worker-26','absent'][i])
+      await decide(answer)
+      assert.equal(await p.isVisible('#handoff'),false)
+      assert.match(await p.innerText('#hint'),i===3?/timed out/:/Connection/)
+      const id=['absent','kite-worker-26','kite-worker','unknown'][i]
+      await cite(id)
+      await enter('#compact')
+      await enter('#yaml')
+      assert.equal(await p.locator('input:checked').inputValue(),id)
       await decide(steps[(i+1)%4])
       assert.equal(await p.isVisible('#handoff'),false)
       await decide(answer)
       assert.equal(await p.isVisible('#handoff'),true)
       await fits()
+      assert.match(await p.innerText('#note'),[/configuration team/,/Attachment kite-worker-26 .*12:06:59/,/Attachment kite-worker .*12:07:00/,/unknown/][i])
       if(answer==='test')assert.equal(await p.isVisible('#serviceTest'),true)
       else assert.equal(await p.isVisible('#serviceTest'),false)
       if(i<3){await enter('#compact');await enter('#next')}
