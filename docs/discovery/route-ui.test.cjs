@@ -116,6 +116,17 @@ for (const width of [320,390,1366]) test('A break on the cable check returns to 
   await p.reload()
   assert.ok(await p.isVisible('#job'))
   assert.equal(await p.isVisible('#priorLookup'),false)
+  if(width===1366){
+    await enter('#offline summary')
+    await p.selectOption('#serverFilter','compute-021')
+    await p.focus('#serverFilter')
+    for(let i=0;i<13;i++)await p.keyboard.press('Tab')
+    for(let i=0;i<11;i++){
+      await p.keyboard.press('Shift+Tab')
+      assert.ok(await p.evaluate(()=>document.activeElement.matches('#offline tbody button') &&
+        document.activeElement.getBoundingClientRect().top>=document.querySelector('#offline th').getBoundingClientRect().bottom))
+    }
+  }
   await p.fill('#sw','scaleout-plane-b-leaf-03')
   await p.fill('#port','E1/21/2')
   await enter('#job button[type=submit]')
@@ -136,6 +147,8 @@ for (const width of [320,390,1366]) test('A break on the cable check returns to 
   const action=p.locator('#job .go').first()
   await action.waitFor()
   assert.match(await action.innerText(),/Inspect server 17/)
+  assert.match(await p.innerText('#job'),/frontend-leaf-01.*host-17-front.*0\.96\.0/s)
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
   await action.press('Enter')
   await p.getByRole('button',{name:'Run kubectl get switches'}).waitFor()
   assert.equal(await p.innerText('#rate'),'$0.00')
