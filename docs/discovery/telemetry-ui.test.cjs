@@ -29,6 +29,7 @@ for(const width of [320,390,1366]){
    assert.equal(await p.isVisible('#result'),false)
    if(i){
     await press('#read')
+    assert.ok(await p.isVisible('#mismatch'))
     await press(answer)
     assert.equal(await p.isVisible('#accepted'),false)
     assert.ok(await p.innerText('#hint'))
@@ -38,6 +39,7 @@ for(const width of [320,390,1366]){
    assert.equal(await p.isVisible('#result'),false)
    await press('#read')
    assert.ok(await p.isVisible('#result'))
+   assert.equal(await p.isVisible('#mismatch'),false)
    await press('#raw')
    assert.ok(await fits())
    assert.ok((await p.innerText('#detail')).includes(target))
