@@ -308,7 +308,8 @@ test('confirmed engineering opens Hall 01 without selecting either CEO save',{sk
   for(const k of [key,lumenKey])assert.equal(confirmed[k],before[k])
   await fits(p)
   await click(p,'#openKite')
-  assert.ok(await p.isVisible('#kiteMaintenance'))
+  // Enter updates the hash before the browser delivers hashchange.
+  await p.locator('#kiteMaintenance').waitFor({state:'visible'})
   await p.keyboard.press('Escape')
   await p.waitForURL(url)
   await click(p,'#chooseRole')
