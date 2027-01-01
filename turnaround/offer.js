@@ -28,6 +28,7 @@
     compare(false)
     return
   }
+  if(query.has('evidence') && asterReview.open(query.get('evidence')))return
   let forward
   function showTerms(useForward){
     forward=useForward

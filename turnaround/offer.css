@@ -23,3 +23,19 @@ h3{font-size:17px;margin:18px 0 0}
 .units .waiting{border-color:var(--accent);border-style:dashed;color:var(--accent);background:#392f23}
 #volume{color:var(--mint);margin:12px 0}
 #loss{margin-top:12px;color:var(--accent);font-weight:650}
+
+.continue{padding:18px 0;border-block:1px solid var(--edge);margin-bottom:18px}
+.continue h2,.snapshot h2{margin-top:6px}
+#reviewStart,#nextReport,#advanceReport{display:inline-block;background:var(--mint);color:#09242b;font-weight:700;text-decoration:none;padding:13px 15px;border-radius:9px;margin-top:14px}
+#reviewStart:hover,#nextReport:hover,#advanceReport:hover{background:#cff9eb}
+.snapshot{margin:16px 0 12px;border-left:3px solid var(--mint);padding:10px 14px;background:#132c3e}
+.snapshot h2{font-size:19px}
+.actions{display:grid;gap:8px}
+#hint:not(:empty){margin-top:12px;color:var(--accent)}
+#amount{color:var(--mint)}
+#calculation{margin-bottom:14px}
+#reconciled{border-radius:5px;outline-offset:7px}
+.jump{margin-top:12px}
+.jump a,#finish{display:inline-block;padding:10px 0;font-weight:650}
+#recap h3{margin-top:24px}
+#recap:not([hidden]) + #nextReport{background:transparent;color:var(--mint);text-decoration:underline;text-underline-offset:4px;padding:10px 0;margin:0}
