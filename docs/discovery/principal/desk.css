@@ -20,11 +20,14 @@ dl{display:grid;grid-template-columns:1fr max-content;color:var(--dim)}
 dt,dd,th,td{border-bottom:1px solid var(--line);padding:8px 0}
 dd,table{font-variant-numeric:tabular-nums}
 dd{margin:0;font-weight:650;text-align:right}
-.missed,#owed{color:var(--amber)}
+.missed,.missed+dl #owed{color:var(--amber)}
 table{width:100%;border-collapse:collapse;font-size:15px}
 caption{padding-bottom:9px}
 th,td{text-align:right}
 th{font-weight:500;color:var(--dim)}
+:is(th,td):last-child{padding-left:12px}
+#result,#question{scroll-margin-top:60px}
+#coach{scroll-margin-top:160px}
 :is(th,td):nth-child(-n+2){text-align:left;padding-right:6px}
 .buttons,#settle{margin-top:18px}
 button{flex:auto;min-height:46px;background:#162f43;color:white;font:inherit;font-weight:650;border:1px solid #658296;border-radius:9px;cursor:pointer;padding:10px}

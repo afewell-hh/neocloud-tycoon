@@ -10,7 +10,7 @@ if (new URLSearchParams(location.search).get('from') === 'kite') {
 
 function reveal(id) {
   get(id).focus({preventScroll: true})
-  get(id).scrollIntoView({block: 'center'})
+  get(id).scrollIntoView({block: 'start'})
 }
 
 function show(day, settle = false) {
