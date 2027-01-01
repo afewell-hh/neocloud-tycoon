@@ -170,7 +170,10 @@ for(const width of [320,1280])test('a CEO replay returns to role selection while
   assert.match(label,/engineering progress/i)
   await fits(p)
   await p.locator('#startEngineer').press('Enter')
-  await p.locator('#next-case a[href="../#growth"]').press('Enter')
+  // The static link exists before Studio restores the saved path and reveals it.
+  const plans=p.getByRole('link',{name:/Preview growth plans/})
+  await plans.waitFor({state:'visible'})
+  await plans.press('Enter')
   const jump=p.getByRole('button',{name:/Plan Hall 02/})
   await jump.waitFor()
   assert.ok(await jump.evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight))
