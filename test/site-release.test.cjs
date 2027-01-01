@@ -26,7 +26,7 @@ test('All first-party sources produce the reviewed bytes with no Git or prior si
   const {dir,dist} = sample(t)
   const actual = fingerprints(assemble(dist,dir))
   const own = [...Object.keys(inputs.public),'supply.js','duty-desk/index.html','engineering/studio-version.txt']
-  assert.equal(own.length,85)
+  assert.equal(own.length,86)
   for(const name of own) assert.equal(actual[name],manifest[name],name)
   assert.match(edition.astro,/^[0-9a-f]{40}$/)
   assert.match(edition.companion,/^[0-9a-f]{40}$/)
@@ -60,7 +60,7 @@ test('The parity edition has all 101 original release paths',()=>{
   const prior=require('../app/releases/f72c365.json')
   assert.equal(Object.keys(prior).length,101)
   const campaign=files=>Object.keys(files).filter(key=>!key.startsWith('engineering/')).sort()
-  const extra=['principal/desk.css','principal/desk.js','principal/index.html','principal/model.js','turnaround/index.html','turnaround/offer.css','turnaround/offer.js']
+  const extra=['principal/desk.css','principal/desk.js','principal/index.html','principal/model.js','turnaround/index.html','turnaround/offer.css','turnaround/offer.js','turnaround/service.js']
   assert.deepEqual(campaign(manifest),[...campaign(prior),...extra].sort())
   const changed=campaign(prior).filter(name=>manifest[name]!==prior[name])
   assert.deepEqual(changed,['campaign.css','growth/desk.css','growth/desk.js','growth/index.html','growth/model.js','guide.html','index.html','kite-opening.css','kite-start.js','return.js','supply.js'])
