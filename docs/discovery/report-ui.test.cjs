@@ -19,7 +19,7 @@ for(const width of [320,390,1366])test('Shift review and copy fallback at '+widt
  const before=await saved()
  await press('a[href="engineering/report/"]')
  await p.waitForURL(base+'engineering/report/')
- for(const [i,order] of [['sample','chart','call'],['call','fail','pass'],['fail','call','other']].entries()){
+ for(const [i,order] of [['sample','chart','call'],['onset','fail','pass'],['fail','call','other']].entries()){
   assert.equal(await p.isVisible('#report'),false)
   await fits()
   const item=id=>press('[data-ticket]:visible [data-item="'+id+'"]')
@@ -34,14 +34,19 @@ for(const width of [320,390,1366])test('Shift review and copy fallback at '+widt
   await press('#review')
   assert.ok(await p.innerText('#hint'))
   assert.equal(await p.isVisible('#report'),false)
-  await press('[data-start="unknown"]')
+  if(i===1){
+   await press('[data-start="unknown"]')
+   await press('#review')
+   assert.match(await p.innerText('#hint'),/verified/i)
+  }
+  await press(i===1?'[data-start="first"]':'[data-start="unknown"]')
   await press('#review')
   assert.equal(await p.isVisible('#report'),false)
   await press('[data-state="'+['chart','pass','other'][i]+'"]')
   await press('[data-action="'+['probe','watch','repeat'][i]+'"]')
   await press('#review')
   const report=await p.inputValue('#draft')
-  assert.match(report,/Onset unknown/)
+  assert.match(report,i===1?/Onset verified at 12:04 UTC/:/Onset unknown/)
   if(i===2)assert.match(report,/server-26.*passed.*open/s)
   await fits()
   await press('#copy')
