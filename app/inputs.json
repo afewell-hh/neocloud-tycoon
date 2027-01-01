@@ -76,6 +76,7 @@
     "turnaround/index.html": "app/site/turnaround/index.html",
     "turnaround/offer.css": "app/site/turnaround/offer.css",
     "turnaround/offer.js": "app/site/turnaround/offer.js",
+    "turnaround/service.js": "app/site/turnaround/service.js",
     "turnover/desk.css": "docs/discovery/turnover/desk.css",
     "turnover/desk.js": "docs/discovery/turnover/desk.js",
     "turnover/index.html": "app/site/turnover/index.html",

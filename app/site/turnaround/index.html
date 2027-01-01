@@ -5,15 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aster’s offer · Hall 02 | NeoCloud Tycoon</title>
 <link rel="stylesheet" href="../growth/desk.css?v=73">
-<link rel="stylesheet" href="offer.css?v=75b">
-<script defer src="offer.js?v=75b"></script>
+<link rel="stylesheet" href="offer.css?v=77">
+<script defer src="service.js?v=77"></script>
+<script defer src="offer.js?v=77"></script>
 </head>
 <body>
 <header><a href="../growth/">← Fund Hall 02</a><a href="../">NeoCloud Tycoon</a></header>
 <main id="report" hidden>
-  <div class="tag">Hall 02 · CEO debrief · 12:30 UTC</div>
+  <div class="tag">Hall 02 · Original handover · 12:30 UTC</div>
   <h1>One missing receipt. <em>Eight servers waiting.</em></h1>
   <p>At noon, host 29’s receipt covered an earlier software installation. The crew confirmed the current job at 12:30. Aster can start now, but the contract still ends at the original time.</p>
+  <p class="jump"><a href="../engineering/start-time/?case=late">Compare three handover reports as engineer →</a></p>
   <section>
     <div>
       <small>Half an hour on hold</small>
@@ -35,8 +37,62 @@
       <p>These figures assume immediate acceptance and uninterrupted use. To calculate the invoice, confirm service records, rates and any agreed credits. A booking alone pays nothing here.</p>
     </div>
   </section>
+  <aside class="continue">
+    <small>Next · Engineering and CEO · Simulated</small>
+    <h2>What if only the report was late?</h2>
+    <p>The original hold cost Aster half an hour. Compare that case with two alternate handovers. All three reports arrive at 12:30. Check the evidence before estimating the value of service.</p>
+    <a id="reviewStart" href="../engineering/start-time/?case=late">Check the handover record →</a>
+  </aside>
   <a href="?case=forward">Replay the CEO decision →</a>
   <footer>Fictional practice · No service or cash posted</footer>
+</main>
+<main id="evidence" hidden>
+  <div class="tag">Hall 02 · CEO · Aster · <span id="historyNumber"></span></div>
+  <h1>What did Aster get <em>before 12:30?</em></h1>
+  <p>Aster booked all 64 GPUs from noon for 730 hours. Finance needs your estimate for the first 30 minutes. Use $5 per GPU-hour of accepted service. These practice terms have no credits.</p>
+  <section>
+    <div>
+      <small>What you knew · UTC</small>
+      <div class="choices" role="group" aria-label="Review as of">
+        <button id="beforeReport" aria-pressed="false">12:15</button>
+        <button id="atReport" aria-pressed="true">12:30</button>
+      </div>
+      <div class="snapshot" aria-live="polite">
+        <h2 id="observation"></h2>
+        <p id="record"></p>
+      </div>
+      <a id="sourceReport" href="../engineering/start-time/">Inspect as engineer →</a>
+    </div>
+    <div class="ledger">
+      <small>Service estimate · 12:00 to 12:30 UTC</small>
+      <div id="work">
+        <h2>What do you tell finance?</h2>
+        <div class="actions">
+          <button id="count">Count all 30 minutes</button>
+          <button id="exclude">Confirm zero minutes</button>
+          <button id="hold">Leave it pending</button>
+        </div>
+        <p id="hint" role="status"></p>
+      </div>
+      <div id="reconciled" hidden tabindex="-1">
+        <strong id="amount"></strong>
+        <p id="calculation"></p>
+        <div class="row"><span>Invoice issued</span><b>Unverified</b></div>
+        <div class="row"><span>Payment received</span><b>Unverified</b></div>
+        <button id="advanceReport">Read the 12:30 report →</button>
+        <div id="recap" hidden>
+          <h3>First half hour · All three histories</h3>
+          <div class="row"><span>1 · Service from 12:30</span><b>$0</b></div>
+          <div class="row"><span>2 · Service from noon</span><b>$160</b></div>
+          <div class="row"><span>3 · Ready at noon only</span><b>Pending</b></div>
+          <a id="finish" href="../growth/">Finish and return to Hall 02 →</a>
+        </div>
+        <a id="nextReport" href="../engineering/start-time/">Try another version of the handover →</a>
+      </div>
+    </div>
+  </section>
+  <a href="./">Back to Aster’s offer →</a>
+  <footer>Fictional practice · Each replay stands alone · Your game balance stays unchanged</footer>
 </main>
 <main id="offer">
   <div class="tag">Northstar Compute &nbsp; / &nbsp; CEO practice &nbsp; / &nbsp; Hall 02</div>
