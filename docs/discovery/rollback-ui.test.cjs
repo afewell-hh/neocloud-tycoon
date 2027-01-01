@@ -68,7 +68,8 @@ for(const width of [320,390,1366])test('Rehearsal cleanup, separate service tick
  }
  await fits()
  assert.equal(await p.locator('#finish li:visible').count(),4)
- await press('#finish a')
+ assert.equal(await p.getAttribute('#finish a[href*="retire"]','href'),'../retire/')
+ await press('#finish a[href*="report"]')
  await p.waitForURL(base+'engineering/report/')
  await p.goBack()
  await p.waitForSelector('#reset')
