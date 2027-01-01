@@ -105,3 +105,5 @@ button:disabled{opacity:.85;cursor:default}
 .practiceMore{grid-column:1/-1;border-block:1px solid var(--edge);padding-block:14px}
 #cashSummary .practiceMore p{margin:5px 0 2px}
 .practiceMore a{display:inline-block;padding:10px 0;font-weight:650}
+#sampleFunds{margin-top:18px;border-color:#457c79}
+#sampleBank{color:var(--mint);white-space:nowrap}

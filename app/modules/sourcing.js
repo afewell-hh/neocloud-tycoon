@@ -164,7 +164,7 @@ function sourcing(){
   readyOrders.list()
   el('readyRoute').onclick=()=>readyRoute()
   el('customRoute').onclick=bid
-  action('Return to role selection',()=>{el('desk').hidden=true;el('opening').hidden=false;el('openKite').click()})
+  action('Return to role selection',()=>{el('desk').hidden=true;el('opening').hidden=false;el('chooseRole').click()})
 }
 function readyRoute(raw=null,saved=null){
   const mount=el('supply')

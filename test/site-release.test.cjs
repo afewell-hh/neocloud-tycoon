@@ -67,15 +67,15 @@ test('The parity edition has all 101 original release paths',()=>{
   const pilot=fs.readFileSync(path.join(__dirname,'../docs/discovery/growth/index.html'),'utf8')
   const principal=fs.readFileSync(path.join(__dirname,'../docs/discovery/principal/index.html'),'utf8')
   for(const name of ['desk.css','desk.js','model.js']){
-    const edition=name==='model.js'?'61':'65'
+    const edition=name==='model.js'?'61':'73'
     assert.ok(pilot.includes('"'+name+'?v='+edition+'"'),name)
     assert.ok(principal.includes('"'+name+'?v=65"'),name)
   }
-  assert.ok(pilot.includes('"../supply.js?v=kite53"'))
+  assert.ok(pilot.includes('"../supply.js?v=kite73"'))
   const home=fs.readFileSync(path.join(__dirname,'../app/site/index.html'),'utf8')
   assert.match(home,/campaign\.css\?v=return61/)
   assert.match(home,/return\.js\?v=kite53/)
-  assert.match(home,/supply\.js\?v=kite53/)
+  assert.match(home,/supply\.js\?v=kite73/)
   assert.match(home,/kite-opening\.css\?v=67/)
-  assert.match(home,/kite-start\.js\?v=67/)
+  assert.match(home,/kite-start\.js\?v=73/)
 })
