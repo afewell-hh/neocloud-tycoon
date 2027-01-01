@@ -18,6 +18,7 @@
         unit.className=waiting.includes(host)?'waiting':''
         return unit
       }))
+      get('loss').textContent=lost+' GPU-hours lost · '+(separate?'1 server waits':'8 servers wait')
       get('held').textContent=separate?'Only host 29 would wait. The other seven could start at noon.':'All eight hosts waited until 12:30. Seven current receipts could not start a single 64-GPU run.'
       get('volume').textContent=(64*730-lost).toLocaleString('en-US')+' GPU-hours'
       get('math').textContent=waiting.length*8+' GPUs × ½ hour = '+lost+' GPU-hours lost from the original 46,720.'

@@ -22,3 +22,4 @@ h3{font-size:17px;margin:18px 0 0}
 .units span{font:600 14px/2.6 ui-monospace,monospace;text-align:center;border:1px solid var(--mint);border-radius:5px;color:var(--mint)}
 .units .waiting{border-color:var(--accent);border-style:dashed;color:var(--accent);background:#392f23}
 #volume{color:var(--mint);margin:12px 0}
+#loss{margin-top:12px;color:var(--accent);font-weight:650}
