@@ -9,6 +9,7 @@
   if(new URLSearchParams(location.search).get('from')==='kite'){
     get('back').href='../#growth'
     get('back').textContent='← Growth plans'
+    get('principalCase').href='../principal/?from=kite'
     get('returnGame').href='../#growth'
     get('returnGame').textContent='Back to growth plans →'
   }

@@ -88,3 +88,11 @@ At 24,000 accepted GPU-hours, Lumen has $30,000 of service left. Compare the exi
 ## Return to Northstar
 
 After Kite confirms training, the growth dialog offers a maintenance ticket and the Lumen funding rehearsal. The ticket asks about a separate image worker. A support draft cannot create a service credit. Returning opens the player's own saved state, even after direct practice. The Lumen cash summary uses the supplied bank, distinguishes a refund or receivable from a bank transfer, and never updates the campaign. The staged browser checks exercise both routes in sequence and compare all browser storage before and after.
+
+## Compare a late receipt with an on-time repayment
+
+[CEO loan practice](https://afewell-hh.github.io/neocloud-tycoon/principal/) uses a separate fictional period, independent of the Lumen purchase and the player's saved company. After Kite confirms training, open Growth plans and choose **Compare loan payments**. The same exercise follows the Lumen cash breakdown. The direct link grants no campaign progress.
+
+The two leases bring in $397,120 and $175,200. With $250,000 opening cash and $400,000 operating costs, the company has $422,320 before partner settlement. A $525,000 loan payment is due in full on day 15. Moving the same $210,240 receipt between days 12 and 20 preserves total income but changes whether the scheduled payment can clear. After a miss, record the late payment separately. There is no automatic catch-up, interest or late fee in this case.
+
+Keep the day 15 ledger entry visible even after repayment. Compare [the model tests](../test/principal.test.cjs) and [the two browser entry routes](../docs/discovery/growth-ui.test.cjs). The earlier offline forecast in #28 remains a separate experiment.

@@ -31,7 +31,7 @@ th{font-weight:500;color:var(--dim)}
 :is(th,td):nth-child(-n+2){text-align:left;padding-right:6px}
 .buttons,#settle{margin-top:18px}
 button{flex:auto;min-height:46px;background:#162f43;color:white;font:inherit;font-weight:650;border:1px solid #658296;border-radius:9px;cursor:pointer;padding:10px}
-#settle,#compare{background:var(--mint);color:#09242b;border-color:var(--mint)}
+#settle{background:var(--mint);color:#09242b;border-color:var(--mint)}
 button:hover{border-color:white}
 :focus-visible{outline:3px solid var(--amber);outline-offset:4px}
 [hidden]{display:none!important}

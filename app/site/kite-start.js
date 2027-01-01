@@ -23,7 +23,7 @@
     get('kiteTitle').textContent=underway?'Kite Robotics · Your first deal':'Can you deliver 32 servers?'
     get('startEngineer').querySelector('small').textContent=underway?'Engineer · Continue learning':'Engineer · Guided learning'
     get('startCEO').querySelector('small').textContent=underway?'CEO · Start a separate run':'CEO · Business simulation'
-    button.textContent=underway?'Continue the Kite deal →':'Review Kite’s offer →'
+    button.textContent=reviewed()?'Plan your next move →':underway?'Continue the Kite deal →':'Review Kite’s offer →'
     get('engineeringAction').textContent=reviewed()?'Review your next move →':
       foundation()?'Operate the fabric →':'Check the installation →'
     if(reviewed())get('startEngineer').href='#growth'
@@ -95,6 +95,12 @@
           <h3>Kite moved its image processing job</h3>
           <p>The maintenance ticket still names the old server. Help the technician find the new server’s switch port and compare the readings at both ends.</p>
           <a id="kiteMaintenance" href="engineering/trace/?case=3&from=growth">Review ticket →</a>
+        </section>
+        <section class="hallTicket">
+          <small>CEO practice · Separate scenario</small>
+          <h3>Can Northstar repay its loan on time?</h3>
+          <p>A rental partner wants to pay five days after the loan is due. See what changing one payment date does to your cash.</p>
+          <a id="repayment" href="principal/?from=kite">Compare loan payments →</a>
         </section>
         <h3>A second hall for Lumen Weather</h3>
         <p>Eight more servers and a separate fabric cost ${usd(cost)} in the CEO scenario. Test how much Northstar would need to contribute before startup reserves and fees.</p>
