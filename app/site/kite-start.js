@@ -27,7 +27,7 @@
     const saved=hasOrderSave()
     const returning=saved||!get('savedInvite').hidden
     intro.innerHTML=underway?(reviewed()?'Kite has Hall 01.<br><em>Plan your next move.</em>':'32 servers installed.<br><em>Operate the fabric.</em>'):original[0]
-    story.innerHTML=underway?(reviewed()?'Kite confirmed training on all 256 GPUs. Review the camera ticket or try a loan decision in CEO practice. Your saved CEO runs stay separate.':'Professional Services handed over Hall 01. Your next responsibility is Kite’s access and isolation. Continue the Hedgehog operations path.'):original[1]
+    story.innerHTML=underway?(reviewed()?'Kite confirmed training on all 256 GPUs. Review the camera ticket, compare loan payments or plan a second hall for Lumen. Your saved CEO runs stay separate.':'Professional Services handed over Hall 01. Your next responsibility is Kite’s access and isolation. Continue the Hedgehog operations path.'):original[1]
     if(awaiting){
       intro.innerHTML='Service checked.<br><em>Did training resume?</em>'
       story.textContent='Your network tests passed after the move. Only Kite can confirm that the training job is running again.'
@@ -108,7 +108,8 @@
       const usd=c=>'$'+(c/100).toLocaleString('en-US')
       box.innerHTML=`<small>Northstar Compute · After handover</small>
         <h2 id="growthTitle">Kite has all 256 GPUs. What’s next?</h2>
-        <p>Kite confirmed that training resumed. Every server in Hall 01 is reserved. You can keep the hall running or explore a second site.</p>
+        <p>All 32 servers are reserved. Keep the hall running or see whether you can afford eight more servers for Lumen Weather.</p>
+        <button id="jumpLumen">Plan Hall 02 with sample funds ↓</button>
         <section class="hallTicket">
           <small>Hall 01 · Optional maintenance</small>
           <h3>Kite moved its image processing job</h3>
@@ -121,7 +122,7 @@
           <p>A rental partner wants to pay five days after the loan is due. See what changing one payment date does to your cash.</p>
           <a id="repayment" href="principal/?from=kite">Compare loan payments →</a>
         </section>
-        <h3>A second hall for Lumen Weather</h3>
+        <h3 id="lumenPlan" tabindex="-1">A second hall for Lumen Weather</h3>
         <p>Eight more servers and a separate fabric cost ${usd(cost)} in the CEO scenario. Test how much Northstar would need to contribute before startup reserves and fees.</p>
         <label for="share">If financing were approved</label>
         <select id="share"><option value="0">0% · Self-funded</option><option value="60">60% financed</option><option value="80">80% financed</option></select>
@@ -135,6 +136,10 @@
       const forecast=()=>{
         const debt=cost*Number(get('share').value)/100
         get('gap').textContent='Northstar contributes '+usd(cost-debt)+' · Borrowed '+usd(debt)
+      }
+      get('jumpLumen').onclick=()=>{
+        get('lumenPlan').focus({preventScroll:true})
+        get('lumenPlan').scrollIntoView({block:'start'})
       }
       get('share').onchange=forecast
       forecast()
