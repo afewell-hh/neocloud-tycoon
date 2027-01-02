@@ -100,7 +100,7 @@
     }
     get('paymentTime').hidden=!a?.earning
     set('practiceStatus',confirmed?'Training confirmed · prior milestone':
-      awaiting?'Practice saved · reply pending':a?.end?'Retest incomplete':
+      awaiting?'Practice saved · reply pending':a?.end||a?.step===9?'No saved retest mark':
       a?.short||a?.covered?'Retest outstanding':'')
     pathLink.hidden=!a||!practiced
     const destination=replyFirst||!a?resume:pathLink
