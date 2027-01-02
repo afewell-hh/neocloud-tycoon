@@ -37,7 +37,7 @@
         'The attachment changed. Retest access and isolation to verify service and stop the credit for server 17.',
       dollars(window.NorthstarShiftV1.unit)+' less per hour',a.step===7?'Check server 17':'Retest access']
     if(a.covered)return ['32 of 32 serving','The crew','restored service.',
-      'The relief crew brought server 17 back after one hour. Rent is back at the full rate. Replay the repair to practice the retest.',
+      'The relief crew brought server 17 back after one hour. Rent is back at the full rate. Replaying the repair won’t change the one-hour credit.',
       'Full rate restored','Replay the repair']
     if(a.earning)return ['32 of 32 serving','All 32 servers','are earning rent.',
       a.step===9?'You verified access and isolation after the move. Rent accrues at the full rate until the month closes.':
@@ -104,9 +104,11 @@
       set('hallState','Shift status unavailable')
     }
     get('paymentTime').hidden=!a?.earning
-    set('practiceStatus',confirmed?'Training confirmed · prior milestone':
-      awaiting?'Practice saved · reply pending':a?.end||a?.step===9?'No saved retest mark':
-      a?.short||a?.covered?'Retest outstanding':'')
+    set('practiceStatus',a?.short&&a.step===7?'Repair and retest pending':
+      a?.short?'Attachment updated · Retest pending':
+      a?.covered&&!a.end?'Practice replay available':
+      confirmed?'Training confirmed · prior milestone':
+      awaiting?'Practice saved · reply pending':a?.end||a?.step===9?'No saved retest mark':'')
     pathLink.hidden=!a||!practiced
     const destination=replyFirst||!a?resume:pathLink
     destination.href='engineering/'
@@ -145,7 +147,7 @@
     get('kiteTitle').textContent=underway?'Kite Robotics · Your first deal':'Can you deliver 32 servers?'
     get('startEngineer').querySelector('small').textContent=underway?'Engineer · Continue learning':'Engineer · Guided learning'
     get('startCEO').querySelector('small').textContent=underway?'CEO · Start a separate run':'CEO · Business simulation'
-    button.textContent=confirmed?'Next move · Optional scenarios →':underway?'Review roles':takeover?'Continue the Kite deal →':'Review Kite’s offer →'
+    button.textContent=confirmed?'Optional scenarios →':underway?'Review roles':takeover?'Continue the Kite deal →':'Review Kite’s offer →'
     get('engineeringAction').textContent=confirmed?'Return to operations →':
       awaiting?'Read Kite’s reply →':
       foundation()?'Operate the fabric →':takeover?'Take over Hall 01 →':'Check the installation →'
