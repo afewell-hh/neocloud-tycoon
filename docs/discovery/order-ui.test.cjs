@@ -401,6 +401,10 @@ for(const width of [320,1280])test('Worker evidence returns to the same handover
   await p.goto(url+'engineering/')
   await click(p,'[data-step=handover] summary')
   await click(p,'[data-step=handover] a[href*="practice=plan"]')
+  // Both activities ship in this document. Wait until the plan view has
+  // replaced the default example before sending keyboard input.
+  await p.waitForURL(url+'engineering/inspect/?practice=plan')
+  await p.locator('#comparison [data-list]').waitFor()
   await click(p,'[data-list]')
   await click(p,'[data-record="server-03--unbundled--leaf-01"]')
   await click(p,'[data-endpoint="leaf-01/E1/7"]')
