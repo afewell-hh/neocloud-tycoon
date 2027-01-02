@@ -47,12 +47,17 @@ const readyOrders=(()=>{
         active:['Service started','Advance an hour to see the first rent earned.'],
         loss:['Server 17 offline','Review recovery and close the first bill.'],
         close:['Invoice issued','Advance an hour to collect '+dollars(book.due)+'.'],
-        paid:['Payment received','Open Hall 02 to weigh a $2.4M slot against keeping cash. This clears the order.']
+        paid:['Payment received','Compare a $2.4M slot with keeping cash. Opening Hall 02 ends this save.']
       }[phase]
       box.querySelector('h3').textContent='Kite · '+stage
       box.querySelector('.savedBank').textContent=dollars(book.bank)+' in the bank'
       summary.textContent=(order.action==='spot'?'Spot':'Reserved')+' purchase'+
         (operator==='crew'?' · Field crew':operator==='read'?' · Your checks':'')+'. '+next
+      if(phase==='paid'){
+        const room=document.createElement('div')
+        room.textContent=order.hosts+' servers · '+dollars(book.bank-readyFloor)+' above the $1M floor'
+        summary.before(room)
+      }
       const resume=document.createElement('button')
       resume.id=onDiscard?'resumeKite':'resumeOrder'
       resume.className='primary'
@@ -85,7 +90,18 @@ const readyOrders=(()=>{
       if(!get('orderStatus'))get('body').insertAdjacentHTML('afterend','<p class="note" role="status" id="orderStatus"></p>')
       get('orderStatus').textContent=message
     }
-    const savedNote='Saved in this browser · Resume on the homepage. Opening Hall 02 clears this order.'
+    function savedNote(){
+      const paid=hallRules.replayOrder(saved).phase==='paid'
+      notice(paid?
+        'Opening Hall 02 ends this save. Your fleet and balance carry forward in this tab. To keep this receipt for later, return home instead.':
+        'Order saved in this browser. Resume it from the homepage.')
+      const home=document.createElement('a')
+      home.id='savedHome'
+      home.href='./'
+      home.textContent='← Return to saved runs'
+      home.style.cssText='display:block;width:fit-content;color:#8af1cc;padding:12px 0;font-weight:600'
+      get('orderStatus').append(home)
+    }
     async function commit(next,done){
       const actions=get('actions')
       actions.replaceChildren()
@@ -106,12 +122,12 @@ const readyOrders=(()=>{
       }
       saved=next
       raw=value
-      if(next)notice(savedNote)
+      if(next)savedNote()
       done(next)
     }
     return {
       saved,enabled:!!saved,
-      resumed(){notice(savedNote)},
+      resumed(){savedNote()},
       missed(){if(this.enabled)notice('No servers purchased. No order was saved.')},
       offer(body){
         try{
