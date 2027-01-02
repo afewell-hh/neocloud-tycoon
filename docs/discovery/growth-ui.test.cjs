@@ -221,7 +221,7 @@ for(const width of [320,1280])test('Hall 01 return keeps the ticket and cash reh
   await p.reload()
   await p.locator('#share').waitFor()
   const saved=await read()
-  assert.match(await p.textContent('#openKite'), /next move/i)
+  assert.match(await p.textContent('#openKite'), /optional scenarios/i)
   assert.equal(await p.getAttribute('#repayment','href'),'principal/?from=kite')
   await key('#repayment')
   await p.waitForURL(base+'principal/?from=kite')
