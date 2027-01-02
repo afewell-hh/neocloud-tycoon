@@ -440,7 +440,42 @@ for(const width of [320,1280])test('Worker evidence returns to the same handover
     const before=await snapshot(p)
     await p.goto(url+'engineering/worker-check/?ticket='+(prior?'3':'2'))
     await decide(prior?'test':'refresh')
-    await click(p,'a[href="../../"]')
+    const next=p.locator('a[data-tenant-check]')
+    if(!prior){
+      assert.equal(await next.isVisible(),false)
+      await click(p,'[data-next]')
+      await p.waitForURL(url+'engineering/worker-check/?ticket=3')
+      await decide('test')
+    }
+    assert.ok(await next.isVisible(),'Offer the tenant test after clearing the worker')
+    await next.press('Enter')
+    await p.waitForURL(url+'engineering/tenant-check/')
+    for(const step of ['control','repeat','inspect','pass','transfer','hold','next','escalate']){
+      const control=p.locator('[data-action="'+step+'"]:visible')
+      await control.waitFor()
+      await fits(p)
+      await control.press('Enter')
+    }
+    const returnToPath=p.locator('[data-handoff]')
+    await returnToPath.waitFor()
+    await fits(p)
+    assert.deepEqual(await snapshot(p),before)
+    await returnToPath.press('Enter')
+    await p.waitForURL(url+'engineering/#path-title')
+    const step=prior?'[data-step=growth]':'[data-step=shift]'
+    await p.locator(step).waitFor()
+    await p.waitForFunction(selector=>{
+      const card=document.querySelector(selector)
+      const action=[...card.querySelectorAll('a,button')].find(el=>el.getClientRects().length)
+      if(!action)return false
+      const rect=action.getBoundingClientRect()
+      return document.activeElement===document.querySelector('#path-title') &&
+        card.getBoundingClientRect().top>=-1 && rect.height>0 && rect.bottom<=innerHeight+1
+    },step)
+    await p.keyboard.press('Tab')
+    assert.ok(await p.locator(step+' :focus').count())
+    assert.deepEqual(await snapshot(p),before)
+    await p.getByRole("link",{name:/Return to NeoCloud Tycoon/i}).press("Enter")
     await p.waitForURL(url)
     await p.locator('#hallResume').waitFor()
     assert.deepEqual(await snapshot(p),before)
