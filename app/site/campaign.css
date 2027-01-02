@@ -165,20 +165,35 @@ dl{background:#102130;border:1px solid var(--edge);border-radius:12px;padding:18
 #growth .hallTicket a{margin-top:4px;padding:12px 16px}
 #growth .hallTicket small{letter-spacing:.06em;color:#becfde}
 
-/* Hall 01 reflects ordered practice only. CEO balances belong to their own saves. */
-#hallProgress{margin-top:18px;max-width:32rem}
-#hallProgress dl{display:flex;gap:12px 26px;flex-wrap:wrap;padding:14px 12px;margin:0 0 8px;border-block:1px solid #355467}
-#hallProgress dt{color:var(--dim);font-size:14px}
-#hallProgress dd{font-size:17px;font-weight:650;margin:4px 0 0}
-#hallState{color:#8af1cc}
+/* Hall 01 is a read-only window into the local practice shift. */
+#kitePitch:has(#hallProgress:not([hidden])){padding-top:clamp(20px,4vh,52px)}
+#kitePitch:has(#hallProgress:not([hidden])) h1{font-size:clamp(34px,4.5vw,60px)}
+#kitePitch:has(#hallProgress:not([hidden])) .k-summary{min-width:0;width:100%}
+#hallProgress{margin-top:18px;max-width:35rem;--signal:#8af1cc}
+#hallProgress.interrupted{--signal:#ffce84}
+#shiftCard{border:1px solid #305268;border-radius:16px;padding:14px 18px;background:linear-gradient(120deg,#122b40,#0e202f);margin-bottom:8px;container-type:inline-size}
+.shiftLine,.shiftActions{display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap}
+.shiftLine{justify-content:space-between;font-size:15px}
+.shiftLine strong{color:var(--signal)}
+#hallProgress dl{display:grid;grid-template-columns:1fr 1.3fr 1.3fr;gap:10px;padding:13px 0;margin:12px 0;border:0;border-radius:0;background:none;border-block:1px solid #355467}
+#hallProgress dt{color:var(--dim);font:inherit;font-size:14px;text-transform:none;letter-spacing:0}
+#paymentTime:not([hidden]){display:block;margin:0 0 8px}
+#hallProgress dd{font-size:clamp(16px,4cqw,20px);font-weight:650;margin:4px 0 0;font-variant-numeric:tabular-nums}
 #hallProgress span,#storageNotice{font-size:14px;line-height:1.5;color:var(--dim)}
 #storageNotice{color:#ffd591}
-#hallResume{display:block;width:fit-content;margin-top:18px;color:#083029;background:#85ebc6;padding:14px 21px;font-size:18px;border-radius:10px;font-weight:700;text-decoration:none}
+.shiftActions{margin-top:14px}
+#hallResume{display:block;width:fit-content;color:#083029;background:#85ebc6;padding:14px 21px;font-size:18px;border-radius:10px;font-weight:700;text-decoration:none}
 #hallResume:hover{background:#aeffdf}
+#pathResume{color:var(--ice);font-size:16px;padding:12px 0}
 #hallProgress:not([hidden])~.k-start{margin-top:6px}
 #kitePitch #hallProgress:not([hidden])~.k-start #openKite{background:transparent;padding:12px 0;color:var(--ice);font-size:16px}
+@container(max-width:405px){
+ #hallProgress dl{grid-template-columns:1fr;gap:5px}
+ #shiftMoney div{display:flex;justify-content:space-between;align-items:center}
+ #hallProgress dd{margin:0}
+}
 @media(max-width:760px){
  #hallResume{width:100%;text-align:center}
- #hallProgress dl{gap:10px;font-variant-numeric:tabular-nums}
- #hallProgress dd{font-size:16px}
+ .shiftActions{justify-content:center}
+ #shiftCard{padding:12px 14px}
 }
