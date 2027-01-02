@@ -79,5 +79,5 @@ test('The parity edition has all 101 original release paths',()=>{
   assert.match(home,/kite-opening\.css\?v=67/)
   const shift='engineering/shift/account.js'
   const projected=home.indexOf(shift+'?v='+manifest[shift].slice(0,12))
-  assert.ok(projected>=0 && home.indexOf('kite-start.js?v=shift113')>projected)
+  assert.ok(projected>=0 && home.indexOf('kite-start.js?v=return117')>projected)
 })
