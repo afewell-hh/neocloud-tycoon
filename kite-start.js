@@ -15,6 +15,98 @@
   const offer=description.textContent
   const question=briefPanel.querySelector('h2')
   const openingQuestion=question.textContent
+  // The shift owns time, credits and settlement. Path marks only control progression.
+  const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
+  const dollars=cents=>money.format(cents/100)
+  function snapshot(){
+    const shift=window.NorthstarShiftV1
+    if(!shift)return null
+    try{
+      const raw=localStorage.getItem(shift.key)
+      return raw?JSON.parse(raw):null
+    }catch{return null}
+  }
+  function service(a,practiced){
+    if(a.end)return ['Month closed','Kite paid','the invoice.',
+      'The simulated month has ended. The invoice shows rent after service credits, before operating costs.',
+      'Payment received','View invoice']
+    if(a.short)return ['31 of 32 serving','Server 17','needs attention.',
+      a.step===7?'Kite lost access to server 17 after a move. Check its network attachment, then retest access and isolation. The other 31 servers still earn rent.':
+        'The attachment changed. Retest access and isolation to verify service and stop the credit for server 17.',
+      dollars(window.NorthstarShiftV1.unit)+' less per hour',a.step===7?'Check server 17':'Retest access']
+    if(a.covered)return ['32 of 32 serving','The crew','restored service.',
+      'The relief crew brought server 17 back after one hour. Rent is back at the full rate. Replay the repair to practice the retest.',
+      'Full rate restored','Replay the repair']
+    if(a.earning)return ['32 of 32 serving','All 32 servers','are earning rent.',
+      a.step===9?'You verified access and isolation after the move. Rent accrues at the full rate until the month closes.':
+        'Kite accepted the cluster. All 32 servers earn rent. Payment arrives at the end of the 730-hour selling month.',
+      'Full contract rate','Resume shift']
+    const next=[
+      'Check server 17’s frontend link before setting up Kite’s private network.',
+      'Check the installation records and switch status for server 17.',
+      'The switch checks passed. Create Kite’s private network.',
+      'Kite’s network exists. Check the attachment before connecting the servers.',
+      'Verify that Kite can reach the servers and the other tenant cannot.',
+      'Review the test results with Kite. Rent starts when the customer signs off.'
+    ]
+    return [a.step===5?'Awaiting sign-off':a.step<2?'Awaiting setup':'Provisioning',
+      practiced?'New run.':'Hall 01 installed.','Connect Kite.',next[a.step],'No rent yet','Resume shift']
+  }
+
+  let timer
+  function showHall(underway,confirmed,awaiting){
+    clearTimeout(timer)
+    const hall=get('hallProgress')
+    hall.hidden=!underway
+    if(!underway)return
+    const save=snapshot()
+    const project=()=>window.NorthstarShiftV1?.project(save,Date.now())
+    const a=project()
+    const path=confirmed?'Return to operations':awaiting?'Read Kite’s reply':'Operate the fabric'
+    const resume=get('hallResume')
+    const practiced=confirmed||awaiting
+    const pathLink=get('pathResume')
+    const replyFirst=awaiting&&a?.step===9&&!a.end
+    const set=(id,value)=>{if(get(id).textContent!==value)get(id).textContent=value}
+    get('shiftMoney').hidden=!a
+    get('shiftReason').hidden=!a
+    hall.classList.toggle('interrupted',!!a?.short)
+    if(a){
+      const [status,title,highlight,detail,reason,action]=service(a,practiced)
+      set('hallState',status)
+      if(intro.firstChild?.textContent!==title||intro.lastChild?.textContent!==highlight){
+        const emphasis=document.createElement('em')
+        emphasis.textContent=highlight
+        intro.replaceChildren(title,document.createElement('br'),emphasis)
+      }
+      if(story.textContent!==detail)story.textContent=detail
+      set('shiftRate',dollars(a.rate))
+      set('shiftEarned',dollars(a.total))
+      set('shiftCollected',dollars(a.collected))
+      set('shiftReason',reason)
+      const shiftLink=replyFirst?pathLink:resume
+      shiftLink.href='engineering/shift/'
+      set(shiftLink.id,action+' →')
+      // The clock only paints a figure. The save changes via a separate shift page.
+      function refresh(){
+        const next=project()
+        if(!next||next.end||next.short!==a.short)return receipt()
+        set('shiftEarned',dollars(next.total))
+        timer=setTimeout(refresh,1000)
+      }
+      if(a.earning&&!document.hidden)timer=setTimeout(refresh,1000)
+    }else{
+      set('hallState','Shift status unavailable')
+    }
+    get('paymentTime').hidden=!a?.earning
+    set('practiceStatus',confirmed?'Training confirmed · prior milestone':
+      awaiting?'Practice saved · reply pending':a?.end||a?.step===9?'No saved retest mark':
+      a?.short||a?.covered?'Retest outstanding':'')
+    pathLink.hidden=!a||!practiced
+    const destination=replyFirst||!a?resume:pathLink
+    destination.href='engineering/'
+    set(destination.id,(confirmed&&a?'View engineering path':path)+' →')
+  }
   function receipt(){
     const button=get('openKite')
     get('storageNotice').hidden=true
@@ -29,30 +121,26 @@
       'Northstar Compute · Engineering · Hall 01':'Northstar Compute · Your first customer'
     const saved=hasOrderSave()
     const returning=saved||!get('savedInvite').hidden
-    const status=confirmed?'Training confirmed':awaiting?'Awaiting Kite':'Access pending'
-    const hall=get('hallProgress')
-    hall.hidden=!underway
-    get('hallState').textContent=status
-    get('hallResume').textContent=confirmed?'Return to operations →':awaiting?'Read Kite’s reply →':'Operate the fabric →'
     intro.innerHTML=original[0]
     story.innerHTML=original[1]
     if(takeover){
       intro.innerHTML='Map checked.<br><em>Take over Hall 01.</em>'
       story.textContent='You found the planned switch port. Review the installation handover from Professional Services before connecting Kite.'
     }else if(confirmed){
-      intro.innerHTML='Kite is training.<br><em>What’s next?</em>'
-      story.textContent='All 32 servers are reserved. Check a maintenance ticket for Kite or explore how Northstar could fund a second hall.'
+      intro.innerHTML='Practice saved.<br><em>What’s next?</em>'
+      story.textContent='Open operations to review your shift or explore how Northstar could fund a second hall.'
     }else if(awaiting){
-      intro.innerHTML='Access restored.<br><em>Did training resume?</em>'
-      story.textContent='Your network tests passed after the move. Only Kite can confirm that the training job is running again.'
+      intro.innerHTML='Retest saved.<br><em>Read Kite’s reply.</em>'
+      story.textContent='Your practice checks passed. Find out whether the customer could resume training.'
     }else if(underway){
-      intro.innerHTML='Hall 01 installed.<br><em>Bring Kite online.</em>'
-      story.textContent='Your crew handed over the servers. Connect Kite to its private network and check that other tenants stay out.'
+      intro.innerHTML='Hall 01 installed.<br><em>Open operations.</em>'
+      story.textContent='Your crew handed over the servers. Open the shift to see where to pick up.'
     }
+    showHall(underway,confirmed,awaiting)
     get('kiteTitle').textContent=underway?'Kite Robotics · Your first deal':'Can you deliver 32 servers?'
     get('startEngineer').querySelector('small').textContent=underway?'Engineer · Continue learning':'Engineer · Guided learning'
     get('startCEO').querySelector('small').textContent=underway?'CEO · Start a separate run':'CEO · Business simulation'
-    button.textContent=confirmed?'Hall 01 · Next move →':underway?'Review roles':takeover?'Continue the Kite deal →':'Review Kite’s offer →'
+    button.textContent=confirmed?'Next move · Optional scenarios →':underway?'Review roles':takeover?'Continue the Kite deal →':'Review Kite’s offer →'
     get('engineeringAction').textContent=confirmed?'Return to operations →':
       awaiting?'Read Kite’s reply →':
       foundation()?'Operate the fabric →':takeover?'Take over Hall 01 →':'Check the installation →'
@@ -75,13 +163,13 @@
       'Check your saved order or compare two ways to start a new run. Each run keeps its own cash.':
       underway?'Replay Northstar before Kite’s first order. Start with $25M and no servers. Your engineering progress stays saved.':originalPlan
     if(underway){
-      const reply=confirmed?'Confirmed':status
+      const reply=confirmed?'Confirmed':awaiting?'Awaiting Kite':'In progress'
       get('kiteTitle').textContent='Hall 01 · Engineering progress'
       description.textContent=confirmed?
-        'Kite confirmed training resumed on all 32 servers. Your next job is to keep the service running.':
+        'You completed the practice retest and read Kite’s reply. Your current shift may be at a different step.':
         awaiting?'You checked access after the move. Read Kite’s reply to find out if training resumed.':
         'The installation team handed over the servers. Connect Kite and verify service before asking for confirmation.'
-      terms.innerHTML=`<div><dt>Installed</dt><dd>256 GPUs</dd></div><div><dt>B300 servers</dt><dd>32</dd></div><div><dt>Customer</dt><dd>Kite Robotics</dd></div><div><dt>Training</dt><dd>${reply}</dd></div>`
+      terms.innerHTML=`<div><dt>Installed</dt><dd>256 GPUs</dd></div><div><dt>B300 servers</dt><dd>32</dd></div><div><dt>Customer</dt><dd>Kite Robotics</dd></div><div><dt>Practice</dt><dd>${reply}</dd></div>`
       question.textContent='Continue engineering or open a separate CEO run'
     }else{
       description.textContent=offer
@@ -122,9 +210,9 @@
     }else{
       const cost=lumen.size({credit:0,closing:0,floor:0},false,32,4,0).equipment
       const usd=c=>'$'+(c/100).toLocaleString('en-US')
-      box.innerHTML=`<small>Northstar Compute · After handover</small>
+      box.innerHTML=`<small>Northstar Compute · Optional scenario after handover</small>
         <h2 id="growthTitle">Kite has all 256 GPUs. What’s next?</h2>
-        <p>All 32 servers are reserved. Keep the hall running or see whether you can afford eight more servers for Lumen Weather.</p>
+        <p>In this scenario, all 32 servers are reserved. Keep the hall running or see whether you can afford eight more servers for Lumen Weather.</p>
         <button id="jumpLumen">Plan Hall 02 with sample funds ↓</button>
         <section class="hallTicket">
           <small>Hall 01 · Optional maintenance</small>
@@ -171,6 +259,10 @@
     receipt()
     growth()
   }
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)clearTimeout(timer)
+    else receipt()
+  })
   window.addEventListener('pageshow',sync)
   window.addEventListener('storage',sync)
   window.addEventListener('ready-order-changed',receipt)
