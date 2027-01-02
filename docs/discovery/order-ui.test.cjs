@@ -377,3 +377,11 @@ test('A paid receipt warns when another tab discards it before returning home',{
   assert.equal(await p.locator('#resumeKite').count(),0)
   assert.equal(await saved(p),null)
 })
+
+test('The separate growth page can receive an order change without a saved-order panel',{skip:!url},async t=>{
+  const p=await player(t)
+  await p.goto(url+'growth/')
+  await p.evaluate(key=>window.dispatchEvent(new StorageEvent('storage',{key})),key)
+  await p.waitForLoadState('load')
+  assert.equal(await saved(p),null)
+})

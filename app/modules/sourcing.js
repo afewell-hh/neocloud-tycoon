@@ -10,7 +10,7 @@ const readyOrders=(()=>{
   let displayedOrder
   window.addEventListener('storage',event=>{
     if(event.key!==key && event.key!==null)return
-    const home=el('supply')?.shadowRoot?.getElementById('savedHome')
+    const home=document.getElementById('supply')?.shadowRoot?.getElementById('savedHome')
     if(!home)return
     try{
       if(read()!==displayedOrder)home.parentNode.replaceChildren(changed,home)
