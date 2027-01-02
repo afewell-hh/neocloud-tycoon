@@ -5,6 +5,17 @@ const readyOrders=(()=>{
   const changed='The saved order changed in another tab. Reload to see the latest order.'
   const unavailable='Saving is unavailable in this browser. You can play a new run without saving.'
   const read=()=>localStorage.getItem(key)
+  // One ready-hall panel can be open. Keep the return link even if
+  // another tab removes the order while this panel is still visible.
+  let displayedOrder
+  window.addEventListener('storage',event=>{
+    if(event.key!==key && event.key!==null)return
+    const home=el('supply')?.shadowRoot?.getElementById('savedHome')
+    if(!home)return
+    try{
+      if(read()!==displayedOrder)home.parentNode.replaceChildren(changed,home)
+    }catch{home.parentNode.replaceChildren(unavailable,home)}
+  })
   function availableSlot(){
     if(!navigator.locks?.request || !crypto.randomUUID)throw Error()
     return read()
@@ -91,6 +102,7 @@ const readyOrders=(()=>{
       get('orderStatus').textContent=message
     }
     function savedNote(){
+      displayedOrder=raw
       const paid=hallRules.replayOrder(saved).phase==='paid'
       notice(paid?
         'Opening Hall 02 ends this save. Your fleet and balance carry forward in this tab. To keep this receipt for later, return home instead.':
