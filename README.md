@@ -1,10 +1,20 @@
 # NeoCloud Tycoon
 
-**A digital twin of the AI infrastructure economy** is the long-term goal. Our first experiment asks whether a real infrastructure question can become a useful engineering lesson and a consequential executive decision in the same fictional company.
+[Play the development preview](https://afewell-hh.github.io/neocloud-tycoon/) · [Engineering path](https://afewell-hh.github.io/neocloud-tycoon/engineering/) · [Release plan](https://github.com/afewell-hh/neocloud-tycoon/issues/14)
 
-### Start here
+Build Northstar Compute, starting with an empty hall and a 32-server order from Kite Robotics. As CEO, weigh delivery risk against the cash you need to keep the business running. As engineer, follow the installation handover and restore tenant access after a server move. A signed contract, an invoice and a payment are three different events.
 
-The first campaign will open with a founder, an empty hall and an offer worth winning. Follow [the project issues](https://github.com/afewell-hh/neocloud-tycoon/issues) for the current decision. This public development repository has no license yet. Keep personal data, real contracts, playtest records and client material out of issues and commits.
+NeoCloud Tycoon is the company-building game within [Geniverse](https://github.com/afewell-hh/geniverse), the broader AI economy digital twin initiative. Hedgehog supports this work. The public preview uses fictional terms and simulated evidence. Browser practice carries no professional credential. This repository has no license yet. Keep personal data, real contracts, playtest records and client material out of issues and commits.
+
+### Run the current game
+
+Use the [build and browser guide](app/README.md) to assemble the site. Opening an individual HTML file under `app/site` leaves out generated assets and engineering lessons. [The release record](app/release.json) identifies the exact two [Learning](https://github.com/afewell-hh/neocloud-tycoon-learning) revisions used by the build. Pages is published separately.
+
+For a complete local check, export `CHROME_BIN` to your browser executable and run the command below with Node 24, npm, Git, tar, Python 3.9+ and a trusted full Learning clone. Add `--offline` with a warmed npm cache.
+
+```sh
+python3 scripts/verify-preview.py ../neocloud-tycoon-learning
+```
 
 ### Earlier experiment · Northstar Compute
 
@@ -20,4 +30,4 @@ Sales wants to invoice a 256-GPU cluster. What can the virtual network rehearsal
 - [Agent instructions](AGENTS.md) define who plans, builds, challenges and accepts a change.
 - [Pilot protocol](docs/pilot.md) defines the first evaluation. [Field intake](.github/ISSUE_TEMPLATE/field-case.md) turns the next live question into a bounded issue.
 
-Run `node --test scenarios/001/*.test.js` with Node.js 22 or later. There are no packages to install. Keep participant records private.
+The historical pilot alone needs no packages. Run its checks with `node --test scenarios/001/*.test.js`. Keep participant records private.

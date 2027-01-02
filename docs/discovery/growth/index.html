@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fund Hall 02 · NeoCloud Tycoon</title>
+<link rel="stylesheet" href="desk.css?v=73">
+<header><a id="back" href="../practice.html">← Development gallery</a><span>Northstar Compute · CEO practice</span></header>
+<main>
+  <div class="tag">Lumen Weather &nbsp; / &nbsp; Hall 02</div>
+  <h1>Kite paid. <em>Can we grow?</em></h1>
+  <p>In this practice run, Kite has all 256 GPUs. Lumen needs 64 more for weather forecasts. Fund eight servers by noon while protecting Northstar’s reserves. Your saves stay unchanged.</p>
+  <noscript>Enable JavaScript to try this simulated decision.</noscript>
+  <details id="sampleFunds" hidden>
+    <summary>Sample balance after Kite paid · <span id="sampleBank"></span></summary>
+    <div id="trace"></div>
+    <p>This example uses one ready-hall purchase with no deposit on Hall 02. Your engineering progress and saved CEO runs stay separate. Equipment prices include the server media assumption. The sample lender’s minimum, reserve and advance are scenario terms. When Lumen’s transfer clears, we owe that much service against future invoices, even during a hold. The bank must release the funds by noon for us to spend them. The supplier accepts payment at exactly noon.</p>
+    <p>The cash test includes the extra installation cost you select. It excludes taxes, service margins and future loan payments. A real investment decision needs a full cash forecast.</p>
+  </details>
+  <p style="margin-top:14px"><a id="nextLease" href="../turnaround/">Later in Hall 02 · Can you promise eight servers to the next customer? →</a></p>
+  <section id="desk" hidden>
+    <div class="brief">
+      <small>New equipment &nbsp; · &nbsp; Separate fabric</small>
+      <strong id="cost"></strong>
+      <div id="racks" aria-hidden="true"></div>
+      <div class="caption"><span>8 × B300 servers</span><span>12 switches</span></div>
+      <h2>How will you pay?</h2>
+      <div class="choices" role="group" aria-label="Funding plan">
+        <button id="cash" aria-pressed="true">Pay cash</button>
+        <button id="loan" aria-pressed="false">Borrow 80%</button>
+        <button id="advance" aria-pressed="false">Ask Lumen</button>
+      </div>
+      <div id="transfer" hidden>
+        <label for="when">Lumen’s $150,000 advance</label>
+        <select id="when">
+          <option value="pledged">11:00 · Agreement signed</option>
+          <option value="paid">11:50 · Cleared, free to use</option>
+          <option value="released">11:50 · Held until noon</option>
+          <option value="held">11:50 · Held until 12:01</option>
+          <option value="late">12:10 · Transfer cleared</option>
+        </select>
+      </div>
+      <p id="terms"></p>
+      <div id="compare" hidden>
+        <small>Same receipt · Margin after reserves</small>
+        <div id="margins"></div>
+      </div>
+      <details id="extra">
+        <summary>Test an extra installation cost</summary>
+        <label for="fee">What if the crew needs additional work paid at order time?</label>
+        <input id="fee" type="range" min="0" max="20000" step="500" value="0">
+        <div class="caption"><span>$0</span><output for="fee" id="feeValue"></output><span>$20,000</span></div>
+        <p>Illustrative overrun beyond the startup reserve. This applies to every plan you compare.</p>
+      </details>
+    </div>
+    <div class="ledger" aria-live="polite" aria-atomic="true">
+      <small>Cash test &nbsp; / &nbsp; At the order deadline</small>
+      <h2 id="result"></h2>
+      <div id="coverage"></div>
+      <div id="bridge"></div>
+      <div id="service" hidden></div>
+      <p id="explain"></p>
+      <div id="decision" role="group" aria-label="Your recommendation">
+        <button id="hold">Hold the order</button>
+        <button id="decide">Seek approval →</button>
+      </div>
+      <p id="answer" hidden></p>
+    </div>
+  </section>
+  <section id="billing" hidden aria-labelledby="billTitle">
+    <div class="scene">
+      <small>Practice · After installation</small>
+      <h2 id="billTitle" tabindex="-1">Lumen’s first bill</h2>
+      <p>You requested approval. Imagine the board says yes. We pay the supplier and crew at noon, then install and commission all eight servers. Lumen accepts the hall before its first 720-hour period starts. Assume no other cash flows.</p>
+      <p id="purchase"></p>
+    </div>
+    <div>
+      <small>Period 01 &nbsp; / &nbsp; Usage report</small>
+      <p>64 GPUs × 720 hours = 46,080 GPU-hours available. Lumen pays $5 per <b>accepted</b> GPU-hour. Apply the $150,000 advance first. Under the original agreement, unused credit carries forward. Any balance is payable later.</p>
+      <h3>Accepted GPU-hours</h3>
+      <p class="caption">Changing usage starts a fresh rehearsal.</p>
+      <div id="workload" role="group" aria-label="Accepted GPU-hours">
+        <button data-hours="24000">24,000</button>
+        <button data-hours="30000">30,000</button>
+        <button data-hours="36000">36,000</button>
+      </div>
+      <div id="meter" aria-hidden="true"><div></div></div>
+      <div class="caption"><span id="usage"></span><span>30,000 prepaid</span></div>
+      <h3>How much should we bill Lumen?</h3>
+      <div id="amounts" role="group" aria-label="Amount to bill">
+        <button id="zero">$0</button>
+        <button id="partial">$30,000</button>
+        <button id="gross"></button>
+      </div>
+    </div>
+    <div class="ledger">
+      <small>Northstar &nbsp; / &nbsp; Statement 01</small>
+      <div id="statement" tabindex="-1" role="group" aria-label="Lumen billing statement" aria-live="polite" aria-atomic="true"></div>
+      <button id="settle" hidden>Later · Record cleared payment →</button>
+    </div>
+    <div id="unused" hidden>
+      <div>
+        <small>Same invoice &nbsp; / &nbsp; Two agreements</small>
+        <h2>What happens to the unused $30,000?</h2>
+        <div role="group" aria-label="Agreement to rehearse">
+          <button id="original">Original credit</button>
+          <button id="amended">Agreed refund</button>
+        </div>
+        <p id="agreement" aria-live="polite"></p>
+        <p class="caption">Switching agreements replays the same bill before any refund clears.</p>
+      </div>
+      <div>
+        <small>Board forecast &nbsp; / &nbsp; What if?</small>
+        <p>We start with <b id="forecastOpening"></b>. Suppose the board wants to keep the same $1.1M it set aside at noon. Assume no other cash flows.</p>
+        <h3 id="forecastQuestion">Will we meet that target after any refund clears?</h3>
+        <div role="group" aria-labelledby="forecastQuestion">
+          <button id="carry">Yes · covered</button>
+          <button id="refund">No · shortfall</button>
+        </div>
+        <div id="outcome" tabindex="-1" role="status" aria-atomic="true"></div>
+        <button id="clearRefund" hidden>Later · Record cleared refund →</button>
+      </div>
+    </div>
+    <div id="cashSummary" hidden>
+      <div>
+        <small>Northstar · Practice</small>
+        <h2>Bank cash now</h2>
+        <strong id="cashNow"></strong>
+      </div>
+      <div role="status" aria-atomic="true">
+        <b id="obligation"></b>
+        <p id="projection"></p>
+      </div>
+      <details id="cashTrail">
+        <summary>Follow the cash from Kite</summary>
+        <ol id="cashEvents"></ol>
+      </details>
+      <aside class="practiceMore">
+        <small>Separate CEO practice · Loan repayment</small>
+        <p>A partner offers enough to cover a loan. What if the money arrives five days after the due date?</p>
+        <a id="principalCase" href="../principal/">Compare payment dates →</a>
+      </aside>
+      <aside class="practiceMore">
+        <small>Next customer · CEO and engineering</small>
+        <p>After Lumen leaves, Aster wants the same servers. Can we promise a noon start?</p>
+        <a href="../turnaround/">Review Aster’s offer →</a>
+      </aside>
+      <div class="return">
+        <p>This rehearsal uses a supplied company. Nothing here changes your saved game.</p>
+        <a id="returnGame" href="../">Back to the main game →</a>
+      </div>
+    </div>
+  </section>
+  <footer>Practice only · A supplied company · No purchase or change to your game balance</footer>
+</main>
+<script src="../supply.js?v=kite73"></script>
+<script src="../lumen.js?v=5c1a0b7222"></script>
+<script src="model.js?v=61"></script>
+<script src="desk.js?v=73"></script>
+</html>

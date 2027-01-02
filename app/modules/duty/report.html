@@ -1,0 +1,71 @@
+<style>
+*{box-sizing:border-box}
+:host{display:block;min-height:100vh;color-scheme:light;margin:0;background:#eef2f4;color:#122f3e;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102a38;color:white}
+header div,main{width:min(94%,1000px);margin:auto}
+header div,nav,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header div{padding:17px 0}
+header b{letter-spacing:-.4px}header span{color:#8deaca}
+small,header small{font:650 12px/1.5 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+nav{margin:24px 0 18px}
+nav div{display:flex;flex-wrap:wrap;gap:4px;border:1px solid #c5d1d6;background:white;padding:4px;border-radius:12px}
+a{color:#145d6d;text-underline-offset:4px}
+nav a{display:flex;align-items:center;justify-content:center;color:#315361;padding:10px 15px;border-radius:8px;font-weight:650;text-decoration:none}
+[aria-current]{color:white;background:#164859}
+a:focus-visible,summary:focus-visible{outline:3px solid #168bba;outline-offset:2px}
+article,details{background:white;border:1px solid #d0dade;border-radius:16px;box-shadow:0 5px 14px #12354406}
+article{padding:clamp(16px,3vw,34px)}
+h1{font-size:clamp(24px,3.1vw,35px);line-height:1.21;letter-spacing:-.036em;margin:0;max-width:43ch}
+p{margin:0}h2{margin:0 0 10px;font-size:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:24px}
+.line{padding:8px 0;border-bottom:1px solid #e1e8ea;color:#415d6c;gap:4px}
+.line b{color:#122f3e}
+.total{font-weight:bold;border:0;color:#132a34}
+.total b{font-size:20px}
+.note{font-size:14px;color:#415d6c;margin-top:8px}
+#service{background:#eef6fa;border-radius:10px;padding:12px 16px;margin-top:18px}
+details{margin-top:14px}
+summary{padding:16px 22px;cursor:pointer;font-weight:650;color:#145d6d}
+ol{list-style:none;margin:0 24px 24px 31px;padding:0;border-left:2px solid #bbd6d6}
+li{padding:0 0 14px 20px;position:relative}
+li:last-child{padding-bottom:0}
+li:before{content:"";width:10px;height:10px;border-radius:50%;background:#097965;position:absolute;left:-6px;top:7px}
+li small{color:#066e61}
+footer{padding:18px 0 36px;color:#516b76;font-size:14px}
+@media(max-width:700px){.grid{grid-template-columns:1fr;gap:20px}nav{margin:14px 0}nav div{width:100%}nav a{flex:1;min-width:68px;text-align:center;padding:10px 3px;font-size:14px}header div{gap:4px}header small{font-size:11px}.line{font-size:14px}.total b{font-size:17px}}
+.eyebrow{display:block;color:#146457;margin-bottom:7px}
+#change{margin:12px 0 4px;font-size:17px}
+#service{border-left:4px solid #128576}
+#trail{margin:6px 0 12px;border-radius:10px;box-shadow:none;background:#f6faf9}
+summary{padding:11px 12px;font-size:15px}
+ol{margin:0 12px 0 20px}
+footer{display:block}
+.grid section{min-width:0}
+</style>
+<header><div><b><span>◈</span> Northstar Compute</b><a href="../" style="color:#85ebc6;font-weight:650">← NeoCloud Tycoon</a></div></header>
+<main>
+<nav aria-label="Practice snapshots">
+<div><a href="#close">M3 close</a><a href="#paid">+1h · Paid</a><a href="#pending">+1h · Unpaid</a></div>
+<small id="period"></small>
+</nav>
+<article aria-live="polite">
+<small class="eyebrow">Kite Robotics · Delayed payment practice</small>
+<h1 id="headline"></h1>
+<p id="change"></p>
+<p id="service" hidden></p>
+<div class="grid">
+<section><h2>Kite’s M3 invoice</h2>
+<div id="rent"></div>
+<details id="trail"><summary>Why was rent lower?</summary><ol id="events"></ol></details>
+<div id="invoice"></div></section>
+<section><h2>Cash change since M3 began</h2><div id="cash"></div>
+<p class="note">Spendable cash depends on Northstar’s opening cash balance, which this exercise doesn’t include.</p></section>
+</div>
+</article>
+<aside style="margin-top:22px;padding:22px;border:1px solid #c1d8d8;background:#e3f4f0;border-radius:15px">
+<small>Optional · About 4 min</small>
+<h2 style="margin:6px 0">Take a separate shift in Hall 01</h2>
+<p>Kite is waiting to train. Can a switch reading tell you if the job can start? Work through a new incident at the duty desk. This practice is independent of the credit above and leaves your account unchanged.</p>
+<a href="#desk" style="display:inline-block;background:#10483f;color:white;padding:12px 17px;font-weight:650;border-radius:9px;text-decoration:none;margin-top:12px">Open duty desk →</a></aside>
+<footer>Fictional company · Compare two possible returns at the same time. These examples use delayed payment. Your campaign and engineering practice saves stay unchanged.</footer>
+</main>

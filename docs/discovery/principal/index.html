@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The loan deadline · NeoCloud Tycoon</title>
+<link rel="stylesheet" href="desk.css?v=65">
+<header><a id="back" href="../">← Back to the main game</a><span>Northstar Compute · CEO practice</span></header>
+<main>
+  <small>Loan repayment &nbsp; / &nbsp; Separate practice case</small>
+  <h1>Can we pay <em>on day 15?</em></h1>
+  <p>Northstar has finished a month of GPU rentals. Our lender wants <b>$525,000 in full</b> on day 15. We’ll send it then if we have enough cash. If we miss, you’ll have to send it yourself.</p>
+  <noscript>Enable JavaScript to try both payment dates.</noscript>
+  <section id="plan" hidden>
+    <div>
+      <small>After the rental period</small>
+      <dl>
+        <dt>Opening bank balance</dt><dd>$250,000</dd>
+        <dt>Day 5 · Lease A</dt><dd>+$397,120</dd>
+        <dt>Day 5 · Lease B</dt><dd>+$175,200</dd>
+        <dt>Day 8 · Operating costs</dt><dd>−$400,000</dd>
+        <dt>Day 15 · Loan due</dt><dd>−$525,000</dd>
+      </dl>
+      <p>No new borrowing, partial payments, interest, late fees or other cash flows.</p>
+    </div>
+    <div>
+      <small>One more payment coming in</small>
+      <h2 id="question" tabindex="-1">When should our partner pay?</h2>
+      <p>They owe us <b>$210,240</b> for the last eight servers. They usually pay on day 20, but will agree to day 12 at the same price. Which date would you sign off on?</p>
+      <div class="buttons" role="group" aria-labelledby="question">
+        <button id="late">Keep day 20</button>
+        <button id="early">Negotiate day 12</button>
+      </div>
+    </div>
+  </section>
+  <section id="outcome" hidden>
+    <div>
+      <small id="date"></small>
+      <h2 id="result" tabindex="-1"></h2>
+      <p id="history"></p>
+      <dl>
+        <dt>In the bank</dt><dd id="bank"></dd>
+        <dt>Principal still owed</dt><dd id="owed"></dd>
+        <dt>Bank minus principal</dt><dd id="net"></dd>
+      </dl>
+      <div id="check">
+        <h3 id="ask">Has the lender been paid?</h3>
+        <div class="buttons" role="group" aria-labelledby="ask">
+          <button id="yes">Yes</button>
+          <button id="no">No</button>
+        </div>
+      </div>
+      <p id="coach" tabindex="-1"></p>
+      <button id="settle" hidden>Pay $525,000 on day 20 →</button>
+    </div>
+    <div>
+      <table id="ledger">
+        <caption>Bank activity</caption>
+        <thead><tr><th>Day</th><th>Event</th><th>Change</th><th>Bank</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="buttons">
+        <button id="compare"></button>
+        <button id="replay">Start over</button>
+      </div>
+    </div>
+  </section>
+  <footer>Fictional numbers · This exercise leaves your saved company unchanged.</footer>
+</main>
+<script src="model.js?v=65"></script>
+<script src="desk.js?v=65"></script>
+</html>

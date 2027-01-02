@@ -1,0 +1,30 @@
+const test=require('node:test')
+const assert=require('node:assert/strict')
+const shift=require('../docs/discovery/pool/shift.js')
+for(const [kind,delay,gross] of [['uncertain',2,160],['exposed',4,80],['clear',0,240]]){
+  test(kind+' · no lease from evidence, alternate outcomes never stack',()=>{
+    const start=shift.start(kind)
+    assert.equal(start.held,8)
+    assert.equal(start.cash,0)
+    assert.equal(start.gross,0)
+    assert.equal(shift.step(start,'signoff'),start)
+    assert.equal(shift.step(start,'offer'),start)
+    const check=shift.step(start,'check')
+    assert.equal(check.held,8)
+    assert.equal(check.gross,0)
+    assert.equal(shift.step(check,'check'),check)
+    const ready=shift.step(check,'signoff')
+    assert.equal(ready.elapsed,delay)
+    assert.equal(ready.held,0)
+    assert.equal(ready.free,8)
+    assert.equal(ready.gross,0)
+    for(const action of ['offer','flex']){
+      const decision=shift.step(ready,action)
+      assert.equal(decision.gross,action==='offer'?gross:192)
+      assert.equal(decision.cash,0)
+      assert.equal(decision.free+decision.held+decision.reserved,8)
+      for(const replay of ['offer','flex','signoff','check'])assert.equal(shift.step(decision,replay),decision)
+    }
+  })
+}
+test('unrecognized cases cannot be opened',()=>assert.throws(()=>shift.start('missing')))

@@ -1,0 +1,55 @@
+#tryTopology,#mapDraft{color:var(--ice);margin-top:16px}
+#networkLab{width:min(1120px,97vw);max-width:none;max-height:94dvh;border:1px solid #426178;border-radius:18px;padding:0;color:white;background:#0a1621;overscroll-behavior:contain}
+#networkLab::backdrop{background:#02080fcc}
+.netHead,.netBar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.netHead{position:sticky;top:0;background:#0a1621;padding:10px 3%;border-bottom:1px solid var(--edge);z-index:1}
+.netBody{padding:12px 3% 24px}
+.netBody p{max-width:none}
+.netBar{margin:16px 0}
+.netBar>div{display:flex;gap:6px}
+#networkLab button{padding:10px;min-height:44px;font-size:14px;text-align:center}
+#networkLab [aria-pressed=true]{background:#163e3e;color:var(--mint);border-color:var(--mint)}
+.netGrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr);gap:16px}
+.netMap,.netInspect{border:1px solid var(--edge);border-radius:14px;background:var(--panel);padding:18px;min-width:0}
+.netMap{background:radial-gradient(#1c3645 1px,transparent 1px) 0 0/14px 14px,#0b1b28}
+.netSpines,.netLeaves{display:grid;grid-template-columns:repeat(2,1fr);justify-items:center}
+.netLeaves{grid-template-columns:repeat(4,1fr)}
+#netGraph button{display:grid;gap:4px;width:94%;padding:10px 0;max-width:144px;font-variant-numeric:tabular-nums}
+#netGraph button b{font-size:16px}
+#netGraph button span{font-size:13px}
+#netGraph button:before{content:'';height:5px;background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 8px);margin:0 auto 3px;width:65%;opacity:.6}
+#netGraph path{fill:none;stroke:#5081a0;stroke-width:2}
+#netGraph .lit{stroke:var(--mint);stroke-width:4}
+#netGraph .unknown{stroke:var(--gold);stroke-dasharray:3 4}
+#netGraph .cut,#netGraph .loss{stroke:#ff927a;stroke-dasharray:7 4}
+#netGraph .loss{stroke-width:4}
+#netGraph button.offline,#networkLab .netLinks button[aria-pressed=true]{background:#562b2c;border-color:#ff927a;color:#ffad9a;text-decoration:line-through}
+.netMap p,.netInspect p,#netImpact p{font-size:14px;margin:8px 0}
+#netFault{border-top:1px solid var(--edge);padding-top:12px;margin-top:14px}
+#netFault strong,#netImpact strong{color:var(--gold)}
+.netLinks{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.netLinks strong{width:100%;font-size:14px}
+#networkLab .netLinks button{min-width:40px;padding:6px}
+#netDetail button[id^=peer]{margin:3px}
+#netImpact{padding:12px 16px 6px;border-left:3px solid var(--gold);margin-top:16px;background:#24232a}
+@media(max-width:840px){
+ .netGrid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .netMap,.netInspect{padding:10px}
+ .netHead small{max-width:60%}
+ .netBar>div{width:100%}
+ .netBar button{flex:1}
+ #netGraph button b{font-size:14px}
+ #netGraph button span{font-size:clamp(10px,3.1vw,13px)}
+}
+#netGraph{scroll-margin-top:86px}
+.labModes{display:flex;justify-content:flex-end;margin-bottom:8px}
+#networkLab .labModes button{color:var(--ice);border-color:#406176}
+#networkLab.predicting #netGraph button:disabled{opacity:1;cursor:default}
+.predicting .netGrid{margin-top:18px;align-items:start}
+#predictForm label{margin:12px 0}
+#predictionBody select{width:100%}
+#predictionBody .primary{margin-top:12px}
+#predictionBody .verdict{border-bottom:1px solid var(--edge);margin:12px 0}
+.verdict .right{color:var(--mint)}
+.verdict .review{color:var(--gold)}
+#netTitle:focus{outline:none}

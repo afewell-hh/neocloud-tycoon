@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First rent · Northstar Compute | NeoCloud Tycoon</title>
+<link rel="stylesheet" href="roles.css?v=5c1a0b7222">
+<link rel="stylesheet" href="commission.css?v=5c1a0b7222">
+<link rel="stylesheet" href="campaign.css?v=return61">
+<link rel="stylesheet" href="launch.css?v=5c1a0b7222">
+<link rel="stylesheet" href="dashboard.css?v=5c1a0b7222">
+<link rel="stylesheet" href="compare.css?v=5c1a0b7222">
+<link rel="stylesheet" href="topology.css?v=5c1a0b7222">
+<link rel="stylesheet" href="inspection.css?v=5c1a0b7222">
+<link rel="stylesheet" href="kite-opening.css?v=67">
+<header><strong>◈ NeoCloud <em>Tycoon</em></strong><small id="chapter">Chapter 01 / First rent</small>
+<a href="https://github.com/afewell-hh/neocloud-tycoon/issues/1" target="_blank" rel="noopener noreferrer">Public feedback ↗</a></header>
+<main>
+<ol id="trail" aria-label="Campaign progress"></ol>
+<details id="kiteReceipt" hidden>
+  <summary>Kite · First rent collected <span id="receiptAmount"></span></summary>
+  <div id="receiptFacts"></div>
+</details>
+<div id="opening">
+  <aside id="returnCard" hidden aria-label="Saved CEO runs">
+    <div class="k-label">Northstar Compute · CEO saves in this browser</div>
+    <p id="separateRuns">These are separate runs. Each keeps its own cash and decisions.</p>
+    <div class="savedRuns">
+      <article id="savedOrder"></article>
+      <article id="savedInvite"></article>
+    </div>
+  </aside>
+  <div id="kitePitch">
+    <div class="k-summary">
+      <small class="k-label">Northstar Compute &nbsp; / &nbsp; Your first customer</small>
+      <h1>One empty hall.<br><em>Build a neocloud empire.</em></h1>
+      <p>You have <strong>$25 million</strong> and no servers. Kite Robotics needs <strong>256 GPUs</strong> to train its next model. Win the deal, bring the cluster online and collect your first rent.</p>
+      <div class="k-start"><button id="openKite" disabled>Review Kite’s offer &nbsp; →</button><span id="offerNote">No purchase or commitment</span>
+        <button id="chooseRole" hidden>Choose a role</button></div>
+    </div>
+    <img src="campus.svg?v=5c1a0b7222" alt="Northstar’s first hall and two future expansion sites">
+  </div>
+  <div id="kiteBrief" hidden>
+    <button id="backToHall">← Back to Northstar</button>
+    <div class="k-label">Kite Robotics &nbsp; / &nbsp; Training cluster</div>
+    <h1 id="kiteTitle" tabindex="-1">Can you deliver 32 servers?</h1>
+    <p>Each server needs eight B300 GPUs. Kite wants the entire cluster through month 36. Aim to start service in month 3. Payment follows acceptance and delivery.</p>
+    <dl><div><dt>Installed</dt><dd>0 / 256 GPUs</dd></div><div><dt>In the bank</dt><dd>$25,000,000</dd></div><div><dt>First full month</dt><dd>$1,350,208 gross</dd></div><div><dt>Rent collected</dt><dd>$0</dd></div></dl>
+    <h2>How will you take on the deal?</h2>
+    <nav aria-label="Choose a starting role">
+      <a id="startEngineer" href="engineering/"><small>Engineer · Guided learning</small><b id="engineeringAction">Check the installation →</b><span>Follow a GPU to the switch as Professional Services builds the hall. Then operate the Hedgehog fabric and connect Kite.</span></a>
+      <button id="startCEO" disabled><small>CEO · Business simulation</small>Compare two ways to buy →<span>Weigh a ready hall against a custom build. Fund the order, commission the fleet and protect your cash.</span></button>
+    </nav>
+    <p class="note">Choosing a role costs nothing. These previews follow the same deal with separate progress. You can return to try the other role.</p>
+  </div>
+  <p class="k-note">Fictional company · Unranked preview. This browser remembers engineering progress. As CEO, you can save one ready-hall order and a separate growth invitation.</p>
+  <button hidden id="tryTopology"></button><button hidden id="tryInspection"></button>
+
+</div>
+<div id="fieldBoard"></div>
+<div id="desk" hidden>
+  <details id="companyBoard">
+    <summary>Northstar · Company<span id="boardSummary"></span><span id="boardAlert" role="status"></span><span id="poolBadge" hidden>Operations practice available</span></summary>
+    <div id="fleet"></div>
+    <div id="position"></div>
+    <div id="poolCard" hidden><small>Practice · Later shift</small>
+      <h3 id="poolStatus"></h3><p id="poolHint"></p>
+      <button id="poolOpen">Open operations →</button>
+    </div>
+    <div id="proposal" hidden></div>
+    <div><small>Run summary</small><div id="record"></div>
+      <hr><small>Company goal</small>
+      <p id="companyGoal">Turn dependable service into the next investment. Keep enough cash to operate while you wait for payment.</p>
+    </div>
+  </details>
+  <section>
+    <div class="tag" id="role"></div>
+    <h2 id="heading" tabindex="-1"></h2>
+    <div id="task"></div>
+    <output id="message" aria-live="polite"></output>
+    <div class="actions" id="next"></div>
+  </section>
+
+</div>
+<div id="supply" hidden></div>
+<div id="commission" hidden></div>
+<footer>Guided simulation · No live orders or cash postings. Unsaved decisions reset on reload. <a href="guide.html" target="_blank" rel="noopener">How the chapter works</a> · A Geniverse application<br><a href="practice.html" id="galleryLink">Development gallery</a> · <a href="https://github.com/afewell-hh/neocloud-tycoon/issues/1" target="_blank" rel="noopener noreferrer">Public feedback ↗</a> · Share only fictional examples. No private details.</footer>
+</main>
+<dialog id="launchWindow" aria-label="CEO decision · The launch window">
+  <div class="lc-top"><small>Northstar &nbsp; / &nbsp; CEO practice</small><form method="dialog"><button>Exit to bid</button></form></div>
+  <div id="windowBody"></div>
+</dialog>
+<dialog id="inspection" aria-labelledby="shiftTitle"></dialog>
+<dialog id="networkLab" aria-labelledby="netTitle"></dialog>
+<dialog id="closeReview" aria-labelledby="closeTitle">
+  <div class="row"><small class="tag">Working capital</small><form method="dialog"><button>Exit forecast</button></form></div>
+  <div id="closeBody"></div>
+</dialog>
+<script src="kite.js?v=5c1a0b7222"></script>
+<script src="change.js?v=5c1a0b7222"></script>
+<script src="design.js?v=5c1a0b7222"></script>
+<script src="racks.js?v=5c1a0b7222"></script>
+<script src="commission.js?v=5c1a0b7222"></script>
+<script src="commission-ui.js?v=5c1a0b7222"></script>
+<script src="figures.js?v=5c1a0b7222"></script>
+<script src="capital.js?v=5c1a0b7222"></script>
+<script src="capital-ui.js?v=5c1a0b7222"></script>
+<script src="compare.js?v=5c1a0b7222"></script>
+<script src="readiness.js?v=5c1a0b7222"></script>
+<script src="runway.js?v=5c1a0b7222"></script>
+<script src="lumen.js?v=5c1a0b7222"></script>
+<script src="dashboard.js?v=pool43"></script>
+<script src="offer-risk.js?v=5c1a0b7222"></script>
+<script src="underwriting.js?v=5c1a0b7222"></script>
+<script src="launch-case.js?v=5c1a0b7222"></script>
+<script src="launch.js?v=5c1a0b7222"></script>
+<script src="supply.js?v=kite73"></script>
+<link rel="stylesheet" href="market/launch.css?v=39">
+<dialog id="marketDesk" aria-label="CEO practice · Leasing desk">
+  <div class="lc-top"><small>Separate practice</small><form method="dialog"><button>Back to CEO</button></form></div>
+</dialog>
+<script src="market/launch.js?v=41"></script>
+<link rel="stylesheet" href="pool/board.css?v=43">
+<link rel="stylesheet" href="pool/clear.css?v=43">
+<dialog id="operations" aria-labelledby="poolTitle">
+  <div class="op-nav"><small>Northstar &nbsp; / &nbsp; Operations &nbsp; · &nbsp; Practice</small>
+    <form method="dialog"><button id="poolClose">Close ×</button></form></div>
+  <div id="opContent"></div>
+</dialog>
+<script src="pool/shift.js?v=43"></script>
+<script src="pool/clear.js?v=43"></script>
+<script src="pool/board.js?v=kite45"></script>
+<script src="return.js?v=kite53"></script>
+<script src="campaign.js?v=kite45"></script>
+<script src="prediction.js?v=5c1a0b7222"></script>
+<script src="topology.js?v=5c1a0b7222"></script>
+<script src="inspection.js?v=5c1a0b7222"></script>
+<script src="inspection-sim.js?v=5c1a0b7222"></script>
+<script src="inspection-ui.js?v=5c1a0b7222"></script>
+<dialog id="growth" aria-labelledby="growthTitle"><form method="dialog"><button>Close ×</button></form><div id="growthBody"></div></dialog>
+<script src="kite-start.js?v=91"></script>
+</html>

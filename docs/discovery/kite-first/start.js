@@ -1,0 +1,83 @@
+;(()=>{
+  const get=id=>document.getElementById(id)
+  const read=key=>{try{return localStorage.getItem('nct.studio.'+key)==='yes'}catch{return false}}
+  const foundation=()=>read('practice.v1.connection')&&read('path.v1.handover')
+  const reviewed=()=>foundation()&&read('practice.v1.shift')&&read('path.v1.kite')
+  const intro=get('kitePitch').querySelector('h1')
+  const story=get('kitePitch').querySelector('p')
+  const original=[intro.innerHTML,story.innerHTML]
+  function receipt(){
+    const button=get('openKite')
+    const underway=foundation()
+    intro.innerHTML=underway?(reviewed()?'Kite is connected.<br><em>Plan your growth.</em>':'32 servers installed.<br><em>Operate the fabric.</em>'):original[0]
+    story.innerHTML=underway?(reviewed()?'All 256 GPUs in Hall 01 are committed to Kite. Explore what serving a second customer would take.':'Professional Services handed over Hall 01. Your next responsibility is Kite’s access and isolation. Continue the Hedgehog operations path.'):original[1]
+    get('kiteTitle').textContent=underway?'Kite Robotics · Your first deal':'Can you deliver 32 servers?'
+    get('startEngineer').querySelector('small').textContent=underway?'Engineer · Continue learning':'Engineer · Guided learning'
+    get('startCEO').querySelector('small').textContent=underway?'CEO · Start a separate run':'CEO · Business simulation'
+    button.textContent=underway?'Continue the Kite deal →':'Review Kite’s offer →'
+    get('engineeringAction').textContent=reviewed()?'Review your next move →':
+      foundation()?'Operate the fabric →':'Check the installation →'
+    if(reviewed())get('startEngineer').href='#growth'
+    else get('startEngineer').href='engineering/'
+    get('startEngineer').querySelector('span').textContent=reviewed()?
+      'Both practice steps are recorded. Explore an expansion proposal or revisit your engineering path.':
+      foundation()?'Your team installed 32 servers. Pick up the Hedgehog operations path and verify service for Kite.':
+      'Follow a GPU to the switch as Professional Services builds the hall. Then operate the Hedgehog fabric and connect Kite.'
+    get('kiteBrief').querySelector('dt').textContent=underway?'At founding':'Installed'
+    get('kiteBrief').querySelectorAll('dt')[1].textContent=underway?'Starting cash':'In the bank'
+    get('kiteBrief').querySelectorAll('dt')[3].textContent=underway?'Opening rent':'Rent collected'
+  }
+  function brief(show){
+    get('kitePitch').hidden=show
+    get('kiteBrief').hidden=!show
+    get('returnCard').hidden=show||!get('returnCard').hasChildNodes()
+    get(show?'kiteTitle':'openKite').focus({preventScroll:true})
+    window.scrollTo(0,0)
+  }
+  get('openKite').onclick=()=>brief(true)
+  get('backToHall').onclick=()=>brief(false)
+  function growth(){
+    const dialog=get('growth')
+    if(location.hash!=='#growth'){
+      if(dialog.open)dialog.close()
+      return
+    }
+    if(document.querySelector('dialog[open]:not(#growth)'))return
+    const box=get('growthBody')
+    if(!reviewed()){
+      box.innerHTML='<h2 id="growthTitle">Kite comes first.</h2><p>Review the installation handover and the operations shift before planning growth. Standalone study can count when you reach the matching step. This preview needs browser storage to remember your path.</p><a href="engineering/">Go to Kite’s engineering path →</a>'
+    }else{
+      const cost=lumen.size({credit:0,closing:0,floor:0},false,32,4,0).equipment
+      const usd=c=>'$'+(c/100).toLocaleString('en-US')
+      box.innerHTML=`<small>Engineering · Next chapter preview</small>
+        <h2 id="growthTitle">Kite has all 256 GPUs. Where can Northstar grow?</h2>
+        <p>Your handover and service restoration are recorded here. Kite needs every server in this hall. You can’t rent the same capacity twice.</p>
+        <h3>A second hall for Lumen Weather</h3>
+        <p>Eight more servers and a separate fabric cost ${usd(cost)} in the CEO scenario. Test how much Northstar would need to contribute before startup reserves and fees.</p>
+        <label for="share">Illustrative equipment financing</label>
+        <select id="share"><option value="0">0% · Self-funded</option><option value="60">60% financed</option><option value="80">80% financed</option></select>
+        <div role="status" id="gap"></div>
+        <p class="note">What-if only. No lender offer or purchase. A loan this size may fall below a lender’s minimum. Budget separately for repayments, installation and operating reserves.</p>
+        <h3>Another route · Improve service for Kite</h3>
+        <p>A managed service could raise revenue on existing hardware. First find out what Kite would pay, what software and support cost, and whether the contract allows it.</p>
+        <a href="engineering/">Return to your engineering path →</a>`
+      const forecast=()=>{
+        const debt=cost*Number(get('share').value)/100
+        get('gap').textContent='Northstar contributes '+usd(cost-debt)+' · Borrowed '+usd(debt)
+      }
+      get('share').onchange=forecast
+      forecast()
+    }
+    if(!dialog.open)dialog.showModal()
+  }
+  get('growth').onclose=()=>{
+    // Back can queue a close event that arrives after Forward has reopened this dialog.
+    if(!get('growth').open&&location.hash==='#growth')history.replaceState(null,'',location.pathname+location.search)
+  }
+  function sync(){receipt();growth()}
+  window.addEventListener('pageshow',sync)
+  window.addEventListener('storage',sync)
+  window.addEventListener('hashchange',growth)
+  sync()
+  get('openKite').disabled=false
+})()

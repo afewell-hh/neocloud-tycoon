@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Northstar Compute · Hall 01 duty desk</title>
+<style>
+:root{color-scheme:dark;--bg:#091119;--panel:#101e2a;--line:#2b4051;--soft:#b4c7d7;--ink:#f0f6fb;--mint:#6af0d0;--blue:#9dc7ff;--gold:#ffd089;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 72% 0%,#112c39,transparent 60%),var(--bg);min-height:100vh;color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+.wrap{max-width:1120px;width:92%;margin:auto}
+header{background:#09131ced;border-bottom:1px solid var(--line)}
+.bar,.brand,.clock,.between,.person,.pair,.offer,.label,.signal{display:flex;align-items:center;gap:.75rem}
+.bar,.between{justify-content:space-between;flex-wrap:wrap}
+.bar{min-height:72px;padding:.8rem 0}
+.brand{font-size:1.15rem;letter-spacing:-.04em;font-weight:700}
+.brand svg{color:var(--mint);width:32px;height:32px}
+.clock,.label,.tag,.tiny,nav,.muted,footer{font:600 .75rem/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.clock{font-size:.85rem;letter-spacing:.02em;flex-wrap:wrap}
+.clock strong{color:var(--mint)}
+.tag{border:1px solid #42616c;padding:.25rem .6rem;border-radius:4px;font-size:.7rem}
+nav{display:flex;gap:1rem;margin:1.5rem 0;color:#94acbe}
+nav span{flex:1;position:relative;border-top:3px solid var(--line);padding-top:.55rem}
+nav [aria-current]{color:var(--mint);border-color:var(--mint)}
+nav .done{border-color:#498f86}
+h1,h2,h3,p,blockquote{margin:0}
+h1{font-size:clamp(2rem,4.7vw,3.5rem);line-height:1.08;letter-spacing:-.05em;margin:.35rem 0 .75rem;text-wrap:balance}
+h2{font-size:1.36rem;line-height:1.25;letter-spacing:-.025em;margin:.45rem 0 .9rem}
+h3{font-size:1rem}
+p,li,blockquote{color:var(--soft)}
+p+p{margin-top:.8rem}
+strong{color:var(--ink)}
+.label{color:var(--mint)}
+.tiny{font-size:.75rem;letter-spacing:.045em}
+.hero{display:grid;grid-template-columns:1fr 35%;align-items:center;margin:1.65rem 0}
+.hero p{max-width:59ch;font-size:1.03rem}
+.hero svg{width:100%;height:174px}
+.hero.compact{grid-template-columns:1fr;gap:0;margin:1.3rem 0}
+.compact h1{font-size:clamp(1.8rem,4vw,2.45rem)}
+.compact p{max-width:85ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:1.2rem}
+.panel{background:var(--panel);padding:clamp(1rem,2.1vw,1.65rem);border:1px solid var(--line);border-radius:14px;min-width:0}
+.panel+.panel{background:linear-gradient(145deg,#152835,#101e2a)}
+.map{background:#0a1621;border:1px solid #304757;border-radius:10px;margin:1rem 0;overflow:hidden}
+.route{padding:.9rem 1rem 1.1rem}
+.route+.route{border-top:1px solid var(--line)}
+.route .between{margin-bottom:.75rem}
+.route .tiny,.blue{color:var(--blue)}
+.pair{gap:.45rem;justify-content:space-between}
+.end{display:flex;align-items:center;gap:.55rem;font:600 clamp(.92rem,1.4vw,1.05rem) var(--mono);white-space:nowrap}
+.end svg{width:32px;height:32px;color:#85aece}
+.wire{height:2px;background:#80acc9;flex:1;position:relative;min-width:16px;margin:0 3px}
+.wire:before,.wire:after{content:"";position:absolute;border:2px solid #94bada;border-radius:50%;width:5px;height:5px;top:-3.5px;background:#0a1621}
+.wire:before{left:-3px}.wire:after{right:-3px}
+.key{font-size:.95rem}
+.person{margin-bottom:1rem}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#bdcfff;background:#273e66;flex-shrink:0}
+.avatar svg{width:24px;height:24px}
+.quote{color:var(--ink);font-weight:550}
+blockquote{border-left:2px solid var(--mint);padding:.15rem 0 .15rem 1rem;margin:1rem 0}
+button,summary{cursor:pointer;color:var(--ink);font:inherit}
+button{border:1px solid #465e70;background:#182d3d;border-radius:8px;min-height:48px;padding:.8rem 1rem;line-height:1.4;font-weight:550;text-align:left}
+button:hover,summary:hover{border-color:var(--mint);background:#203d49}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+h1:focus{outline:0}
+.primary,.offer{display:flex;justify-content:space-between;align-items:center;width:100%;gap:1rem}
+.primary{margin-top:1.15rem;background:var(--mint);border-color:var(--mint);color:#062d2c;font-weight:700}
+.primary:hover{background:#a1ffe9}
+.offer{margin:.65rem 0;font-size:.98rem}
+.arrow{font-size:1.18rem;line-height:1}
+.feedback{border-left:3px solid var(--gold);padding:.5rem 0 .5rem 1rem;margin:1rem 0;color:var(--gold)}
+.ok{color:var(--mint);border-color:var(--mint)}
+.warning{color:var(--gold)}
+.signal{border:1px solid #79553e;background:#30231e;padding:.85rem;border-radius:8px;align-items:flex-start;flex-direction:column;gap:.35rem;margin:.8rem 0}
+.signal strong,.signal .tiny{color:var(--gold)}
+code{font:600 .94rem/1.5 var(--mono);color:var(--ink);white-space:nowrap}
+details{border:1px solid var(--line);margin:1.25rem 0;border-radius:10px;background:#0d1923}
+summary{padding:.9rem 1.2rem;font-size:.95rem;font-weight:600;border-radius:10px}
+.rules{padding:0 1.3rem 1.2rem}
+.rules p{max-width:86ch}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;letter-spacing:.03em;text-transform:none;font-weight:400;margin:1.2rem 0 2rem}
+.rec{border-top:1px solid var(--line);padding:.85rem 0}
+.rec p{margin:.35rem 0 0;font-size:.94rem}
+.report{margin:.9rem 0;user-select:text}
+.fine{font-size:.88rem;margin-top:1rem}
+@media(max-width:1050px){.end svg{display:none}}
+@media(max-width:870px){.wrap{width:min(92%,680px)}.grid{grid-template-columns:1fr;gap:.9rem}.hero{grid-template-columns:1fr 30%}.end svg{display:block}.bar{gap:.65rem}.clock{font-size:.76rem}.tag{font-size:.64rem}}
+@media(max-width:640px){.brand{font-size:1.04rem}.brand svg{width:26px;height:26px}.bar{justify-content:space-between}.clock{width:100%;justify-content:space-between}.hero{position:relative;display:block;margin:1rem 0}.hero svg{display:none}.hero p{font-size:.96rem}.compact h1{font-size:1.75rem}.grid{gap:.75rem}.panel{padding:.95rem}.route{padding:.8rem}.end svg{display:none}nav{gap:.5rem;font-size:.68rem;letter-spacing:.02em;margin:1.15rem 0}nav span{padding-top:.35rem}.label,.tiny{font-size:.7rem}.offer{font-size:.95rem}}
+@media(max-width:460px){.pair{display:grid;grid-template-columns:1.7rem 1fr;column-gap:.65rem;row-gap:0}.end{display:contents}.end svg{display:block;width:1.7rem;height:1.55rem}.wire{grid-column:1/3;justify-self:start;width:2px;height:14px;margin-left:calc(.85rem - 1px);min-width:0}.wire:before,.wire:after{display:none}.route .between{margin-bottom:.45rem}.route{padding:.68rem .85rem}.map{margin:.8rem 0}.key{font-size:.92rem}nav span{font-size:.66rem}h2{font-size:1.22rem}.panel{padding:.9rem}.clock{gap:.3rem}.tag{padding:.2rem .35rem}.brand{gap:.45rem}.hero .label{letter-spacing:.035em}}
+@media(max-width:360px){.tag{font-size:.58rem}.wrap{width:94%}.panel{padding:.8rem}nav{gap:.3rem}nav span{font-size:.59rem}.end{font-size:.88rem}.label{letter-spacing:.03em}.clock{font-size:.72rem}}
+[hidden]{display:none!important}
+textarea{width:100%;background:#081726;color:white;font:inherit;padding:12px;border:1px solid #547488;border-radius:6px;min-height:8rem}
+.notes{margin-top:.5rem}.notes summary{padding:.6rem 0}
+.route+.route .stamp{font-weight:750;color:var(--ink);background:#203547;border-radius:4px;padding:.13rem .4rem}
+.oncall .hero h1{font-variant-numeric:tabular-nums}
+@media(max-width:870px){
+  .wrap:has(.oncall) nav{margin:.55rem 0}
+  .oncall .hero.compact{margin:.65rem 0}
+  .oncall .hero h1{margin:.25rem 0;font-size:1.48rem}
+  .oncall .hero p,.oncall .fine{font-size:.88rem;margin:.25rem 0}
+  .oncall .panel{padding:.68rem}
+  .oncall .map{margin:.36rem 0}
+  .oncall .route{padding:.42rem .6rem}
+  .oncall .route .between{margin:0 0 .22rem}
+  .oncall .wire{height:2px}
+  .oncall .notes,.oncall .notes summary{margin:0;padding:.15rem 0;font-size:.86rem}
+  .oncall .offer{margin-top:.34rem;padding:.5rem .65rem;min-height:44px}
+  .oncall h2{font-size:1.14rem;margin:.15rem 0}
+  .oncall .panel+.panel>.label{display:none}
+}
+@media(max-width:460px){.oncall .wire{height:7px}}
+a.home{color:var(--mint);text-underline-offset:4px;font-size:.89rem;font-weight:650;padding:.5rem 0}
+a.home:focus-visible,a.back:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+@media(max-width:640px){.bar{gap:.3rem .75rem}.brand{font-size:.93rem}.bar .brand svg{width:21px}.bar a.home{font-size:.81rem}}
+a.back{color:var(--mint);display:inline-block;text-underline-offset:4px;min-height:40px;padding:.6rem 0}
+.personal{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--blue)}
+</style>
+</head>
+<body id="campaign">
+<div id="report" hidden></div><div id="practice"><header id="desk"><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M18 0l3.8 14.2L36 18l-14.2 3.8L18 36l-3.8-14.2L0 18l14.2-3.8Z"/><path fill="#a5ceff" d="m6 6 9 5-4 4zm24 24-9-5 4-4zM30 6l-5 9-4-4zM6 30l5-9 4 4z"/></svg>Northstar Compute</div>
+<a class="home" href="../">← NeoCloud Tycoon</a>
+<div class="clock"><span>Hall 01</span><span>14 May 2027</span><strong>09:30 UTC</strong></div>
+</div></header>
+<div class="wrap">
+<nav aria-label="Duty desk progress"></nav>
+<main><noscript>Enable JavaScript to try this simulation.</noscript></main>
+<details><summary>Shift guide · Northstar rules for today</summary>
+<div class="rules">
+<p><strong>Clock.</strong> All times are UTC on 14 May 2027. Decisions happen at 09:30. In this simulation, a reading from 09:25 through 09:30 counts, including exactly five minutes ago.</p>
+<p><strong>Inventory.</strong> Match the plane, switch, interface, server and port. Confirm an exact fresh match. If the planned link is missing or stale, request a fresh reading. A fresh different peer on the planned interface goes to network support with both records.</p>
+<p><strong>Training.</strong> Check the path from the named server to <code>kite-train</code>. An absent, stale or misdirected check calls for a fresh valid probe. Page the service owner on the first fresh valid failure. A repeat may run in parallel. Never delay the page. After repair, require a passing test of the same path to verify recovery.</p>
+<p><strong>Authority.</strong> A failed probe only establishes a problem on that path at that instant. Cause, wider impact and billing effects remain unknown. Leave wiring, repairs and billing to their owners.</p>
+<p><strong>Shift notes.</strong> Use paper or the optional ticket notes. On-screen notes clear on restart or reload. Include the server, plan, dated observation, decision, uncertainty and evidence that would change it. Give Kite one line they can act on.</p>
+</div></details>
+<footer><span>Practice only · No cash or progress awarded</span><span>Notes stay in this tab · Reload to restart</span></footer>
+<a class="back" href="#close">← Company summary</a>　<a class="home" href="../engineering/">Engineering path →</a></div></div>
+<script>
+'use strict';
+const main=document.querySelector('main'), nav=document.querySelector('nav');
+const art=`<svg aria-hidden="true" viewBox="0 0 380 178" fill="none">
+<defs>
+<pattern id="floor" width="60" height="30" patternUnits="userSpaceOnUse"><path d="M0 0L60 30M0 30L60 0" stroke="#3a6c7d" stroke-width=".6"/></pattern>
+<linearGradient id="edge"><stop stop-color="#294a5c"/><stop offset="1" stop-color="#183448"/></linearGradient>
+<g id="blade"><path fill="#0c1e2b" stroke="#52778a" d="M4 5h38v7H4z"/><path stroke="#547a90" d="M8 8.5h21"/><path stroke="#60f4d4" stroke-width="2" d="M33 8.5h2m2 0h2"/></g>
+<g id="rack">
+<path fill="#375e74" stroke="#5b8ea2" d="M0 0l38-19 46 23-38 19Z"/>
+<path fill="#122837" stroke="#41687c" d="M46 23L84 4v87l-38 19Z"/>
+<path stroke="#27475c" stroke-width="23" stroke-dasharray="1 2" d="M65 22v71"/>
+<g transform="skewY(26.565)"><path fill="url(#edge)" stroke="#7097aa" d="M0 0h46v87H0z"/>
+<use href="#blade"/><use href="#blade" y="10"/><use href="#blade" y="20"/><use href="#blade" y="30"/><use href="#blade" y="40"/><use href="#blade" y="50"/><use href="#blade" y="60"/><use href="#blade" y="70"/></g>
+</g></defs>
+<path fill="url(#floor)" opacity=".6" d="M2 106L195 14l183 94-140 69H120Z"/>
+<path stroke="#5689a2" stroke-width="2" d="M15 105l85 42 73-36 101 50 82-41"/>
+<use href="#rack" x="178" y="21"/><use href="#rack" x="125" y="47"/><use href="#rack" x="233" y="48"/>
+<path stroke="#6af0d0" stroke-width="2" d="M41 72l52-26 70 35v19M163 116v30l43 21 101-50 32 16"/>
+<g fill="#6af0d0"><circle cx="41" cy="72" r="4"/><circle cx="339" cy="133" r="4"/><circle cx="163" cy="100" r="3"/><circle cx="163" cy="116" r="3"/></g></svg>`;
+const icon=(server)=>`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">${server?'<rect x="3" y="4" width="26" height="10" rx="2"/><rect x="3" y="18" width="26" height="10" rx="2"/><path d="M7 9h3m3 0h3m6 0h3M7 23h3m3 0h3m6 0h3"/>':'<rect x="1" y="8" width="30" height="16" rx="3"/><path d="M5 14h4v4H5zm9 0h4v4h-4zm9 0h4v4h-4z"/>'}</svg>`;
+const kite=`<div class="person"><span class="avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1 12 22 2 12 23l-2-9z"/><path stroke="#273e66" stroke-width="2" d="M10 14 22 2"/></svg></span><div><div class="tiny">Kite · Training lead</div><p class="quote">“Can we start our job?”</p></div></div>`;
+const example={host:'017',time:'09:28',action:0};
+const practice={host:'017',time:'09:29',other:true,action:1};
+const tickets=[{time:'09:24',action:1},{time:'09:25',action:0},{time:'09:29',other:true,action:1},{time:'09:29',peer:'022',action:2}];
+const actions=['Confirm the inventory record','Request a fresh A/01 reading','Send plan and reading to network support'];
+const reasons=[
+'At 09:30 this matching reading is six minutes old. Refresh A/01 E1/23/1 before signing off.',
+'The reading is exactly five minutes old. Every endpoint matches. Confirm inventory and leave service readiness open.',
+'B/01 sees P1. That separate link says nothing about P0 on A/01. Request the planned A interface.',
+'The planned A interface reports compute-022 P0 instead of compute-023 P0. Preserve both records for network support. The cause is unknown.'
+];
+function route(t,observed){
+ const host=t.host||'023',other=observed&&t.other;
+ return `<div class="route"><div class="between"><span class="tiny">${observed?'Observed':'Plan'} · Plane ${other?'B':'A'}</span><span class="tiny stamp">${observed?t.time+' UTC':'Switch ↔ Server'}</span></div>
+ <div class="pair"><span class="end">${icon(false)}<span>${other?'B':'A'}/01 E1/${host.slice(1)}/1</span></span><span class="wire"></span><span class="end">${icon(true)}<span>compute-${observed&&t.peer||host} P${other?1:0}</span></span></div></div>`;
+}
+function board(t,after='',label='Inventory'){
+ return `<section class="panel"><div class="between"><span class="label">${label}</span><span class="tiny">09:30 UTC · 14 May</span></div><div class="map">${route(t,false)}${route(t,true)}</div>${after}</section>`;
+}
+const next=(name)=>`<button type="button" class="primary" data-next>${name} <span aria-hidden="true" class="arrow">→</span></button>`;
+const options=(items)=>items.map((x,i)=>`<button type="button" class="offer" data-pick="${i}">${x}<span aria-hidden="true" class="arrow">›</span></button>`).join('');
+const feedback='<p class="feedback" role="alert" hidden></p>';
+function show(step,tag,title,lead,left,right,go,choose,first=false){
+ main.classList.toggle('oncall',step===2&&title.startsWith('Ticket '));
+ nav.innerHTML=['Trace','Practice','Tickets','Handoff'].map((s,i)=>`<span ${i===step?'aria-current="step"':i<step?'class="done"':''}>0${i+1} ${s}</span>`).join('');
+ main.innerHTML=`<div class="hero ${first?'':'compact'}"><div><div class="label">${tag}</div><h1 tabindex="-1">${title}</h1><p>${lead}</p></div>${first?art:''}</div><div class="grid">${left}<section class="panel">${right}</section></div>`;
+ document.querySelector('.wrap > details').open=false;
+ if(go)main.querySelector('[data-next]').onclick=go;
+ main.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.pick)));
+ if(!first){main.querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function retry(note){
+ const el=main.querySelector('[role=alert]');
+ el.hidden=false;el.textContent=note+' Try again.';
+ el.scrollIntoView({block:'nearest'});
+}
+let firstCalls=[];
+const notes=[];
+function start(){
+ firstCalls=[];notes.length=0;
+ show(0,'Simulated shift · Worked example · About 4 min','Can Kite start training?','Kite moved into your AI factory yesterday. Now a link warning has put their job on hold. You’re on duty. Check the connection record and tell Kite what to do next.',
+ board(example,`<p class="key">Read each line from switch to server. <strong>A/01</strong> means switch 01 on network A. Networks A and B are separate planes. Both can have an interface named <strong>E1/17/1</strong>.</p><p class="key"><strong>compute-017</strong> is one server. P0 and P1 are different ports on its first network adapter.</p><p class="key">The map shows what was planned. The switch reports the peer it saw. Only a separate test can tell you about the training path.</p>`,'Worked trace'),
+ `${kite}<h2>Both ends match</h2><p>The switch, interface, server and port agree. The reading is two minutes old. Today <strong>09:25 through 09:30 UTC</strong> counts as fresh, including exactly five minutes.</p><p>Confirm this inventory record. Training still needs a separate test from <strong>compute-017</strong> to <strong>kite-train</strong>.</p><blockquote>“Kite, please hold the job while we check the training path.”</blockquote>${next('Continue to practice')}`,
+ ()=>guided(false),null,true);
+}
+const policy='<p class="key"><strong>Duty rule.</strong> Confirm a fresh exact match. Refresh missing or stale evidence. Send a fresh conflicting peer on the requested interface to network support.</p>';
+function guided(ok){
+ show(1,'Guided practice · Server compute-017','What if only B reported?','Start fresh. In this version the earlier A reading never arrived. Compare the only report below with the plan. Kite still needs a training-path check.',
+ board(practice,policy,'Link check'),
+ ok?`<div class="label">Reading requested</div><h2>You found a separate link</h2><p>B/01 sees P1. We still need A/01 E1/17/1 for compute-017 P0. The matching interface number alone cannot identify a switch.</p><p>Request the A reading and a Kite check. There’s no verified conflict to escalate.</p>${next('Take the duty desk')}`:
+ `<div class="label">Practice dispatch</div><h2>Choose an inventory action</h2>${options(actions)}${feedback}`,
+ ok?()=>ticket(0):null,i=>i===1?guided(true):retry(i===0?'Compare the plane letter and server port. Which link did the switch see?':'A conflict requires a different peer on the planned switch interface. Check the switch letter.'));
+}
+function ticket(i,correction=false){
+ const t=tickets[i];
+ show(2,`Server compute-023 · ${correction?'Review':'Ticket'} ${i+1} of 4`,`Ticket ${i+1} · ${t.time} UTC`,
+ 'Separate case · Decide at 09:30 UTC from these two rows alone. Kite’s test is pending.',
+ board(t,`<details class="notes"><summary>Add a note · optional</summary><textarea aria-label="Ticket ${i+1} note" maxlength="550" placeholder="What would change your call? Fictional notes only. Cleared on reload or restart."></textarea></details>`,'Ticket '+(i+1)),
+ `<div class="label">${correction?'Recheck your call':'Duty desk'}</div><h2>Choose one of three actions</h2><p class="fine">Each choice requests the compute-023 → kite-train test too.</p>${correction?'<p class="feedback">Your first call was “'+actions[firstCalls[i]]+'”. '+reasons[i]+'</p>':''}${options(actions)}${feedback}<p class="fine">${correction?'':'Review opens after all four calls.'}</p>`,
+ null,pick=>{
+ if(correction){
+ if(pick!==t.action)return retry(reasons[i]);
+ const j=tickets.findIndex((v,n)=>n>i&&v.action!==firstCalls[n]);
+ return j===-1?review(true):ticket(j,true);
+ }
+ firstCalls.push(pick);
+ i<3?ticket(i+1):review(false);
+ });
+ const entry=main.querySelector('textarea');
+ entry.value=notes[i]||'';
+ entry.oninput=()=>{notes[i]=entry.value};
+}
+function review(fixed){
+ const wrong=tickets.findIndex((v,i)=>v.action!==firstCalls[i]);
+ const clear=fixed||wrong<0;
+ const rows=tickets.map((t,i)=>`<div class="rec"><div class="between"><span class="tiny">Ticket ${i+1} · ${t.time} UTC</span><span class="tiny ${firstCalls[i]===t.action?'ok':'warning'}">${firstCalls[i]===t.action?'Correct call':fixed?'Corrected call':'Revisit'}</span></div><p>First call · ${actions[firstCalls[i]]}</p>${fixed&&firstCalls[i]!==t.action?'<p class="ok">Corrected call · '+actions[t.action]+'</p>':''}<p class="personal" hidden></p><p><strong>${reasons[i]}</strong></p></div>`).join('');
+ show(2,'Inventory review · Server compute-023','Four separate calls','Each observation belongs to its own version of the shift. No training result has arrived yet.',
+ '<section class="panel">'+rows+'</section>',
+ `<div class="label">Duty log</div><h2>${clear?'Inventory calls complete':'Check the flagged tickets'}</h2><p>${clear?'Only ticket 1 will receive an update. Set tickets 2, 3 and 4 aside. Keep ticket 1’s original 09:24 reading and request for fresh evidence.</p><p><strong>Service rule.</strong> Page the service owner on the first fresh, valid training failure. A repeat can run in parallel. Never delay the page. Require a fresh passing check of the same path after repair.':'Review each flagged call with its own evidence. Your first choices stay visible here until you restart.'}</p>${next(clear?'Open ticket 1 update':'Review ticket '+(wrong+1))}`,
+ ()=>clear?handoff(0):ticket(wrong,true));
+ main.querySelectorAll('.personal').forEach((el,i)=>{if(notes[i]){el.hidden=false;el.textContent='Your note · '+notes[i]}});
+}
+const prompts=[
+ ['Dispatch','What do you do first?',['Wait for a repeat probe before paging','Page the service owner now','Wait for network support to inspect the link'],1,'A fresh failure on the requested path triggers an immediate service page. A repeat can run in parallel.'],
+ ['Service owner paged','What would verify recovery?',['A fresh matching A/01 record','A repair completion notice','A fresh pass on this same training path after repair'],2,'A repair notice or inventory record cannot establish that training traffic works. Require a new test of this path.'],
+ ['Customer reply','Choose a line for Kite',['Hold this job until a fresh test of your training path passes after repair.','Start the job once we confirm the inventory record.','Move all jobs out of the hall because the whole network is down.'],0,'We have one failed path at one instant. Keep this job on hold and state what would change that advice.']
+];
+function handoff(n){
+ const [tag,title,items,key,note]=prompts[n];
+ show(3,'Ticket 1 only · Server compute-023',n===0?'Kite’s probe just reported':n===1?'Set the recovery check':'Reply to Kite',
+ n===0?'The 09:24 inventory reading stays on this ticket. Add the new service result. It’s still 09:30 UTC.':'The service owner has been paged in this simulation. A fresh A/01 reading is still pending. No repair or retest has been reported.',
+ board(tickets[0],`<div class="signal"><span class="tiny">Kite training probe · 09:29 UTC</span><strong>FAIL · Test ran</strong><code>compute-023 → kite-train</code></div><p class="key">The probe checks training traffic. An absent, stale or wrong-target result calls for a valid current check.</p>`,'Ticket 1'),
+ `${n===2?kite:'<div class="label">'+tag+'</div>'}<h2>${title}</h2>${options(items)}${feedback}`,
+ null,i=>i!==key?retry(note):n===2?finish():handoff(n+1));
+}
+function finish(){
+ show(3,'Ticket 1 · Shift note','Handoff ready','Review the handoff before you finish. Both the fresh inventory reading and the recovery test are outstanding.',
+ `<section class="panel"><div class="label">14 May 2027 · 09:30 UTC</div><h2>Hall 01 · Ticket 1</h2><div class="report"><p>Planned <strong>A/01 E1/23/1 ↔ compute-023 P0</strong>. Observed <strong>A/01 E1/23/1 ↔ compute-023 P0</strong> at 09:24 UTC. Stale. Requested a fresh A/01 reading.</p><p>At 09:29 UTC the Kite training probe from <strong>compute-023 to kite-train failed</strong>. Paged the service owner immediately at 09:30. A repeat can run in parallel.</p><p>Only that path at that instant is known to have failed. Cause, wider impact and billing effects remain unknown. Require a new passing test of the same path after repair to verify recovery.</p></div></section>`,
+ `${kite}<blockquote>“Kite, please hold this job until a fresh test of your training path passes after repair.”</blockquote><p>No live message or page was sent. This practice ends with the handoff.</p><a class="back" href="#close">← Company summary</a>${next('Restart this shift')}`,()=>{start();main.querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0)});
+}
+start();
+(()=>{
+ const report=document.getElementById('report'), desk=document.getElementById('practice');
+ const root=report.attachShadow({mode:'open'});
+ root.innerHTML='__REPORT_HTML__';
+ /* reconnect-data.js */
+
+const byId=id=>root.getElementById(id)
+const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
+const money=c=>usd.format(c/100)
+const delta=c=>(c<0?'−':c>0?'+':'')+money(Math.abs(c))
+const line=(name,amount,total=false)=>'<div class="line'+(total?' total':'')+'"><span>'+name+'</span><b>'+amount+'</b></div>'
+const eventRow=(time,copy)=>'<li><small>'+time+'</small><p>'+copy+'</p></li>'
+const trail=byId('trail')
+trail.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && trail.open){
+    trail.open=false
+    trail.querySelector('summary').focus()
+  }
+})
+function render(){
+  const links=[...root.querySelectorAll('nav a')]
+  const index=Math.max(0,links.findIndex(a=>a.hash===location.hash))
+  const s=checkpoints[index]
+  const later=index!==0
+  links.forEach(a=>a.removeAttribute('aria-current'))
+  links[index].setAttribute('aria-current','step')
+  byId('period').textContent='M'+s.campaign+' · Selling month '+s.selling+' · '+s.hours+'/730 h'
+  byId('headline').textContent=s.collected?'Kite paid the invoice in full.':
+    later?'Kite hasn’t paid yet.':'Kite owes '+money(s.due)+'.'
+  byId('change').textContent=later?
+    'Cash change since M3 closed is '+delta(s.cash-checkpoints[0].cash)+'. '+(s.due?'Check the outstanding invoice before committing more cash.':'The payment is now in the bank.'):
+    'The invoice went out. Operating expenses reduced cash by '+money(s.expense)+'.'
+  byId('service').hidden=!later
+  byId('service').textContent=later?'M4 service · '+money(s.unbilled)+' earned in the first hour. Unbilled and excluded from cash and the M3 invoice.':''
+  byId('rent').innerHTML=line('Gross rent',money(s.gross))+line(s.minutes+' min · Host credit',delta(-s.credit))
+  byId('invoice').innerHTML=line('Invoiced',money(s.invoice))+line('Collected',money(s.collected))+line('Kite still owes',money(s.due),true)
+  byId('cash').innerHTML=line('Payment received',money(s.collected))+line('Operating expense',delta(-s.expense))+line('Cash change',delta(s.cash),true)
+  trail.open=false
+  byId('events').innerHTML=eventRow('M3 opening','Kite signed for '+s.hosts+' hosts.')+
+    eventRow('M3 · '+s.lossHour+' hour in','Host '+s.host+' lost service for '+s.minutes+' minutes. The other '+(s.hosts-1)+' kept earning. One host at '+money(s.hostRate)+' an hour × '+s.minutes+'/60 = '+money(s.credit)+' off the bill.')+
+    eventRow('M3 close','Northstar invoiced '+money(s.invoice)+' after the credit. No payment had arrived.')+
+    (later?eventRow('M4 · One hour in',s.collected?'Kite paid '+money(s.collected)+'.':'The invoice remains outstanding.'):'')
+}
+
+
+ let last='#close',lastOpen=false;
+ function route(){
+   const account=['#close','#paid','#pending'].includes(location.hash);
+   report.hidden=!account;desk.hidden=account;
+   if(account){
+     const reopen=last===location.hash && lastOpen;
+     last=location.hash;
+     render();
+     trail.open=reopen;
+     document.title="Northstar Compute · Company summary";
+     root.getElementById('headline').tabIndex=-1;
+     root.getElementById('headline').focus({preventScroll:true});
+   }else{
+     lastOpen=trail.open;
+     document.title="Northstar Compute · Hall 01 duty desk";
+     main.querySelector('h1').focus({preventScroll:true});
+   }
+   window.scrollTo(0,0);
+ }
+ desk.addEventListener('click',event=>{
+   if(event.target.closest('a.back')){event.preventDefault();location.hash=last}
+ });
+ window.addEventListener('hashchange',route);
+ route();
+})();
+</script>
+</body></html>

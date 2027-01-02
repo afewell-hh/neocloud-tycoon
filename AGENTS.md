@@ -1,6 +1,6 @@
 # NeoCloud Tycoon · local lead
 
-**Start with [the local lead procedure](docs/practice/README.md) and [handoff #5](https://github.com/afewell-hh/neocloud-tycoon/issues/5).** Verify actual grants, current branches and open PRs before work. GitHub is connected. The founder campaign in PR #3 supersedes the historical pilot for product direction. Confirm activation and a single lead before dispatch. Hosted roles advise only. A local writer requires a separate grant. Preserve holds and private data.
+**Start with [the local lead procedure](docs/practice/README.md) and [handoff #5](https://github.com/afewell-hh/neocloud-tycoon/issues/5).** Verify actual grants, current branches and open PRs before work. GitHub is connected. Use the [current release plan](https://github.com/afewell-hh/neocloud-tycoon/issues/14) and [assembled game instructions](app/README.md). PR #3 is a separate design proposal. Confirm activation and a single lead before dispatch. Hosted roles advise only. A local writer requires a separate grant. Preserve holds and private data.
 
 ## Working agreement
 

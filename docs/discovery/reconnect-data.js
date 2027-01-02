@@ -1,0 +1,57 @@
+// Generated from scenarios/company-time/reconnect.cjs
+const checkpoints = [
+  {
+    "campaign": 3,
+    "selling": 1,
+    "hours": 730,
+    "host": 17,
+    "hosts": 32,
+    "hostRate": 5780,
+    "minutes": 15,
+    "lossHour": 1,
+    "gross": 135020800,
+    "credit": 1445,
+    "invoice": 135019355,
+    "expense": 40131953,
+    "collected": 0,
+    "due": 135019355,
+    "cash": -40131953,
+    "unbilled": 0
+  },
+  {
+    "campaign": 4,
+    "selling": 2,
+    "hours": 1,
+    "host": 17,
+    "hosts": 32,
+    "hostRate": 5780,
+    "minutes": 15,
+    "lossHour": 1,
+    "gross": 135020800,
+    "credit": 1445,
+    "invoice": 135019355,
+    "expense": 40131953,
+    "collected": 135019355,
+    "due": 0,
+    "cash": 94887402,
+    "unbilled": 184960
+  },
+  {
+    "campaign": 4,
+    "selling": 2,
+    "hours": 1,
+    "host": 17,
+    "hosts": 32,
+    "hostRate": 5780,
+    "minutes": 15,
+    "lossHour": 1,
+    "gross": 135020800,
+    "credit": 1445,
+    "invoice": 135019355,
+    "expense": 40131953,
+    "collected": 0,
+    "due": 135019355,
+    "cash": -40131953,
+    "unbilled": 184960
+  }
+]

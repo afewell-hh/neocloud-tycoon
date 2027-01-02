@@ -1,0 +1,23 @@
+#compare{margin:16px 0;background:#0c1d2b;border:1px solid #406176;border-radius:12px;container-type:inline-size}
+#compare summary{font-weight:650;padding:14px}
+#offerGrid{padding:0 14px 14px}
+#compare table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:15px;margin:12px 0;font-variant-numeric:tabular-nums}
+#compare th,#compare td{padding:9px 4px;text-align:right;border-bottom:1px solid var(--edge)}
+#compare tr>:first-child{text-align:left;font-weight:500;color:var(--dim)}
+#compare thead{background:#183649}
+#compare .short{color:var(--gold)}
+#compare .covered{color:var(--mint)}
+#offerGrid .note{margin:10px 0}
+.offerActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.offerActions button{text-align:center;min-height:44px;padding:8px}
+.offerActions [aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+@container (max-width:510px){
+ #offerGrid{padding:0 8px 8px}
+ #compare table{font-size:clamp(12px,4.8cqi,15px)}
+ #compare tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #compare tr>:first-child{grid-column:span 2;text-align:center;border:0;padding:6px 0 0;font-size:13px}
+ #compare tr>:nth-child(n+2){padding:4px 0 8px;text-align:center}
+ #compare thead th{font-size:15px}
+ .offerActions button{font-size:14px}
+}
+@container (min-width:511px){.offerActions{margin-left:33.333%}}
