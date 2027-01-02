@@ -1,6 +1,6 @@
 # Build NeoCloud Tycoon
 
-Use Node 24. Starting in the Tycoon checkout, the commands below take Studio source from two commits in a sibling Learning repo. Both commits must be available locally. The Astro app and the earlier operator exercises currently live on separate branches. A normal fetch of the Learning repository supplies both. The Tycoon builder itself needs only source files. It never reads Git or a deployed site.
+Use Node 24. Starting in the Tycoon checkout, the commands below take Studio source from two commits in a sibling Learning repo. Both commits must be available locally. The Astro app and the earlier operator exercises have separate release pins. Keep both commits available even when their histories share a branch. The Tycoon builder itself needs only source files. It never reads Git or a deployed site.
 
 ```bash
 set -eu
@@ -22,6 +22,14 @@ python3 -m http.server 4321 --bind 127.0.0.1 --directory "$work/web"
 ```
 
 Open [the local game](http://127.0.0.1:4321/neocloud-tycoon/). Use a fresh temporary directory each time. For an offline rebuild, cache npm dependencies first and use `npm ci --offline`.
+
+## Reproduce a release in one command
+
+From the repository root, run `python3 scripts/verify-preview.py ../neocloud-tycoon-learning` with `CHROME_BIN` set to Chrome or Chromium. Use Python 3.9+, Git, tar and Node 24 with npm. The optional `--offline` flag uses your existing npm cache. Use a trusted clone. This command builds and runs code from the release revisions.
+
+The command exports each pinned commit separately into a temporary directory, checks for the expected sources before installing packages, builds Astro, checks the game and its manifest, then serves the assembled files on an ephemeral loopback port for the browser checks below. It ignores a pre-existing `ROUTE_URL` and removes its temporary build when done. It leaves Pages and both checkouts untouched.
+
+The fast Tycoon CI job exercises Node tests with sample inputs. A bad companion revision can pass those tests. Include the full local run in a release review. A combined Learning checkout can also be tested separately as a candidate, but using it for both pinned inputs can hide a missing file.
 
 ## Check the current game
 
