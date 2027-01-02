@@ -291,6 +291,8 @@ for(const width of [320,1366])for(const end of ['retest','skip','relief','late',
    if(end==='relief'){
     assert.match(await page.innerText('#task h2'),/replay/i)
     assert.match(await page.innerText('#task p'),/relief crew restored/i)
+    await click('Just refresh the dashboard')
+    assert.doesNotMatch(await page.innerText('#note'),/still cannot reach/)
     await click('Review the attachment fix')
     assert.match(await page.innerText('#task h2'),/replay/i)
    }else{
@@ -305,13 +307,16 @@ for(const width of [320,1366])for(const end of ['retest','skip','relief','late',
     assert.doesNotMatch(await body(),/Jump ahead one selling hour|Take the next shift/)
     assert.match(await body(),/final hour/i)
    }
-   await click('Skip the move')
-   await click('Skip and collect')
+   if(end==='late')assert.doesNotMatch(await body(),/Skip the move/)
+   await click(end==='late'?'Settle at month end':'Skip the move')
+   assert.match(await page.innerText('dialog'),/no practice mark/i)
+   await click(end==='late'?'Collect the invoice':'Skip and collect')
   }
   for(const reload of [false,true]){
    if(reload)await page.reload()
    await page.getByRole('heading',{name:'First rent collected'}).waitFor()
    const text=await body()
+   assert.match(await page.innerText('#task p:first-of-type'),completed?/Shift practiced/:/no practice mark/)
    assert.doesNotMatch(await page.innerText('#legend'),/32 serving/)
    await click('Explain earnings')
    assert.ok(await page.getByRole('button',{name:'Back to settlement'}).isVisible())
@@ -319,7 +324,7 @@ for(const width of [320,1366])for(const end of ['retest','skip','relief','late',
    assert.doesNotMatch(text,/take the server move|one task remains|Jump ahead one selling hour/i)
    if(completed){
     assert.match(text,/Shift practiced/)
-    assert.doesNotMatch(text,/no practice mark|Restart to practice/)
+    assert.doesNotMatch(text,/no practice mark|Restart to practice|path has no saved mark/)
    }else{
     assert.match(text,/no practice mark/)
     assert.match(text,/Restart to practice/)
@@ -331,3 +336,39 @@ for(const width of [320,1366])for(const end of ['retest','skip','relief','late',
   }
  })
 }
+
+for(const fault of ['expired button','failed mark'])test('Kite · shift close · '+fault,{skip:!process.env.ROUTE_URL},async t=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROME_BIN})
+ t.after(()=>browser.close())
+ const p=await browser.newPage({viewport:{width:390,height:780}})
+ const now=Date.UTC(2026,11,28),hour=3600000
+ await p.clock.setFixedTime(new Date(now))
+ await p.goto(base+'engineering/')
+ await p.evaluate(save=>localStorage.setItem('nct.engineering.shift.v1',JSON.stringify(save)),
+  {step:8,view:4,tourPlan:2,started:now,jump:hour,down:hour,fix:null,last:0,day:0,extra:null,history:[],lastDrill:-1})
+ await p.goto(base+'engineering/shift/')
+ await p.getByRole('button',{name:'Retest access'}).waitFor()
+ // Force the decision and time change into one browser task, before the next tick.
+ await p.evaluate(({fault,closed})=>{
+  if(fault==='expired button')Date.now=()=>closed
+  else{
+   const write=Storage.prototype.setItem
+   Storage.prototype.setItem=function(key,v){
+    if(key.startsWith('nct.studio.practice.')&&key.endsWith('.shift'))throw new Error('storage full')
+    write.call(this,key,v)
+   }
+  }
+  document.querySelector('#job .go').click()
+ },{fault,closed:now+731*hour})
+ if(fault==='expired button'){
+  assert.match(await p.innerText('#job'),/no practice mark/)
+  assert.equal(await p.locator('[data-practice=shift]:visible').count(),0)
+ }else{
+  await p.getByRole('button',{name:'Settle at month end'}).click()
+  for(const reload of [false,true]){
+   if(reload)await p.reload()
+   assert.match(await p.innerText('#job'),/path has no saved mark/)
+   assert.doesNotMatch(await p.innerText('#job'),/without repeating/)
+  }
+ }
+})
