@@ -23,7 +23,9 @@
     if(!shift)return null
     try{
       const raw=localStorage.getItem(shift.key)
-      return raw?JSON.parse(raw):null
+      // Only a missing key means there is no current shift. Invalid JSON,
+      // unreadable storage and unsupported saves must keep the warning.
+      return raw===null?undefined:JSON.parse(raw)
     }catch{return null}
   }
   function service(a,practiced){
@@ -95,6 +97,9 @@
         timer=setTimeout(refresh,1000)
       }
       if(a.earning&&!document.hidden)timer=setTimeout(refresh,1000)
+    }else if(save===undefined){
+      set('hallState',practiced?'No current shift saved':'Ready for the shift briefing')
+      if(!practiced)story.textContent='The crew handed over 32 servers. Start with server 17 and check its switch report before connecting Kite.'
     }else{
       set('hallState','Shift status unavailable')
     }
