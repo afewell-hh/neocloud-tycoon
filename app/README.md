@@ -25,9 +25,11 @@ Open [the local game](http://127.0.0.1:4321/neocloud-tycoon/). Use a fresh tempo
 
 ## Reproduce a release in one command
 
-From the repository root, run `python3 scripts/verify-preview.py ../neocloud-tycoon-learning` with `CHROME_BIN` set to Chrome or Chromium. Use Python 3.9+, Git, tar and Node 24 with npm. The optional `--offline` flag uses your existing npm cache. Use a trusted clone. This command builds and runs code from the release revisions.
+From the repository root, run `python3 scripts/verify-preview.py ../neocloud-tycoon-learning` with `CHROME_BIN` exported as the Chrome or Chromium executable path. Use Python 3.9+, Git, tar and Node 24 with npm. The optional `--offline` flag uses your existing npm cache. Use a trusted clone. This command builds and runs code from the release revisions.
 
 The command exports each pinned commit separately into a temporary directory, checks for the expected sources before installing packages, builds Astro, checks the game and its manifest, then serves the assembled files on an ephemeral loopback port for the browser checks below. It ignores a pre-existing `ROUTE_URL` and removes its temporary build when done. It leaves Pages and both checkouts untouched.
+
+Run `python3 -B test/verify_preview_test.py` for an offline test of the export step. It checks a working copy with local changes, a missing input and a tree identifier that looks like a commit.
 
 The fast Tycoon CI job exercises Node tests with sample inputs. A bad companion revision can pass those tests. Include the full local run in a release review. A combined Learning checkout can also be tested separately as a candidate, but using it for both pinned inputs can hide a missing file.
 

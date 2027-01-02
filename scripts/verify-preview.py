@@ -25,6 +25,9 @@ def run(*args, cwd=GAME, env=None, output=False):
 def unpack(repo, pin, target, required):
     if not re.fullmatch('[0-9a-f]{40}', pin):
         raise ValueError(f'Expected a full commit for {target.name}')
+    kind = run('git', '--no-replace-objects', 'cat-file', '-t', pin, cwd=repo, output=True)
+    if kind != 'commit':
+        raise ValueError(f'Expected commit for {target.name}, found {kind}')
     target.mkdir()
     archive = target.with_suffix('.tar')
     run('git', '--no-replace-objects', 'archive', '--format=tar', '-o', archive, pin, cwd=repo)
@@ -47,7 +50,9 @@ def verify(args, work):
     # Check the two releases separately. A combined checkout could mask a wrong pin.
     unpack(args.learning, release['astro'], astro, ['package-lock.json', 'scripts/browser.mjs'])
     unpack(args.learning, release['companion'], companion, inputs['companion'].values())
-    chrome = Path(os.environ['CHROME_BIN']).resolve(strict=True)
+    chrome = Path(os.environ.get('CHROME_BIN', '')).expanduser().resolve()
+    if not chrome.is_file() or not os.access(chrome, os.X_OK):
+        raise SystemExit('Export CHROME_BIN with the path to a Chrome or Chromium executable')
     env = dict(os.environ, TMPDIR=str(work), ASTRO_TELEMETRY_DISABLED='1',
                CHROME_PATH=str(chrome), CHROME_BIN=str(chrome),
                NODE_PATH=str(astro / 'node_modules'))

@@ -10,7 +10,7 @@ NeoCloud Tycoon is the company-building game within [Geniverse](https://github.c
 
 Use the [build and browser guide](app/README.md) to assemble the site. Opening an individual HTML file under `app/site` leaves out generated assets and engineering lessons. [The release record](app/release.json) identifies the exact two [Learning](https://github.com/afewell-hh/neocloud-tycoon-learning) revisions used by the build. Pages is published separately.
 
-For a complete local check, set `CHROME_BIN` to your browser executable and run the command below with Node 24, npm, Git, tar, Python 3.9+ and a trusted full Learning clone. Add `--offline` with a warmed npm cache.
+For a complete local check, export `CHROME_BIN` to your browser executable and run the command below with Node 24, npm, Git, tar, Python 3.9+ and a trusted full Learning clone. Add `--offline` with a warmed npm cache.
 
 ```sh
 python3 scripts/verify-preview.py ../neocloud-tycoon-learning
