@@ -372,3 +372,21 @@ for(const fault of ['expired button','failed mark'])test('Kite · shift close ·
   }
  }
 })
+
+test('Kite · shift close dismisses an unpaid prompt when the month ends',{skip:!process.env.ROUTE_URL},async t=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROME_BIN})
+ t.after(()=>browser.close())
+ const p=await browser.newPage({viewport:{width:390,height:780}})
+ const now=Date.UTC(2026,11,28),hour=3600000
+ await p.clock.setFixedTime(new Date(now))
+ await p.goto(base+'engineering/')
+ await p.evaluate(save=>localStorage.setItem('nct.engineering.shift.v1',JSON.stringify(save)),
+  {step:6,view:4,tourPlan:2,started:now,jump:729*hour,down:null,fix:null,last:0,day:31,extra:null,history:[],lastDrill:-1})
+ await p.goto(base+'engineering/shift/')
+ await p.getByRole('button',{name:'Settle at month end'}).click()
+ assert.ok(await p.getByRole('dialog').isVisible())
+ await p.clock.setFixedTime(new Date(now+hour))
+ await p.getByRole('heading',{name:'First rent collected'}).waitFor()
+ assert.equal(await p.getByRole('dialog').count(),0)
+ assert.equal(await p.innerText('#cash'),'$1,350,208.00')
+})
