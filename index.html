@@ -5,7 +5,7 @@
 <title>First rent · Northstar Compute | NeoCloud Tycoon</title>
 <link rel="stylesheet" href="roles.css?v=5c1a0b7222">
 <link rel="stylesheet" href="commission.css?v=5c1a0b7222">
-<link rel="stylesheet" href="campaign.css?v=return61">
+<link rel="stylesheet" href="campaign.css?v=hall113">
 <link rel="stylesheet" href="launch.css?v=5c1a0b7222">
 <link rel="stylesheet" href="dashboard.css?v=5c1a0b7222">
 <link rel="stylesheet" href="compare.css?v=5c1a0b7222">
@@ -34,6 +34,15 @@
       <small class="k-label">Northstar Compute &nbsp; / &nbsp; Your first customer</small>
       <h1>One empty hall.<br><em>Build a neocloud empire.</em></h1>
       <p>You have <strong>$25 million</strong> and no servers. Kite Robotics needs <strong>256 GPUs</strong> to train its next model. Win the deal, bring the cluster online and collect your first rent.</p>
+      <div id="hallProgress" hidden>
+        <dl>
+          <div><dt>Installed</dt><dd>32 servers · 256 GPUs</dd></div>
+          <div><dt>Kite Robotics</dt><dd id="hallState"></dd></div>
+        </dl>
+        <span>Engineering practice · CEO cash stays separate.</span>
+        <a href="engineering/" id="hallResume"></a>
+      </div>
+      <div id="storageNotice" hidden>Browser storage is unavailable. You can explore, but this page can’t read or remember your progress.</div>
       <div class="k-start"><button id="openKite" disabled>Review Kite’s offer &nbsp; →</button><span id="offerNote">No purchase or commitment</span>
         <button id="chooseRole" hidden>Choose a role</button></div>
     </div>
@@ -113,7 +122,7 @@
 <script src="underwriting.js?v=5c1a0b7222"></script>
 <script src="launch-case.js?v=5c1a0b7222"></script>
 <script src="launch.js?v=5c1a0b7222"></script>
-<script src="supply.js?v=kite73"></script>
+<script src="supply.js?v=hall113"></script>
 <link rel="stylesheet" href="market/launch.css?v=39">
 <dialog id="marketDesk" aria-label="CEO practice · Leasing desk">
   <div class="lc-top"><small>Separate practice</small><form method="dialog"><button>Back to CEO</button></form></div>
@@ -137,5 +146,5 @@
 <script src="inspection-sim.js?v=5c1a0b7222"></script>
 <script src="inspection-ui.js?v=5c1a0b7222"></script>
 <dialog id="growth" aria-labelledby="growthTitle"><form method="dialog"><button>Close ×</button></form><div id="growthBody"></div></dialog>
-<script src="kite-start.js?v=91"></script>
+<script src="kite-start.js?v=113"></script>
 </html>

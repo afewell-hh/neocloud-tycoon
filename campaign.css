@@ -164,3 +164,21 @@ dl{background:#102130;border:1px solid var(--edge);border-radius:12px;padding:18
 #growth .hallTicket h3{margin-top:8px}
 #growth .hallTicket a{margin-top:4px;padding:12px 16px}
 #growth .hallTicket small{letter-spacing:.06em;color:#becfde}
+
+/* Hall 01 reflects ordered practice only. CEO balances belong to their own saves. */
+#hallProgress{margin-top:18px;max-width:32rem}
+#hallProgress dl{display:flex;gap:12px 26px;flex-wrap:wrap;padding:14px 12px;margin:0 0 8px;border-block:1px solid #355467}
+#hallProgress dt{color:var(--dim);font-size:14px}
+#hallProgress dd{font-size:17px;font-weight:650;margin:4px 0 0}
+#hallState{color:#8af1cc}
+#hallProgress span,#storageNotice{font-size:14px;line-height:1.5;color:var(--dim)}
+#storageNotice{color:#ffd591}
+#hallResume{display:block;width:fit-content;margin-top:18px;color:#083029;background:#85ebc6;padding:14px 21px;font-size:18px;border-radius:10px;font-weight:700;text-decoration:none}
+#hallResume:hover{background:#aeffdf}
+#hallProgress:not([hidden])~.k-start{margin-top:6px}
+#kitePitch #hallProgress:not([hidden])~.k-start #openKite{background:transparent;padding:12px 0;color:var(--ice);font-size:16px}
+@media(max-width:760px){
+ #hallResume{width:100%;text-align:center}
+ #hallProgress dl{gap:10px;font-variant-numeric:tabular-nums}
+ #hallProgress dd{font-size:16px}
+}

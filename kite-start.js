@@ -1,6 +1,6 @@
 ;(()=>{
   const get=id=>document.getElementById(id)
-  const read=key=>{try{return localStorage.getItem('nct.studio.'+key)==='yes'}catch{return false}}
+  const read=key=>{try{return localStorage.getItem('nct.studio.'+key)==='yes'}catch{get('storageNotice').hidden=false;return false}}
   const foundation=()=>read('practice.v1.connection')&&read('path.v1.handover')
   const reviewed=()=>foundation()&&read('practice.v1.shift')&&read('path.v1.kite')
   const intro=get('kitePitch').querySelector('h1')
@@ -17,34 +17,52 @@
   const openingQuestion=question.textContent
   function receipt(){
     const button=get('openKite')
+    get('storageNotice').hidden=true
+    const mapped=read('practice.v1.connection')
+    const takeover=mapped&&!read('path.v1.handover')
     const underway=foundation()
     const confirmed=reviewed()
     const awaiting=underway&&!confirmed&&read('practice.v1.shift')
     get('chooseRole').hidden=!confirmed
-    get('offerNote').hidden=confirmed
-    get('kitePitch').querySelector('.k-label').textContent=confirmed?
+    get('offerNote').hidden=underway||takeover
+    get('kitePitch').querySelector('.k-label').textContent=underway||takeover?
       'Northstar Compute · Engineering · Hall 01':'Northstar Compute · Your first customer'
     const saved=hasOrderSave()
     const returning=saved||!get('savedInvite').hidden
-    intro.innerHTML=underway?(reviewed()?'Kite has Hall 01.<br><em>Plan your next move.</em>':'32 servers installed.<br><em>Operate the fabric.</em>'):original[0]
-    story.innerHTML=underway?(reviewed()?'Kite confirmed training on all 256 GPUs. Review the camera ticket, compare loan payments or plan a second hall for Lumen. Your saved CEO runs stay separate.':'Professional Services handed over Hall 01. Your next responsibility is Kite’s access and isolation. Continue the Hedgehog operations path.'):original[1]
-    if(awaiting){
-      intro.innerHTML='Service checked.<br><em>Did training resume?</em>'
+    const status=confirmed?'Training confirmed':awaiting?'Awaiting Kite':'Access pending'
+    const hall=get('hallProgress')
+    hall.hidden=!underway
+    get('hallState').textContent=status
+    get('hallResume').textContent=confirmed?'Return to operations →':awaiting?'Read Kite’s reply →':'Operate the fabric →'
+    intro.innerHTML=original[0]
+    story.innerHTML=original[1]
+    if(takeover){
+      intro.innerHTML='Map checked.<br><em>Take over Hall 01.</em>'
+      story.textContent='You found the planned switch port. Review the installation handover from Professional Services before connecting Kite.'
+    }else if(confirmed){
+      intro.innerHTML='Kite is training.<br><em>What’s next?</em>'
+      story.textContent='All 32 servers are reserved. Check a maintenance ticket for Kite or explore how Northstar could fund a second hall.'
+    }else if(awaiting){
+      intro.innerHTML='Access restored.<br><em>Did training resume?</em>'
       story.textContent='Your network tests passed after the move. Only Kite can confirm that the training job is running again.'
+    }else if(underway){
+      intro.innerHTML='Hall 01 installed.<br><em>Bring Kite online.</em>'
+      story.textContent='Your crew handed over the servers. Connect Kite to its private network and check that other tenants stay out.'
     }
     get('kiteTitle').textContent=underway?'Kite Robotics · Your first deal':'Can you deliver 32 servers?'
     get('startEngineer').querySelector('small').textContent=underway?'Engineer · Continue learning':'Engineer · Guided learning'
     get('startCEO').querySelector('small').textContent=underway?'CEO · Start a separate run':'CEO · Business simulation'
-    button.textContent=confirmed?'Hall 01 · Next move →':underway?'Continue the Kite deal →':'Review Kite’s offer →'
+    button.textContent=confirmed?'Hall 01 · Next move →':underway?'Review roles':takeover?'Continue the Kite deal →':'Review Kite’s offer →'
     get('engineeringAction').textContent=confirmed?'Return to operations →':
       awaiting?'Read Kite’s reply →':
-      foundation()?'Operate the fabric →':'Check the installation →'
+      foundation()?'Operate the fabric →':takeover?'Take over Hall 01 →':'Check the installation →'
     get('startEngineer').querySelector('span').textContent=reviewed()?
       'Pick up your next task in Hall 01 or continue the topic you chose in Learn.':
       awaiting?'Only the customer can confirm that the training job is running again.':
       foundation()?'Your team installed 32 servers. Pick up the Hedgehog operations path and verify service for Kite.':
+      takeover?'Your map lookup is saved. Review the installation handover and take responsibility for tenant access.':
       'Follow a GPU to the switch as Professional Services builds the hall. Then operate the Hedgehog fabric and connect Kite.'
-    if(returning && !underway){
+    if(returning && !underway && !takeover){
       intro.textContent='Start another run'
       const keep=saved && !get('savedInvite').hidden?'ready-hall order and Lumen invitation stay':
         saved?'ready-hall order stays':'Lumen invitation stays'
@@ -57,13 +75,13 @@
       'Check your saved order or compare two ways to start a new run. Each run keeps its own cash.':
       underway?'Replay Northstar before Kite’s first order. Start with $25M and no servers. Your engineering progress stays saved.':originalPlan
     if(underway){
-      const status=confirmed?'Confirmed':awaiting?'Awaiting Kite':'Access pending'
+      const reply=confirmed?'Confirmed':status
       get('kiteTitle').textContent='Hall 01 · Engineering progress'
       description.textContent=confirmed?
         'Kite confirmed training resumed on all 32 servers. Your next job is to keep the service running.':
         awaiting?'You checked access after the move. Read Kite’s reply to find out if training resumed.':
         'The installation team handed over the servers. Connect Kite and verify service before asking for confirmation.'
-      terms.innerHTML=`<div><dt>Installed</dt><dd>256 GPUs</dd></div><div><dt>B300 servers</dt><dd>32</dd></div><div><dt>Customer</dt><dd>Kite Robotics</dd></div><div><dt>Training</dt><dd>${status}</dd></div>`
+      terms.innerHTML=`<div><dt>Installed</dt><dd>256 GPUs</dd></div><div><dt>B300 servers</dt><dd>32</dd></div><div><dt>Customer</dt><dd>Kite Robotics</dd></div><div><dt>Training</dt><dd>${reply}</dd></div>`
       question.textContent='Continue engineering or open a separate CEO run'
     }else{
       description.textContent=offer
