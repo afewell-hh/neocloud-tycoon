@@ -461,8 +461,19 @@ for(const width of [320,1280])test('Worker evidence returns to the same handover
     await fits(p)
     assert.deepEqual(await snapshot(p),before)
     await returnToPath.press('Enter')
-    await p.waitForURL(url+'engineering/')
-    await p.locator(prior?'[data-step=growth]':'[data-step=shift]').waitFor()
+    await p.waitForURL(url+'engineering/#path-title')
+    const step=prior?'[data-step=growth]':'[data-step=shift]'
+    await p.locator(step).waitFor()
+    await p.waitForFunction(selector=>{
+      const card=document.querySelector(selector)
+      const action=[...card.querySelectorAll('a,button')].find(el=>el.getClientRects().length)
+      if(!action)return false
+      const rect=action.getBoundingClientRect()
+      return document.activeElement===document.querySelector('#path-title') &&
+        card.getBoundingClientRect().top>=-1 && rect.height>0 && rect.bottom<=innerHeight+1
+    },step)
+    await p.keyboard.press('Tab')
+    assert.ok(await p.locator(step+' :focus').count())
     assert.deepEqual(await snapshot(p),before)
     await p.getByRole("link",{name:/Return to NeoCloud Tycoon/i}).press("Enter")
     await p.waitForURL(url)
