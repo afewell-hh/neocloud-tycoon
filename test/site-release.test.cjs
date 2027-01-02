@@ -73,9 +73,9 @@ test('The parity edition has all 101 original release paths',()=>{
   }
   assert.ok(pilot.includes('"../supply.js?v=kite73"'))
   const home=fs.readFileSync(path.join(__dirname,'../app/site/index.html'),'utf8')
-  assert.match(home,/campaign\.css\?v=return61/)
+  assert.match(home,/campaign\.css\?v=hall113/)
   assert.match(home,/return\.js\?v=kite53/)
-  assert.match(home,/supply\.js\?v=kite73/)
+  assert.match(home,/supply\.js\?v=hall113/)
   assert.match(home,/kite-opening\.css\?v=67/)
-  assert.match(home,/kite-start\.js\?v=91/)
+  assert.match(home,/kite-start\.js\?v=113/)
 })
