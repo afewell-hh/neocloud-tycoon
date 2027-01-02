@@ -210,7 +210,7 @@ const pathLabels={
  connection:'Return to the path to check the cable map →',
  handover:'Return to the installation handover →',
  kite:'Continue to Kite’s reply on the path →',
- growth:'Review Kite’s confirmation on the path →'
+ growth:'Review Kite’s saved practice reply →'
 }
 const defaultReturn='Return to the engineering path →'
 let pathLabel=defaultReturn
@@ -221,7 +221,19 @@ addEventListener('northstar:shift-return',event=>{
 })
 // The task panel is rebuilt at each step, including after a reload.
 const missingMark='<p class="gold missing-mark">The path has no saved mark for this shift. Check browser storage before using Restart preview to repeat the exercise. Restart clears this run and its drill history.</p>'
+// The training record survives a restart. Only this run can describe the move.
+function shiftTitle(a){
+ if(s.step===10)return 'Kite’s month is closed'
+ if(s.step===9)return 'Server 17 access verified'
+ if(s.step===7||s.step===8){
+  if(a.covered)return 'Crew restored service · Practice replay'
+  return s.step===7?'Check server 17':'Retest server 17'
+ }
+ return 'Bring Kite online'
+}
 function task(a){
+$('shiftTitle').textContent=shiftTitle(a)
+$('jumpTicket').hidden=s.step!==7&&s.step!==8
 const returnLink=new URLSearchParams(location.search).get('study')==='1'
  ? '<a href="../study/">Return to study catalog →</a>'
  : s.fix===null ? '<a href="../">'+defaultReturn+'</a>'
@@ -251,15 +263,15 @@ body=explain('Kite signed. All 256 GPUs are reserved. Watch rent accrue, even if
  : box('<div class="eyebrow">Kite Robotics &nbsp; / &nbsp; Operations</div><p>“First run is underway. We have a scheduled host move coming up. Can you cover the next shift?”</p>')+
    explain('One task remains. Jump ahead one selling hour to handle the move and retest access and isolation. Skipping it settles the invoice without a restoration mark for this run.')+
    next('Take the next shift · up to +1 hour →'))+later(a);break
-case 7:title=a.covered?'Replay · Server 17’s move':'Server 17 missed the move'
-body=(a.covered?explain('The relief crew restored service after one hour. The hall shows current service. Review the original ticket below, then repeat the checks for practice.'):'')+explain('Kite lost access to one server after a move. The old connection is isolated. Ticket 17 authorizes one attachment change. Check the new link against the target. If records conflict, stop and contact support.')+
-box(row('Approved move','host-17-front → host-17-spare')+row(a.covered?'Link at the move':'Current physical link','host-17-spare · Up')+row(a.covered?'Attachment at the move':'Attachment still selects','host-17-front')+row('Tenant test at move','31 of 32 reached'))+
+case 7:title=a.covered?'Replay · Server 17’s move':'Kite lost access after the move'
+body=(a.covered?explain('The relief crew restored service after one hour. This replay keeps the original one-hour credit. Review the ticket and repeat the checks for practice.'):'')+explain('Server 17 moved to a new port. The old connection is isolated. Ticket 17 authorizes one attachment change. Compare the new link with the attachment, then retest access and isolation. If records conflict, stop and contact support.')+
+box(row('Approved move','host-17-front → host-17-spare')+row(a.covered?'Link at the move':'Current physical link','host-17-spare · Up')+row(a.covered?'Attachment at the move':'Attachment still selects','host-17-front')+row('Tenant test at move','31 of 32 reached')+row(a.covered?'Your practice retest':'Retest on this shift','Pending'))+
 '<div class="stack">'+btn('Request a cable replacement',"choose('wire')",'')+btn(a.covered?'Review the attachment fix':'Update the attachment to host-17-spare','advance(7)','')+btn('Just refresh the dashboard',"choose('refresh')",'')+'</div>';break
 case 8:title=a.covered?'Replay · Verify the restored service':'Prove service is back'
 body=(a.covered?explain('The relief crew restored access. Finish this practice retest without adding a service credit.'):'')+explain('The approved attachment now points to host-17-spare on kite/training. The controller applied the change. Recheck both access and isolation before closing the ticket.')+
-box(row('Target','host-17-spare')+row('Switch agents','Desired and applied match')+row('Tenant evidence','Recheck required'))+next('Retest access and isolation →');break
+box(row('Target','host-17-spare')+row('Switch agents','Desired and applied match')+row(a.covered?'Your practice retest':'Retest on this shift','Pending'))+next('Retest access and isolation →');break
 case 9:title='Kite has all 32 again'
-body=box('<div class="eyebrow">Service update sent to Kite</div><p>We corrected server 17’s network attachment after its move. Tests reached all 32 hosts. The retired path and the separate tenant remain blocked. Please confirm your training job has resumed.</p>')+explain('The credit stops at recovery. Full rent resumes for the remaining service hours.')+
+body=box('<div class="eyebrow">Sample service update for Kite</div><p>We corrected server 17’s network attachment after its move. Tests reached all 32 hosts. The retired path and the separate tenant remain blocked. Please confirm your training job has resumed.</p>')+explain('The credit stops at recovery. Full rent resumes for the remaining service hours.')+
 box(row('Verified','32 reached · 32 isolated')+row('Time credited',time(a.lost))+row('Credit to Kite',usd(a.lost*unit/hour)))+
 missingMark+'<p>Shift practiced · '+returnLink+'</p>'+
 explain('Optional · Advance to the first invoice. The jump includes all remaining hours at full service.')+btn('Settle at month end →','advance(9)','')+later(a);break
@@ -272,7 +284,7 @@ explain('Kite paid the simulated invoice for month 3. This is rent before operat
 (s.fix===null?btn('Restart to practice the move','resetAsk()'):'')+
 '<div class="row">'+returnLink+btn('Spin a practice drill','spin()')+'</div>';break
 }
-$('task').innerHTML='<div class="steps">'+[0,1,2,3,4].map(i=>'<i class="'+(chapter>i?'done':chapter===i?'now':'')+'"></i>').join('')+'</div><div class="eyebrow">0'+(chapter+1)+' &nbsp; / &nbsp; '+['Handover','Provision','First rent',a.covered?'Service restored':'Restore service','Settlement'][chapter]+'</div>'+(title?'<h2>'+title+'</h2>':'')+body
+$('task').innerHTML='<div class="steps">'+[0,1,2,3,4].map(i=>'<i class="'+(chapter>i?'done':chapter===i?'now':'')+'"></i>').join('')+'</div><div class="eyebrow">0'+(chapter+1)+' &nbsp; / &nbsp; '+['Handover','Provision','First rent',a.covered||s.step===9?'Service restored':'Restore service','Settlement'][chapter]+'</div>'+(title?'<h2>'+title+'</h2>':'')+body
 if(s.step===3)bindDraft()
 }
 function later(a){
